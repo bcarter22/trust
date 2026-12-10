@@ -1,0 +1,14 @@
+{
+  "name": "trust",
+  "private": true,
+  "description": "Auditable source for the privacy- and security-critical parts of my products, plus reusable tools and guides.",
+  "license": "SEE LICENSE IN LICENSING.md",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tools/gate.mjs --only=tests",
+    "gate": "node tools/gate.mjs"
+  }
+}

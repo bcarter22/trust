@@ -1,0 +1,4 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Run the full gate before every commit. Turn hooks on with: git config core.hooksPath .githooks
+exec node tools/gate.mjs

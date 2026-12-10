@@ -1,0 +1,8 @@
+# gitleaks configuration for this repository.
+# Uses the full default gitleaks ruleset. No allowlists: nothing is excused from scanning.
+# If an allowlist is ever needed, add it here with a comment saying exactly why.
+
+title = "trust"
+
+[extend]
+useDefault = true
