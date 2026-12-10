@@ -1,0 +1,6 @@
+﻿# Sentry Sam production licence PUBLIC key (Ed25519, 64 hex characters on one line).
+# The owner replaces the PLACEHOLDER line below with the public key printed by
+#   npm run license:keygen -- --out <a path outside this repository>
+# The private key never goes in this repository. See docs/LICENSING.md.
+# Until then no key can verify, and `npm run release` refuses to package.
+5592e6b64c83943abec75f6f3a9e0d563210ddc926c45e54ee22563717dd9921

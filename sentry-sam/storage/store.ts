@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: FSL-1.1-MIT
+/**
+ * Everything Sam keeps, in chrome.storage.local only. The background service worker is
+ * the only writer. See PRIVACY.md for the plain-language version.
+ *
+ * Kept per email: a salted SHA-256 of Gmail's message id, the level, reason ids (+ a brand
+ * id or bare domain), time, sender name + domain, and the subject. Never body text or links.
+ */
+import { senderKey } from './sender-key';
+import { browser } from 'wxt/browser';
+import type { HelperContact, StatusState, StoredRecord } from './types';
+
+export const KEYS = {
+  salt: 'sam.salt',
+  records: 'sam.records',
+  senders: 'sam.senders',
+  helper: 'sam.helper',
+  status: 'sam.status',
+  /** Session-only timing numbers (no email content). */
+  perf: 'sam.perf',
+  /** The licence key the person saved (text, as typed by the seller), or absent. */
+  licenceKey: 'sam.licence.key',
+  /** When the free trial started (epoch ms), recorded on first install. */
+  trialStart: 'sam.licence.trialStart',
+  /**
+   * Written only by the free early-access build: `{ since: <epoch ms>, version: '0.9.0' }`, the
+   * first time that build ran. A later paid build reads it to start its free trial fairly (at the
+   * update, not at the early-access install). See src/storage/trial-start.ts.
+   */
+  earlyAccess: 'sam.earlyAccess',
+  /** Written once by a paid build when it applied that fair start: `{ appliedAt, earlyAccessSince }`. Never applied twice. */
+  fairStart: 'sam.licence.fairStart',
+} as const;
+
+/**
+ * Kept by "Forget everything": the saved key, the trial start date, and the early-access and
+ * fair-start markers (no email data in any of them). Dropping the markers could restart the trial.
+ */
+export const LICENCE_KEYS: readonly string[] = [KEYS.licenceKey, KEYS.trialStart, KEYS.earlyAccess, KEYS.fairStart];
+
+export const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+export const FIRST_SEEN_GRACE_MS = 24 * 60 * 60 * 1000;
+const MAX_RECORDS = 3000;
+const MAX_SENDERS = 5000;
+
+export type SenderMap = Record<string, number>;
+
+const hex = (buf: ArrayBuffer): string =>
+  Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+
+export async function getSalt(): Promise<string> {
+  const got = await browser.storage.local.get(KEYS.salt);
+  const existing = got[KEYS.salt];
+  if (typeof existing === 'string' && existing.length >= 32) return existing;
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const salt = hex(bytes.buffer);
+  await browser.storage.local.set({ [KEYS.salt]: salt });
+  return salt;
+}
+
+export async function hashId(messageId: string, salt: string): Promise<string> {
+  const data = new TextEncoder().encode(`${messageId}\u0000${salt}`);
+  return hex(await crypto.subtle.digest('SHA-256', data));
+}
+
+export function purgeOld<T extends { ts: number }>(list: T[], now: number): T[] {
+  return list.filter((r) => now - r.ts < RETENTION_MS);
+}
+
+export async function readRecords(): Promise<StoredRecord[]> {
+  const got = await browser.storage.local.get(KEYS.records);
+  const v = got[KEYS.records];
+  return Array.isArray(v) ? (v as StoredRecord[]) : [];
+}
+
+/** Rank so a fuller look at the same email replaces a shallower one, never the reverse. */
+export const coverageRank = (c: StoredRecord['coverage']): number => (c === 'preview' ? 0 : c === 'full' ? 1 : 2);
+
+/** Merge new records in (by hash), purge anything older than 30 days, cap the size. */
+export function mergeRecords(existing: StoredRecord[], incoming: StoredRecord[], now: number): StoredRecord[] {
+  const byHash = new Map<string, StoredRecord>();
+  for (const r of purgeOld(existing, now)) byHash.set(r.h, r);
+  for (const r of incoming) {
+    const prev = byHash.get(r.h);
+    if (prev && coverageRank(prev.coverage) > coverageRank(r.coverage)) continue;
+    // Keep the first time Sam saw this email so "checked today" counts stay stable.
+    byHash.set(r.h, prev ? { ...r, ts: prev.ts } : r);
+  }
+  const all = [...byHash.values()].sort((a, b) => a.ts - b.ts);
+  return all.length > MAX_RECORDS ? all.slice(all.length - MAX_RECORDS) : all;
+}
+
+export async function readSenders(): Promise<SenderMap> {
+  const got = await browser.storage.local.get(KEYS.senders);
+  const v = got[KEYS.senders];
+  return v && typeof v === 'object' ? (v as SenderMap) : {};
+}
+
+/**
+ * The key a sender is remembered under. A company is remembered by its registrable domain.
+ * A free-mailbox sender (dana at gmail.com) is remembered per ADDRESS, stored only as a salted hash
+ * ("a:<sha-256>"), so no personal address is kept at rest. '' if the address cannot be read.
+ */
+export async function senderStoreKey(fromAddress: string, salt: string): Promise<string> {
+  const key = senderKey(fromAddress);
+  return key.includes('@') ? `a:${await hashId(`sender:${key}`, salt)}` : key;
+}
+
+/** Senders first seen more than a day ago count as "known". */
+export function knownSenderList(senders: SenderMap, now: number): string[] {
+  return Object.keys(senders).filter((d) => now - (senders[d] ?? now) > FIRST_SEEN_GRACE_MS);
+}
+
+export function mergeSenders(senders: SenderMap, domains: string[], now: number): SenderMap {
+  const out: SenderMap = { ...senders };
+  for (const d of domains) if (d && out[d] === undefined) out[d] = now;
+  const keys = Object.keys(out);
+  if (keys.length > MAX_SENDERS) {
+    keys.sort((a, b) => (out[a] ?? 0) - (out[b] ?? 0));
+    for (const k of keys.slice(0, keys.length - MAX_SENDERS)) delete out[k];
+  }
+  return out;
+}
+
+export async function readHelper(): Promise<HelperContact> {
+  const got = await browser.storage.local.get(KEYS.helper);
+  const v = got[KEYS.helper] as Partial<HelperContact> | undefined;
+  return { name: typeof v?.name === 'string' ? v.name : '', phone: typeof v?.phone === 'string' ? v.phone : '' };
+}
+
+export async function readStatus(): Promise<StatusState | null> {
+  const got = await browser.storage.session.get(KEYS.status);
+  return (got[KEYS.status] as StatusState | undefined) ?? null;
+}
+
+/**
+ * "Forget everything": wipes all stored data, including the salt, the helper contact, the private
+ * test log and its on/off setting. It KEEPS the licence key (a purchase, not email data; "Remove
+ * this key" on the options page removes it) and the trial start date (otherwise forgetting would
+ * restart the free trial). The options page says so.
+ */
+export async function forgetEverything(): Promise<void> {
+  const keep = await browser.storage.local.get([...LICENCE_KEYS]);
+  await browser.storage.local.clear();
+  await browser.storage.session.clear();
+  if (Object.keys(keep).length > 0) await browser.storage.local.set(keep);
+}
+
+// The trial start (and the early-access fair start) is recorded by src/storage/trial-start.ts.
+
+/** Save (or with '' remove) the licence key. Only the text is kept; it is checked again every time it is read. */
+export async function writeLicenceKey(key: string): Promise<void> {
+  const k = String(key ?? '').trim().slice(0, 400);
+  if (k === '') await browser.storage.local.remove(KEYS.licenceKey);
+  else await browser.storage.local.set({ [KEYS.licenceKey]: k });
+}

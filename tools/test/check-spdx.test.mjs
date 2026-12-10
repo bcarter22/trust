@@ -26,7 +26,7 @@ test('licenceId tells MIT from FSL-1.1-MIT (FSL quotes MIT, so it must win)', ()
 
 test('headerId reads the id from the first 5 lines only', () => {
   assert.equal(headerId('#!/usr/bin/env node\n// SPDX-License-Identifier: MIT\n'), 'MIT');
-  assert.equal(headerId('/* SPDX-License-Identifier: LicenseRef-FSL-1.1-MIT */'), FSL);
+  assert.equal(headerId('/* SPDX-License-Identifier: FSL-1.1-MIT */'), FSL);
   assert.equal(headerId('1\n2\n3\n4\n5\n// SPDX-License-Identifier: MIT\n'), null);
 });
 
@@ -37,7 +37,7 @@ test('a clean repo passes; tools/ must be MIT', () => {
     'projects/p1/LICENSE': MIT_TEXT,
     'projects/p1/src/x.ts': '// SPDX-License-Identifier: MIT\n',
     'projects/p2/LICENSE': FSL_TEXT,
-    'projects/p2/app.py': '# SPDX-License-Identifier: LicenseRef-FSL-1.1-MIT\n',
+    'projects/p2/app.py': '# SPDX-License-Identifier: FSL-1.1-MIT\n',
     'projects/p2/node_modules/dep/i.js': 'no header, but skipped',
   });
   try {
@@ -54,13 +54,13 @@ test('missing and mismatched headers are reported with their paths', () => {
     'tools/a.mjs': 'console.log(1)\n',
     'projects/p1/LICENSE': FSL_TEXT,
     'projects/p1/x.css': '/* SPDX-License-Identifier: MIT */\n',
-    'projects/p1/y.kt': '// SPDX-License-Identifier: LicenseRef-FSL-1.1-MIT\n',
+    'projects/p1/y.kt': '// SPDX-License-Identifier: FSL-1.1-MIT\n',
   });
   try {
     const { problems } = checkSpdx(r.root);
     assert.equal(problems.length, 2);
     assert.match(problems[0], /^tools\/a\.mjs: no SPDX/);
-    assert.match(problems[1], /^projects\/p1\/x\.css: header says MIT, licence is LicenseRef-FSL-1.1-MIT/);
+    assert.match(problems[1], /^projects\/p1\/x\.css: header says MIT, licence is FSL-1.1-MIT/);
   } finally {
     r.cleanup();
   }

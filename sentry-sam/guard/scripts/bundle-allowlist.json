@@ -1,0 +1,32 @@
+{
+  "_readme": "Every entry excuses ONE forbidden identifier in ONE built file, with a reason. scripts/bundle-grep.mjs fails the build on any hit not listed here, and on any entry that no longer matches anything. In the Gmail content script the only thing that can be excused is the single wrapped GET (pattern fetch, exactly once, contentScript: true).",
+  "allow": [
+    {
+      "file": "^chunks/[A-Za-z]+-[A-Za-z0-9_-]+[.]js$",
+      "pattern": "innerHTML-assign",
+      "max": 1,
+      "why": "Preact's runtime contains its dangerouslySetInnerHTML code path. Sam's own code never uses that prop. Only loads in Sam's own pages."
+    },
+    {
+      "file": "^gmail-reader[.]js$",
+      "pattern": "fetch",
+      "max": 1,
+      "contentScript": true,
+      "why": "The single call inside gmailReadOnlyGet (src/gmail/readonly-get.ts): a body-less GET that starts at one allowlisted mail.google.com path and may be redirected only to mail-attachment.googleusercontent.com; 2 MB / 10 s caps; header block only."
+    }
+  ],
+  "allowedUrlHosts": [
+    {
+      "host": "mail.google.com",
+      "why": "The only site Sam reads."
+    },
+    {
+      "host": "www.w3.org",
+      "why": "XML namespace strings for SVG; never requested."
+    },
+    {
+      "host": "www.sentrysam.com",
+      "why": "The plain \"Buy a key\" link on the options page (an <a> the person clicks; opens a normal tab). Sam never requests it: licence keys are checked on the computer."
+    }
+  ]
+}

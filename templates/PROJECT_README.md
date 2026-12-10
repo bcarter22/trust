@@ -35,7 +35,7 @@ reader can't check from this code alone.
 
 ## Licence
 
-`MIT` or `LicenseRef-FSL-1.1-MIT`, the licensor's name, and a link to this folder's `LICENSE`.
+`MIT` or `FSL-1.1-MIT`, the licensor's name, and a link to this folder's `LICENSE`.
 Product names and artwork are not licensed: see the root `NOTICE`.
 
 ## Provenance

@@ -1,0 +1,20 @@
+{
+  "name": "sentry-sam-trust",
+  "private": true,
+  "description": "The auditable parts of Sentry Sam: the read-only guard, offline licence verification, local storage, and a checker for the store package.",
+  "license": "FSL-1.1-MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --experimental-transform-types --no-warnings=ExperimentalWarning --import ./guard/tests/register.mjs --test \"guard/tests/*.test.mjs\" \"tests/*.test.mjs\"",
+    "verify:self-test": "node verify/self-test.mjs",
+    "verify": "node verify/verify-store-build.mjs"
+  },
+  "devDependencies": {
+    "@noble/ed25519": "3.2.0",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.75.0"
+  }
+}

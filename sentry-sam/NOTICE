@@ -1,0 +1,19 @@
+Sentry Sam (trust subset)
+Copyright 2026 UpStartWebs L.L.C.
+
+The code in this folder is licensed under the Functional Source License, Version 1.1, MIT Future
+License (FSL-1.1-MIT). See LICENSE in this folder and SPDX.md for the licence of each file.
+
+TRADEMARKS AND ARTWORK ARE NOT LICENSED
+
+"Sentry Sam" (the name), the Sentry Sam logo, and the cat character "Sam" and all of its artwork
+are trademarks and copyrighted works of UpStartWebs L.L.C. They are NOT licensed under LICENSE,
+under the MIT licence that LICENSE grants in the future, or under any other licence in this
+repository.
+
+You may say accurately what this code is and where it comes from (for example "the read-only guard
+from Sentry Sam"). You may not use the name, logo or artwork for your own product, or in a way that
+suggests UpStartWebs L.L.C. made, endorses or approves it. If you reuse this code, remove the name
+and any artwork, or replace them with your own.
+
+This folder holds no logo or artwork files. See also the NOTICE file at the root of this repository.

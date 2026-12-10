@@ -1,0 +1,40 @@
+# Export manifest: Sentry Sam (trust subset)
+
+Written by `scripts/export-trust.mjs` in the private Sentry Sam repository. Do not edit by hand:
+the next export replaces this file and the exported folders.
+
+- Private repository commit: `5d441f023ac2915e8684e08ad978caade20b72e5`
+- Sources that differed from that commit at export time: none
+- Secrets scan: gitleaks 8.30.1 (gitleaks detect --no-git): no leaks found
+- Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 23 files, 0 problems
+- Fresh export: no git history from the private repository.
+
+SHA-256 is of the file exactly as it is in this folder (after the changes listed).
+Code files have one line added at the top, the SPDX licence identifier; nothing else changes
+unless the last column says so.
+
+| File (in sentry-sam/) | Source (private repository) | SHA-256 | Changes from the source |
+| --- | --- | --- | --- |
+| `guard/src/readonly-get.ts` | `apps/extension/src/gmail/readonly-get.ts` | `25dbce30a6ab56a6aeb2819b01aa503b7de1608387e10729b37998fdd5c47ee1` | SPDX header line added |
+| `guard/src/raw-headers.ts` | `apps/extension/src/gmail/raw-headers.ts` | `ea6be0d2a04c9137b3ff26ba56934915ef47568f2b48e65d0b7ffe3bb3c5744b` | SPDX header line added; selectors.ts is not exported; its RAW_HEADERS part is exported as raw-headers-config.ts |
+| `guard/src/raw-headers-config.ts` | `apps/extension/src/gmail/selectors.ts` | `7dea1ef7fcde2af31d7aaace65a80ed749cec8c18f680947d20b9b5a35906540` | SPDX header line added; extract: only the raw-header part of selectors.ts (RAW_ENABLED, RAW_HEADERS: the read path, id shapes, rate limits); the Gmail page selectors above it are not part of the guard |
+| `guard/lint/eslint.config.js` | `eslint.config.js` | `a99ecec313835fa3bce17b298d327ea8f9d87749a33942e4f8679369af0e82ae` | SPDX header line added; the private ignore list names private folders; only node_modules is ignored here; file globs pointed at this folder layout (same rules); Layer 1 globs pointed at the exported Gmail-side files; Layer 2 glob pointed at the exported wrapper; tooling globs pointed at this folder layout |
+| `guard/scripts/bundle-grep.mjs` | `apps/extension/scripts/bundle-grep.mjs` | `19f7050856926434bbf60f5c1fecbcb28cd1fc35a2772f3c4253179031198c00` | SPDX header line added |
+| `guard/scripts/bundle-allowlist.json` | `apps/extension/scripts/bundle-allowlist.json` | `420ec10f7647f574f035227c73b58d978f49579b37211adc01446c6c3c2470b5` | unchanged |
+| `guard/scripts/check-no-beta.mjs` | `apps/extension/scripts/check-no-beta.mjs` | `a6b4e40bb86d46ca60cafc7a0dfe305af1ff578cd210f90bf23fe0b745b459c8` | SPDX header line added |
+| `guard/scripts/check-early-access.mjs` | `apps/extension/scripts/check-early-access.mjs` | `9d60fd311028b1b14f01948517a45d2d701dfb58fcda81f1d3e84248f451bb1c` | SPDX header line added |
+| `license-verify/src/base32.ts` | `packages/license/src/base32.ts` | `24508abdddf026804a3fbb309fd8a17fdb3a40c6eb36eaf9f23748d7601291fb` | SPDX header line added |
+| `license-verify/src/dates.ts` | `packages/license/src/dates.ts` | `387c303a692cf68547b1e4762199b9ee963a9991b1014a10b1a5b58834304396` | SPDX header line added |
+| `license-verify/src/format.ts` | `packages/license/src/format.ts` | `a54064c3fac8b7e2d1717bc7da516753c49c304fb37d91aae06a42e158a97f79` | SPDX header line added |
+| `license-verify/src/plans.ts` | `packages/license/src/plans.ts` | `e4fcbee5275daac491adc9f48c45f81a3afeced810dc0a2cd6df7bf0398d86bd` | SPDX header line added |
+| `license-verify/src/verify.ts` | `packages/license/src/verify.ts` | `3846fd2291f1a30858f3dfcd85fbedc2dc89b009796267215996f86fd8299e39` | SPDX header line added |
+| `license-verify/src/public-key-file.ts` | `packages/license/src/public-key-file.ts` | `54d9f20b2e98302e7ca906b9b92eb589568c9b3891a3daf496df12600d247fc1` | SPDX header line added |
+| `license-verify/public-key.txt` | `packages/license/public-key.txt` | `0a961e4b93abb4ad0770dfbf1290bc0963e26abbc2081a0a5cab89091ac493b0` | line endings CRLF -> LF |
+| `license-verify/extension/gate.ts` | `apps/extension/src/license/gate.ts` | `a85c7590d53ec22df1ba84b20e9bd287a053160ae25754bb3a32a14ae6913ccb` | SPDX header line added; workspace package path -> exported file; folder layout; folder layout |
+| `license-verify/extension/words.ts` | `apps/extension/src/license/words.ts` | `876704dab982fff9483a5e69c743285650785735d9e4952b65cc85e58f2fbf1b` | SPDX header line added; workspace package path -> exported file; workspace package path -> exported file |
+| `license-verify/extension/globals.d.ts` | `apps/extension/src/globals.d.ts` | `4a681d4fa27123e451adc560d28069898f2edc3b46bfc6b0b13c6a4fb2588228` | SPDX header line added; extract: only the build constants the exported licence and storage code use (early-access flag, build date, public key) |
+| `storage/store.ts` | `apps/extension/src/storage/store.ts` | `cddc37ec0075095d8fa02f3a982c604ee029e214c808915ad25ec6506a6e7e48` | SPDX header line added; senderKey uses the detection lists, which are not published; sender-key.d.ts states its contract; workspace package path -> exported file; comment only: written without "@" so the export holds no e-mail address |
+| `storage/trial-start.ts` | `apps/extension/src/storage/trial-start.ts` | `e6cde8396504963f30207120fddeb697b51ce8d76efb68277d866b3344c57eec` | SPDX header line added |
+| `storage/types.ts` | `packages/core/src/shared/types.ts` | `7e0d18e32849e5da07ecfadef47800c82a818e17951fb0ba4b00c5e375a42f62` | SPDX header line added |
+| `storage/sender-key.d.ts` | `scripts/export-trust/sender-key.d.ts` | `507b586c3cf5862710c01ad442f6d2bd4a3d342c80c19c29ad32171fd89c0847` | SPDX header line added |
+| `manifest/0.9.0/manifest.json` | `store/sentry-sam-0.9.0-early-access.zip (entry manifest.json)` | `2761113f2f96f4f6060f58320930109c97d740c934eba8381f589bcc11c5903a` | "manifest.json" read out of the shipped package (zip SHA-256 f067d7194a2af62b6010eec21f1163d238cc4e032b9d1eeb8b9ab74231d605c8), unchanged |

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# Sentry Sam (sentry-sam/): the read-only guard tests, the licence and lint-rule tests, and the
+# store-package checker's self-test, on every push and pull request. No secrets are used.
+# Actions are pinned to the same commit SHAs as verify.yml.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sentry-sam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sentry-sam
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install the pinned dev dependencies (lockfile, no install scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Guard, licence and lint-rule tests
+        run: npm test
+
+      - name: Store-package checker self-test (synthetic package and tampered copies)
+        # The real 0.9.0 package is not stored in this repository. To include it, run locally:
+        #   node verify/self-test.mjs --zip <path to the .zip or .crx>
+        run: node verify/self-test.mjs

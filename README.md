@@ -32,8 +32,15 @@ Every project in `projects/` has to pass the same four checks before it can be c
 
 | Project | What it is | Why it's interesting | Licence |
 |---|---|---|---|
+| [Sentry Sam (trust subset)](sentry-sam/) | The read-only guard, offline licence check and local storage of Sentry Sam, a Chrome extension that warns about trick emails in Gmail | Shows that Sam only reads and sends nothing anywhere, with a script anyone can run against the Chrome Web Store package | FSL-1.1-MIT (UpStartWebs L.L.C.) |
 
-There are no projects yet. Each one will be added with its own README, licence and export manifest.
+Sentry Sam sits in `sentry-sam/` at the top level rather than in `projects/`. It comes in through
+its own export pipeline (in the private Sentry Sam repository) with its own export manifest
+(`sentry-sam/EXPORT.md`) instead of `tools/export.mjs`, its tests and package checker run in
+`.github/workflows/ci.yml`, and the gate's per-project checks skip it for now. To check the
+store's Sentry Sam yourself, see [sentry-sam/README.md](sentry-sam/README.md#verify-it).
+
+Each future project will be added under `projects/` with its own README, licence and export manifest.
 
 ## Licences, in short
 
@@ -81,7 +88,7 @@ order. Each one runs even if an earlier one fails, and any failure makes the exi
 |---|---|---|
 | 1 | tools tests | `node --test` over `tools/test/*.test.mjs` |
 | 2 | project tests | `npm test` in each `projects/<name>` whose `package.json` has a `test` script |
-| 3 | `tools/check-spdx.mjs` | Every source file under `tools/` and `projects/*` has an `SPDX-License-Identifier` in its first 5 lines that matches its licence (`MIT` or `LicenseRef-FSL-1.1-MIT`) |
+| 3 | `tools/check-spdx.mjs` | Every source file under `tools/` and `projects/*` has an `SPDX-License-Identifier` in its first 5 lines that matches its licence (`MIT` or `FSL-1.1-MIT`) |
 | 4 | `tools/check-structure.mjs` | Every project has a `LICENSE` and a `README.md` with the headings from `templates/PROJECT_README.md`, and is listed in the Projects table above |
 | 5 | `tools/check-forbidden.mjs` | Tracked and staged content holds none of the terms in a local denylist kept **outside** the repo (`%USERPROFILE%\.trust\denylist.txt`). It prints `path:line` only, never the term. Without a denylist it fails locally and is skipped, with a warning, in CI |
 | 6 | gitleaks | `gitleaks dir --redact` over the working tree, and `gitleaks git --staged --redact` over staged changes, using `.gitleaks.toml` (the default rules, with no allowlists) |

@@ -3,7 +3,7 @@
 // Check that every source file under projects/* and tools/ starts with an SPDX header that
 // matches its licence:
 //   tools/            -> MIT (the repo tooling licence)
-//   projects/<name>/  -> whatever projects/<name>/LICENSE is: MIT or LicenseRef-FSL-1.1-MIT
+//   projects/<name>/  -> whatever projects/<name>/LICENSE is: MIT or FSL-1.1-MIT
 // The header must appear in the first 5 lines as "SPDX-License-Identifier: <id>".
 // projects/sentry-sam is skipped for now, and the output says so.
 
@@ -14,7 +14,7 @@ import { REPO_ROOT, IGNORED_PROJECTS, isMain, projectNames, walk } from './lib.m
 export const SOURCE_EXT = /\.(js|mjs|cjs|ts|tsx|jsx|css|sh|ps1|py|swift|kt)$/i;
 export const SKIP_DIRS = ['node_modules', '.git', 'dist', 'build', 'coverage', '.vercel'];
 export const MIT = 'MIT';
-export const FSL = 'LicenseRef-FSL-1.1-MIT';
+export const FSL = 'FSL-1.1-MIT';
 
 /** The SPDX id a LICENSE file stands for, or null if it is neither MIT nor FSL-1.1-MIT. */
 export function licenceId(text) {

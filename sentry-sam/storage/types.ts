@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: FSL-1.1-MIT
+/** Shared data shapes. No runtime code here so every bundle can import it cheaply. */
+
+export type Level = 'SAFE' | 'CAREFUL' | 'DANGER' | 'UNCHECKED';
+
+/** How much of the email Sam could actually see. */
+export type Coverage =
+  /** Inbox row only: sender, subject and the short preview. No links, no body. */
+  | 'preview'
+  /** The opened email: body text, links and attachment names. */
+  | 'full'
+  /** The opened email plus raw headers (SPF/DKIM/DMARC). */
+  | 'full+headers';
+
+export interface ExtractedLink {
+  /** The href exactly as found (never visited, never resolved). */
+  href: string;
+  /** The visible text of the link. */
+  text: string;
+}
+
+/** What the GmailAdapter (or the .eml loader in the eval harness) hands to the engine. */
+export interface ExtractedMessage {
+  /** Gmail's stable message id. Never stored in clear; hashed with a per-install salt. */
+  messageId: string;
+  threadId: string;
+  fromName: string;
+  fromAddress: string;
+  subject: string;
+  /** Inbox snippet (preview coverage) or full body text (full coverage). */
+  bodyText: string;
+  links: ExtractedLink[];
+  attachmentNames: string[];
+  /** Text of Gmail's own red/yellow warning banner, if one is shown. */
+  gmailWarning: string | null;
+  /**
+   * Raw RFC 5322 header block, when the optional read-only fetch is enabled and returned a raw
+   * message. null means the sender-authentication signal is UNAVAILABLE (never "passed").
+   */
+  rawHeaders: string | null;
+  coverage: Coverage;
+}
+
+export interface RuleHit {
+  /** Stable rule id, e.g. "brand.mismatch". */
+  id: string;
+  weight: number;
+  /** Technical evidence for logs/eval. May contain domains; never rendered as a link. */
+  evidence: string;
+  /** <= 12 words, 6th-grade reading level. */
+  plainReason: string;
+  /**
+   * Small, non-sensitive argument kept with the stored reason: a brand id or a
+   * registrable domain. Never body text, never a full link.
+   */
+  arg?: string;
+}
+
+export interface Verdict {
+  level: Level;
+  /** 0..100 */
+  score: number;
+  reasons: RuleHit[];
+  coverage: Coverage;
+  /** Whether SPF/DKIM/DMARC results could be read for this email. 'unavailable' is not a pass. */
+  auth: 'checked' | 'unavailable';
+  /** ML phishing probability 0..1 when the classifier ran, else null. */
+  ml: number | null;
+  /** Time spent analysing, in ms. */
+  ms: number;
+  /** Set when level is UNCHECKED. */
+  failure?: string;
+}
+
+export interface StoredReason {
+  id: string;
+  arg?: string;
+}
+
+/** Exactly what is persisted per message. See PRIVACY.md. */
+export interface StoredRecord {
+  /** SHA-256(messageId + per-install salt), hex. */
+  h: string;
+  level: Level;
+  reasons: StoredReason[];
+  ts: number;
+  fromName: string;
+  fromDomain: string;
+  subject: string;
+  coverage: Coverage;
+}
+
+export type SamStatus =
+  /** Model / engine still loading. */
+  | 'getting-ready'
+  | 'ready'
+  /** GmailAdapter self-test failed: Gmail changed. Nothing is analysed. */
+  | 'needs-update'
+  /** No Gmail tab is talking to Sam right now. */
+  | 'idle';
+
+export interface StatusState {
+  status: SamStatus;
+  /** Which selector version the adapter is running. */
+  selectorVersion: string;
+  /** Detail for the caregiver, e.g. which self-test check failed. */
+  detail: string;
+  ts: number;
+}
+
+export interface HelperContact {
+  name: string;
+  phone: string;
+}
