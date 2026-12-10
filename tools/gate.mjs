@@ -7,7 +7,8 @@
 //   3. check-spdx
 //   4. check-structure
 //   5. check-forbidden (skipped with a warning in CI when no denylist exists)
-//   6. gitleaks dir --redact over the working tree, and gitleaks git --staged --redact
+//   6. depot --check (items, cards and README blocks are current)
+//   7. gitleaks dir --redact over the working tree, and gitleaks git --staged --redact
 // Every step runs; any failure gives a non-zero exit.
 //   node tools/gate.mjs --only=tests   runs step 1 only (used by npm test)
 
@@ -86,6 +87,7 @@ export function steps(root = REPO_ROOT) {
   list.push({ name: 'check-spdx', run: () => run(node, ['tools/check-spdx.mjs']) });
   list.push({ name: 'check-structure', run: () => run(node, ['tools/check-structure.mjs']) });
   list.push({ name: 'check-forbidden', run: () => run(node, ['tools/check-forbidden.mjs']) });
+  list.push({ name: 'depot --check', run: () => run(node, ['tools/depot.mjs', '--check']) });
   list.push({
     name: 'gitleaks dir (working tree)',
     run: () => run('gitleaks', ['dir', '--redact', '--no-banner', '--config', '.gitleaks.toml', '.']),

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
+<title id="t">Sentry Sam (trust subset): Legendary audit</title>
+<desc id="d">The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage. Made by UpStartWebs L.L.C., FSL-1.1-MIT licence. 43 test cases, 3 direct dependencies, 42 files, 222.7 KB. Audit only.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+  .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
+  .seg-off { fill: #e6e1d4; } .ink { stroke: #14161b; } .ink-fill { fill: #14161b; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #242a3a; } .txt { fill: #f5f1e8; } .mute { fill: #b8bfce; } .shadow { fill: #3d4660; }
+    .seg-off { fill: #3a4256; } .ink { stroke: #05070b; } .ink-fill { fill: #05070b; }
+  }
+</style>
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#14161b" fill-opacity="0.22"/></pattern>
+<clipPath id="card"><rect x="6" y="6" width="400" height="220" rx="12"/></clipPath>
+</defs>
+<rect x="14" y="14" width="400" height="220" rx="12" class="shadow"/>
+<g clip-path="url(#card)">
+  <rect x="6" y="6" width="400" height="220" class="paper"/>
+  <rect x="6" y="6" width="400" height="50" fill="#f58a1f"/>
+  <rect x="6" y="6" width="400" height="50" fill="url(#dots)"/>
+  <line x1="6" y1="56" x2="406" y2="56" class="ink" stroke-width="4"/>
+  <rect x="6" y="212" width="400" height="14" fill="#f58a1f"/>
+  <line x1="6" y1="212" x2="406" y2="212" class="ink" stroke-width="4"/>
+</g>
+<rect x="6" y="6" width="400" height="220" rx="12" fill="none" class="ink" stroke-width="5"/>
+<g transform="rotate(-4 66 31)">
+  <rect x="20" y="17" width="125" height="28" rx="4" fill="#fffaf0" class="ink" stroke-width="3"/>
+  <text x="33" y="37" font-size="16" font-weight="900" letter-spacing="1.5" fill="#14161b">LEGENDARY</text>
+</g>
+<text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" fill="#14161b">AUDIT</text>
+<text x="22" y="86" font-size="22" font-weight="900" class="txt">Sentry Sam (trust subset)</text>
+<text x="22" y="106" font-size="12" font-weight="600" class="mute">audit · by UpStartWebs L.L.C. · FSL-1.1-MIT</text>
+<text x="22" y="130" font-size="13" class="txt">The audit-only source for the Sentry Sam product:</text>
+<text x="22" y="147" font-size="13" class="txt">read-only Gmail guard, offline licence check, storage.</text>
+<text x="22" y="178" font-size="11" font-weight="800" letter-spacing="1" class="txt">TESTS</text>
+<rect x="74" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="93" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="112" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="131" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="150" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="169" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="188" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="207" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="226" y="168" width="16" height="12" rx="2" fill="#f58a1f" class="ink" stroke-width="2"/><rect x="245" y="168" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/>
+<text x="22" y="198" font-size="11" font-weight="800" letter-spacing="1" class="txt">DEPS</text>
+<rect x="74" y="188" width="16" height="12" rx="2" fill="#8a90a0" class="ink" stroke-width="2"/><rect x="93" y="188" width="16" height="12" rx="2" fill="#8a90a0" class="ink" stroke-width="2"/><rect x="112" y="188" width="16" height="12" rx="2" fill="#8a90a0" class="ink" stroke-width="2"/><rect x="131" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="150" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="169" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="188" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="207" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="226" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="245" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/>
+<text x="270" y="178" font-size="12" font-weight="800" class="txt">43</text>
+<text x="270" y="198" font-size="12" font-weight="800" class="txt">3</text>
+<g transform="rotate(-6 345 194)">
+  <rect x="299" y="182" width="92" height="24" rx="3" fill="none" class="ink" stroke-width="2.5"/>
+  <text x="345" y="199" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="1" class="txt">AUDIT ONLY</text>
+</g>
+<text x="392" y="172" text-anchor="end" font-size="11" font-weight="600" class="mute">42 files · 222.7 KB</text>
+</svg>

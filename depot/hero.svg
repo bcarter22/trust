@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260" role="img" aria-labelledby="t d">
+<title id="t">The depot</title>
+<desc id="d">A comic-style warehouse: two shelving units stacked with crates in the five rarity colours, under a big hanging sign that reads THE DEPOT.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+  .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
+  .seg-off { fill: #e6e1d4; } .ink { stroke: #14161b; } .ink-fill { fill: #14161b; }
+  .wall { fill: #f2e6cf; } .floor { fill: #d9c6a3; } .sign { fill: #ffd23f; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #242a3a; } .txt { fill: #f5f1e8; } .mute { fill: #b8bfce; } .shadow { fill: #3d4660; }
+    .seg-off { fill: #3a4256; } .ink { stroke: #05070b; } .ink-fill { fill: #05070b; }
+  }
+</style>
+<style>@media (prefers-color-scheme: dark) { .wall { fill: #1b2030; } .floor { fill: #2b3142; } .sign { fill: #f5b82e; } }</style>
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#14161b" fill-opacity="0.22"/></pattern>
+<pattern id="wall-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#14161b" fill-opacity="0.12"/></pattern>
+</defs>
+<rect x="0" y="0" width="840" height="260" class="wall"/>
+<rect x="0" y="0" width="840" height="260" fill="url(#wall-dots)"/>
+<rect x="0" y="244" width="840" height="16" class="floor"/>
+<line x1="0" y1="244" x2="840" y2="244" class="ink" stroke-width="4"/>
+<rect x="22" y="70" width="12" height="170" class="ink-fill"/><rect x="212" y="70" width="12" height="170" class="ink-fill"/><rect x="16" y="128" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><rect x="16" y="184" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><rect x="16" y="240" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><g>
+  <rect x="40" y="86" width="46" height="46" class="shadow"/>
+  <rect x="36" y="82" width="46" height="46" fill="#c3c7cf" class="ink" stroke-width="3"/>
+  <rect x="36" y="82" width="46" height="46" fill="url(#dots)"/>
+  <path d="M36 82 L82 128 M82 82 L36 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="41" y="87" width="36" height="36" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="96" y="92" width="40" height="40" class="shadow"/>
+  <rect x="92" y="88" width="40" height="40" fill="#3cbf4f" class="ink" stroke-width="3"/>
+  <rect x="92" y="88" width="40" height="40" fill="url(#dots)"/>
+  <path d="M92 88 L132 128 M132 88 L92 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="97" y="93" width="30" height="30" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="150" y="80" width="52" height="52" class="shadow"/>
+  <rect x="146" y="76" width="52" height="52" fill="#2f7fe6" class="ink" stroke-width="3"/>
+  <rect x="146" y="76" width="52" height="52" fill="url(#dots)"/>
+  <path d="M146 76 L198 128 M198 76 L146 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="151" y="81" width="42" height="42" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="46" y="148" width="40" height="40" class="shadow"/>
+  <rect x="42" y="144" width="40" height="40" fill="#9a4fe3" class="ink" stroke-width="3"/>
+  <rect x="42" y="144" width="40" height="40" fill="url(#dots)"/>
+  <path d="M42 144 L82 184 M82 144 L42 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="47" y="149" width="30" height="30" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="100" y="140" width="48" height="48" class="shadow"/>
+  <rect x="96" y="136" width="48" height="48" fill="#f58a1f" class="ink" stroke-width="3"/>
+  <rect x="96" y="136" width="48" height="48" fill="url(#dots)"/>
+  <path d="M96 136 L144 184 M144 136 L96 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="101" y="141" width="38" height="38" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="162" y="144" width="44" height="44" class="shadow"/>
+  <rect x="158" y="140" width="44" height="44" fill="#c3c7cf" class="ink" stroke-width="3"/>
+  <rect x="158" y="140" width="44" height="44" fill="url(#dots)"/>
+  <path d="M158 140 L202 184 M202 140 L158 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="163" y="145" width="34" height="34" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="60" y="200" width="44" height="44" class="shadow"/>
+  <rect x="56" y="196" width="44" height="44" fill="#3cbf4f" class="ink" stroke-width="3"/>
+  <rect x="56" y="196" width="44" height="44" fill="url(#dots)"/>
+  <path d="M56 196 L100 240 M100 196 L56 240" class="ink" stroke-width="2" fill="none"/>
+  <rect x="61" y="201" width="34" height="34" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="140" y="194" width="50" height="50" class="shadow"/>
+  <rect x="136" y="190" width="50" height="50" fill="#2f7fe6" class="ink" stroke-width="3"/>
+  <rect x="136" y="190" width="50" height="50" fill="url(#dots)"/>
+  <path d="M136 190 L186 240 M186 190 L136 240" class="ink" stroke-width="2" fill="none"/>
+  <rect x="141" y="195" width="40" height="40" fill="none" class="ink" stroke-width="2"/>
+</g>
+<rect x="616" y="70" width="12" height="170" class="ink-fill"/><rect x="806" y="70" width="12" height="170" class="ink-fill"/><rect x="610" y="128" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><rect x="610" y="184" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><rect x="610" y="240" width="214" height="10" fill="#b77b3f" class="ink" stroke-width="3"/><g>
+  <rect x="634" y="86" width="46" height="46" class="shadow"/>
+  <rect x="630" y="82" width="46" height="46" fill="#2f7fe6" class="ink" stroke-width="3"/>
+  <rect x="630" y="82" width="46" height="46" fill="url(#dots)"/>
+  <path d="M630 82 L676 128 M676 82 L630 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="635" y="87" width="36" height="36" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="690" y="92" width="40" height="40" class="shadow"/>
+  <rect x="686" y="88" width="40" height="40" fill="#9a4fe3" class="ink" stroke-width="3"/>
+  <rect x="686" y="88" width="40" height="40" fill="url(#dots)"/>
+  <path d="M686 88 L726 128 M726 88 L686 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="691" y="93" width="30" height="30" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="744" y="80" width="52" height="52" class="shadow"/>
+  <rect x="740" y="76" width="52" height="52" fill="#f58a1f" class="ink" stroke-width="3"/>
+  <rect x="740" y="76" width="52" height="52" fill="url(#dots)"/>
+  <path d="M740 76 L792 128 M792 76 L740 128" class="ink" stroke-width="2" fill="none"/>
+  <rect x="745" y="81" width="42" height="42" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="640" y="148" width="40" height="40" class="shadow"/>
+  <rect x="636" y="144" width="40" height="40" fill="#c3c7cf" class="ink" stroke-width="3"/>
+  <rect x="636" y="144" width="40" height="40" fill="url(#dots)"/>
+  <path d="M636 144 L676 184 M676 144 L636 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="641" y="149" width="30" height="30" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="694" y="140" width="48" height="48" class="shadow"/>
+  <rect x="690" y="136" width="48" height="48" fill="#3cbf4f" class="ink" stroke-width="3"/>
+  <rect x="690" y="136" width="48" height="48" fill="url(#dots)"/>
+  <path d="M690 136 L738 184 M738 136 L690 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="695" y="141" width="38" height="38" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="756" y="144" width="44" height="44" class="shadow"/>
+  <rect x="752" y="140" width="44" height="44" fill="#2f7fe6" class="ink" stroke-width="3"/>
+  <rect x="752" y="140" width="44" height="44" fill="url(#dots)"/>
+  <path d="M752 140 L796 184 M796 140 L752 184" class="ink" stroke-width="2" fill="none"/>
+  <rect x="757" y="145" width="34" height="34" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="654" y="200" width="44" height="44" class="shadow"/>
+  <rect x="650" y="196" width="44" height="44" fill="#9a4fe3" class="ink" stroke-width="3"/>
+  <rect x="650" y="196" width="44" height="44" fill="url(#dots)"/>
+  <path d="M650 196 L694 240 M694 196 L650 240" class="ink" stroke-width="2" fill="none"/>
+  <rect x="655" y="201" width="34" height="34" fill="none" class="ink" stroke-width="2"/>
+</g><g>
+  <rect x="734" y="194" width="50" height="50" class="shadow"/>
+  <rect x="730" y="190" width="50" height="50" fill="#f58a1f" class="ink" stroke-width="3"/>
+  <rect x="730" y="190" width="50" height="50" fill="url(#dots)"/>
+  <path d="M730 190 L780 240 M780 190 L730 240" class="ink" stroke-width="2" fill="none"/>
+  <rect x="735" y="195" width="40" height="40" fill="none" class="ink" stroke-width="2"/>
+</g>
+<line x1="290" y1="0" x2="300" y2="40" class="ink" stroke-width="4"/>
+<line x1="550" y1="0" x2="540" y2="40" class="ink" stroke-width="4"/>
+<g transform="rotate(-2 420 100)">
+  <rect x="246" y="44" width="348" height="116" rx="10" class="shadow" transform="translate(8 8)"/>
+  <rect x="246" y="44" width="348" height="116" rx="10" class="sign ink" stroke-width="5"/>
+  <rect x="246" y="44" width="348" height="116" rx="10" fill="url(#dots)"/>
+  <rect x="258" y="56" width="324" height="92" rx="6" fill="none" class="ink" stroke-width="3"/>
+  <circle cx="300" cy="44" r="6" class="ink-fill"/><circle cx="540" cy="44" r="6" class="ink-fill"/>
+  <text x="420" y="106" text-anchor="middle" font-size="46" font-weight="900" letter-spacing="2" fill="#fffaf0" stroke="#14161b" stroke-width="7" stroke-linejoin="round" paint-order="stroke">THE DEPOT</text>
+  <text x="420" y="134" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2" fill="#14161b">AUDITED · TESTED · FREE TO TAKE</text>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "id": "ai-handoff-kit",
+  "name": "ai-handoff-kit",
+  "path": "projects/ai-handoff-kit",
+  "type": "guide",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents.",
+  "who": "Anyone directing AI coding agents, including people who aren't engineers",
+  "grab": true,
+  "claims": [
+    {
+      "text": "gated-push commits only what you staged, never runs git add, and stops on failing tests or a secret-scan hit",
+      "test": "projects/ai-handoff-kit/test/gated-push.test.mjs"
+    },
+    {
+      "text": "A plan row marked done with no verify command is red: done needs evidence",
+      "test": "projects/ai-handoff-kit/test/plan-board.test.mjs"
+    }
+  ]
+}

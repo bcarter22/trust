@@ -1,0 +1,21 @@
+{
+  "id": "static-site-guardrails",
+  "name": "static-site-guardrails",
+  "path": "projects/static-site-guardrails",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files.",
+  "who": "Anyone shipping a static site who promises \"no tracking\": web developers and agencies",
+  "grab": true,
+  "claims": [
+    {
+      "text": "A script from another origin fails the check, with its URL; the allow list is empty by default",
+      "test": "projects/static-site-guardrails/test/browser/checks.spec.mjs"
+    },
+    {
+      "text": "A build with source folders, source maps or oversized files fails, once per problem, with the reason",
+      "test": "projects/static-site-guardrails/test/unit/check-dist.test.mjs"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sentry-sam",
+  "name": "Sentry Sam (trust subset)",
+  "path": "sentry-sam",
+  "type": "audit",
+  "maker": "UpStartWebs L.L.C.",
+  "licence": "FSL-1.1-MIT",
+  "pitch": "The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage.",
+  "who": "Sentry Sam users, reviewers and anyone who wants to check that the extension only reads and sends nothing anywhere",
+  "grab": false,
+  "flagship": true,
+  "claims": [
+    {
+      "text": "Gmail is read with exactly one body-less GET to the one allowlisted path; anything else makes no request",
+      "test": "sentry-sam/guard/tests/readonly-get.test.mjs"
+    },
+    {
+      "text": "With no account key on the page it stays silent: zero requests",
+      "test": "sentry-sam/guard/tests/raw-headers.test.mjs"
+    },
+    {
+      "text": "Licence keys are checked offline: verify() makes no network request, and a mistyped key is caught before any signature work",
+      "test": "sentry-sam/tests/license-verify.test.mjs"
+    }
+  ]
+}

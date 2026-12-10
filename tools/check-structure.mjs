@@ -3,7 +3,8 @@
 // Check the shape of projects/:
 //   - every projects/<name> has a LICENSE and a README.md
 //   - that README.md has every "## " heading of templates/PROJECT_README.md
-//   - the "## Projects" section of the root README.md mentions projects/<name>
+//   - the "## The shelves" section of the root README.md (or an older "## Projects" section)
+//     mentions projects/<name>
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,10 +18,10 @@ export function headings(md) {
     .map((l) => l.replace(/^##\s+/, '').trim());
 }
 
-/** The body of the "## Projects" section (up to the next "## " heading). */
+/** The body of the "## The shelves" (or "## Projects") section, up to the next "## " heading. */
 export function projectsSection(md) {
   const lines = md.split(/\r?\n/);
-  const start = lines.findIndex((l) => /^##\s+Projects\s*$/.test(l));
+  const start = lines.findIndex((l) => /^##\s+(The shelves|Projects)\s*$/.test(l));
   if (start < 0) return null;
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((l) => /^##\s+\S/.test(l));
@@ -37,7 +38,7 @@ export function checkStructure(root = REPO_ROOT) {
 
   const rootReadme = join(root, 'README.md');
   const index = existsSync(rootReadme) ? projectsSection(readFileSync(rootReadme, 'utf8')) : null;
-  if (index === null) problems.push('README.md has no "## Projects" section');
+  if (index === null) problems.push('README.md has no "## The shelves" (or "## Projects") section');
 
   const names = projectNames(root);
   for (const name of names) {
@@ -53,7 +54,7 @@ export function checkStructure(root = REPO_ROOT) {
       }
     }
     if (index !== null && !index.includes(`projects/${name}`)) {
-      problems.push(`projects/${name}: not listed in the README.md Projects table`);
+      problems.push(`projects/${name}: not on the shelves in README.md (see depot/ADDING.md)`);
     }
   }
   return { problems, projects: names.length };

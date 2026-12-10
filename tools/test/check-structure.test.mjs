@@ -66,7 +66,7 @@ test('missing LICENSE, README, headings and index entry are all reported', () =>
     assert.ok(problems.includes('projects/demo/README.md: missing heading "## Verify it"'));
     assert.ok(problems.includes('projects/demo/README.md: missing heading "## Licence"'));
     assert.ok(problems.includes('projects/other: no README.md'));
-    assert.ok(problems.includes('projects/other: not listed in the README.md Projects table'));
+    assert.ok(problems.includes('projects/other: not on the shelves in README.md (see depot/ADDING.md)'));
     assert.equal(problems.length, 5);
   } finally {
     r.cleanup();
@@ -79,8 +79,13 @@ test('missing template or Projects section fails', () => {
     assert.deepEqual(checkStructure(r.root).problems, ['templates/PROJECT_README.md is missing']);
     mkdirSync(join(r.root, 'templates'));
     writeFileSync(join(r.root, 'templates', 'PROJECT_README.md'), TEMPLATE);
-    assert.deepEqual(checkStructure(r.root).problems, ['README.md has no "## Projects" section']);
+    assert.deepEqual(checkStructure(r.root).problems, ['README.md has no "## The shelves" (or "## Projects") section']);
   } finally {
     r.cleanup();
   }
+});
+
+test('the "## The shelves" section counts as the index', () => {
+  const md = '# R\n## The shelves\n<a href="projects/x/">card</a>\n## Next\nprojects/y\n';
+  assert.equal(projectsSection(md).trim(), '<a href="projects/x/">card</a>');
 });
