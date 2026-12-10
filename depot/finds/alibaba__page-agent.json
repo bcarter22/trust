@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/alibaba/page-agent",
+  "category": "agents",
+  "note": "A JavaScript agent that runs inside a web page and drives its UI from plain-language requests."
+}

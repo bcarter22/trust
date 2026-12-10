@@ -75,6 +75,102 @@ static-site-guardrails:
 - A script from another origin fails the check, with its URL; the allow list is empty by default ([test](projects/static-site-guardrails/test/browser/checks.spec.mjs))
 - A build with source folders, source maps or oversized files fails, once per problem, with the reason ([test](projects/static-site-guardrails/test/unit/check-dist.test.mjs))
 
+## Found in the wild
+
+Links only. Each project keeps its own licence; nothing here is copied or endorsed beyond my note.
+
+These are other people's projects that I use or recommend. Stars, contributors, licence and last push come from the GitHub API (as of 2026-12-10) and are refreshed weekly through a pull request. Flags are worked out from those numbers: *no licence* (look, don't copy), *copyleft* (AGPL/GPL), *stale* (no push for 180 days), *archived*, and *thin team* (more than 5,000 stars per contributor).
+
+### Workflow
+
+<p>
+<a href="https://github.com/addyosmani/agent-skills"><img src="depot/finds/cards/addyosmani__agent-skills.svg" width="420" alt="addyosmani/agent-skills (found in the wild, workflow): Engineering skills for coding agents: good habits to borrow when writing agent rules."></a>
+<a href="https://github.com/anthropics/skills"><img src="depot/finds/cards/anthropics__skills.svg" width="420" alt="anthropics/skills (found in the wild, workflow): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. Flags: no licence: look, don&#39;t copy; thin team."></a>
+<a href="https://github.com/DeusData/codebase-memory-mcp"><img src="depot/finds/cards/DeusData__codebase-memory-mcp.svg" width="420" alt="DeusData/codebase-memory-mcp (found in the wild, workflow): A local code graph agents can query instead of re-reading the whole repo every time."></a>
+<a href="https://github.com/garrytan/gstack"><img src="depot/finds/cards/garrytan__gstack.svg" width="420" alt="garrytan/gstack (found in the wild, workflow): Review, QA and a destructive-command guard, so agent-written code ships with evidence. Flags: thin team."></a>
+<a href="https://github.com/obra/superpowers"><img src="depot/finds/cards/obra__superpowers.svg" width="420" alt="obra/superpowers (found in the wild, workflow): A skills library that makes coding agents brainstorm, plan and test before they write code. Flags: thin team."></a>
+<a href="https://github.com/thedotmack/claude-mem"><img src="depot/finds/cards/thedotmack__claude-mem.svg" width="420" alt="thedotmack/claude-mem (found in the wild, workflow): Keeps context across agent sessions, so each new chat doesn&#39;t start from zero."></a>
+<a href="https://github.com/upstash/context7"><img src="depot/finds/cards/upstash__context7.svg" width="420" alt="upstash/context7 (found in the wild, workflow): Feeds agents current library docs, so they stop guessing at APIs that changed."></a>
+</p>
+
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): Engineering skills for coding agents: good habits to borrow when writing agent rules.
+- [anthropics/skills](https://github.com/anthropics/skills): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. *(no licence: look, don&#39;t copy; thin team)*
+- [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp): A local code graph agents can query instead of re-reading the whole repo every time.
+- [garrytan/gstack](https://github.com/garrytan/gstack): Review, QA and a destructive-command guard, so agent-written code ships with evidence. *(thin team)*
+- [obra/superpowers](https://github.com/obra/superpowers): A skills library that makes coding agents brainstorm, plan and test before they write code. *(thin team)*
+- [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem): Keeps context across agent sessions, so each new chat doesn&#39;t start from zero.
+- [upstash/context7](https://github.com/upstash/context7): Feeds agents current library docs, so they stop guessing at APIs that changed.
+
+### Design
+
+<p>
+<a href="https://github.com/abi/screenshot-to-code"><img src="depot/finds/cards/abi__screenshot-to-code.svg" width="420" alt="abi/screenshot-to-code (found in the wild, design): Turns a screenshot or mockup into a first-draft page in HTML/Tailwind or React."></a>
+<a href="https://github.com/Leonxlnx/taste-skill"><img src="depot/finds/cards/Leonxlnx__taste-skill.svg" width="420" alt="Leonxlnx/taste-skill (found in the wild, design): Gives coding agents art direction and a browser check, instead of generic-looking UI."></a>
+<a href="https://github.com/meta/astryx"><img src="depot/finds/cards/meta__astryx.svg" width="420" alt="meta/astryx (found in the wild, design): An open, agent-ready design system to start a UI from instead of a blank page."></a>
+<a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"><img src="depot/finds/cards/nextlevelbuilder__ui-ux-pro-max-skill.svg" width="420" alt="nextlevelbuilder/ui-ux-pro-max-skill (found in the wild, design): A design-knowledge skill: palettes, type pairings and UI patterns for agents to draw on."></a>
+</p>
+
+- [abi/screenshot-to-code](https://github.com/abi/screenshot-to-code): Turns a screenshot or mockup into a first-draft page in HTML/Tailwind or React.
+- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill): Gives coding agents art direction and a browser check, instead of generic-looking UI.
+- [meta/astryx](https://github.com/meta/astryx): An open, agent-ready design system to start a UI from instead of a blank page.
+- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): A design-knowledge skill: palettes, type pairings and UI patterns for agents to draw on.
+
+### Content
+
+<p>
+<a href="https://github.com/ACE-Music/ACE-Step-1.5"><img src="depot/finds/cards/ACE-Music__ACE-Step-1.5.svg" width="420" alt="ACE-Music/ACE-Step-1.5 (found in the wild, content): A local music-generation model for background tracks you don&#39;t have to license."></a>
+<a href="https://github.com/debpalash/VoiceStudio"><img src="depot/finds/cards/debpalash__VoiceStudio.svg" width="420" alt="debpalash/VoiceStudio (found in the wild, content): Fully local voice cloning, voice design and dubbing: a self-hosted ElevenLabs alternative. Flags: copyleft."></a>
+<a href="https://github.com/givemotion/givemotion"><img src="depot/finds/cards/givemotion__givemotion.svg" width="420" alt="givemotion/givemotion (found in the wild, content): A code-to-video engine: an agent writes HTML/CSS scenes and it renders the video."></a>
+<a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="depot/finds/cards/harry0703__MoneyPrinterTurbo.svg" width="420" alt="harry0703/MoneyPrinterTurbo (found in the wild, content): Makes a short video from a topic: script, footage, voice and subtitles in one run."></a>
+<a href="https://github.com/krillinai/OpenCreator"><img src="depot/finds/cards/krillinai__OpenCreator.svg" width="420" alt="krillinai/OpenCreator (found in the wild, content): Translates and dubs videos into 120+ languages from one workspace."></a>
+<a href="https://github.com/OpenCut-app/OpenCut"><img src="depot/finds/cards/OpenCut-app__OpenCut.svg" width="420" alt="OpenCut-app/OpenCut (found in the wild, content): A free, open-source video editor for trimming and finishing clips, CapCut-style."></a>
+</p>
+
+- [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5): A local music-generation model for background tracks you don&#39;t have to license.
+- [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio): Fully local voice cloning, voice design and dubbing: a self-hosted ElevenLabs alternative. *(copyleft; caution: AGPL — fine locally; don&#39;t embed in a product you sell)*
+- [givemotion/givemotion](https://github.com/givemotion/givemotion): A code-to-video engine: an agent writes HTML/CSS scenes and it renders the video.
+- [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo): Makes a short video from a topic: script, footage, voice and subtitles in one run.
+- [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator): Translates and dubs videos into 120+ languages from one workspace.
+- [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut): A free, open-source video editor for trimming and finishing clips, CapCut-style.
+
+### Agents
+
+<p>
+<a href="https://github.com/alibaba/page-agent"><img src="depot/finds/cards/alibaba__page-agent.svg" width="420" alt="alibaba/page-agent (found in the wild, agents): A JavaScript agent that runs inside a web page and drives its UI from plain-language requests."></a>
+<a href="https://github.com/andrewyng/openworker"><img src="depot/finds/cards/andrewyng__openworker.svg" width="420" alt="andrewyng/openworker (found in the wild, agents): A local desktop AI coworker plus an agent-harness SDK, with per-action approval."></a>
+</p>
+
+- [alibaba/page-agent](https://github.com/alibaba/page-agent): A JavaScript agent that runs inside a web page and drives its UI from plain-language requests.
+- [andrewyng/openworker](https://github.com/andrewyng/openworker): A local desktop AI coworker plus an agent-harness SDK, with per-action approval.
+
+### Security
+
+<p>
+<a href="https://github.com/usestrix/strix"><img src="depot/finds/cards/usestrix__strix.svg" width="420" alt="usestrix/strix (found in the wild, security): AI penetration-testing agents that find vulnerabilities in your app and suggest fixes."></a>
+</p>
+
+- [usestrix/strix](https://github.com/usestrix/strix): AI penetration-testing agents that find vulnerabilities in your app and suggest fixes. *(caution: only against apps you own or are authorised to test)*
+
+### Scraping
+
+<p>
+<a href="https://github.com/D4Vinci/Scrapling"><img src="depot/finds/cards/D4Vinci__Scrapling.svg" width="420" alt="D4Vinci/Scrapling (found in the wild, scraping): An adaptive Python scraping framework, from one request to a full crawl."></a>
+</p>
+
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling): An adaptive Python scraping framework, from one request to a full crawl. *(caution: respect robots.txt and site terms)*
+
+### Reference
+
+<p>
+<a href="https://github.com/louislam/uptime-kuma"><img src="depot/finds/cards/louislam__uptime-kuma.svg" width="420" alt="louislam/uptime-kuma (found in the wild, reference): Self-hosted uptime monitoring with alerts: a simple status check for every site I run."></a>
+<a href="https://github.com/public-apis/public-apis"><img src="depot/finds/cards/public-apis__public-apis.svg" width="420" alt="public-apis/public-apis (found in the wild, reference): A big directory of free public APIs, handy for prototypes and demo data."></a>
+<a href="https://github.com/ripienaar/free-for-dev"><img src="depot/finds/cards/ripienaar__free-for-dev.svg" width="420" alt="ripienaar/free-for-dev (found in the wild, reference): The list to check before paying for hosting, CI, email or monitoring: free tiers for devs. Flags: no licence: look, don&#39;t copy."></a>
+</p>
+
+- [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma): Self-hosted uptime monitoring with alerts: a simple status check for every site I run.
+- [public-apis/public-apis](https://github.com/public-apis/public-apis): A big directory of free public APIs, handy for prototypes and demo data.
+- [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev): The list to check before paying for hosting, CI, email or monitoring: free tiers for devs. *(no licence: look, don&#39;t copy)*
+
 ## Why trust it
 
 Every item passes the same gate before it can be committed or pushed, and again in CI on every push (`node tools/gate.mjs`):
@@ -161,6 +257,9 @@ order. Each one runs even if an earlier one fails, and any failure makes the exi
 - `.github/workflows/verify.yml` runs the gate on every push and pull request. The actions are
   pinned to commit SHAs, the token is read-only, and gitleaks is downloaded from its release with a
   fixed SHA-256 check.
+- `.github/workflows/finds-refresh.yml` refreshes the "Found in the wild" stats every Monday (or
+  on demand) and opens a pull request when they change. It is the only workflow with write access,
+  and the gate never needs the network: it reads the cached `depot/finds/_stats.json`.
 
 **Where Sentry Sam lives**
 

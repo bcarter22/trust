@@ -14,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { REPO_ROOT, isBinaryBuffer, isMain, projectNames, toPosix } from './lib.mjs';
+import { FIND_CATEGORIES, flagsFor, loadFinds, loadStats, statsProblems } from './finds.mjs';
 
 // ---------------------------------------------------------------- schema
 
@@ -439,6 +440,120 @@ ${shelf(616, 2)}
 `;
 }
 
+// ---------------------------------------------------------------- find cards
+
+/** 1234 -> "1,234"; 123456 -> "123k". Plain arithmetic, so every platform agrees. */
+export function compact(n) {
+  if (n === null || n === undefined) return '?';
+  if (n >= 100_000) return `${Math.round(n / 1000)}k`;
+  if (n >= 10_000) return `${(n / 1000).toFixed(1)}k`;
+  return String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+}
+
+const FIND_GRAY = '#8a90a0';
+
+/**
+ * A "found in the wild" card: dashed outline, gray tag, never a rarity colour.
+ * @param {{ repo: string, url: string, category: string, note: string, pairs_with?: string[], caution?: string }} find
+ * @param {{ stars: number, contributors: number|null, pushedAt: string, licence: string|null, archived: boolean }} s
+ * @param {string} fetchedAt
+ */
+export function renderFindCard(find, s, fetchedAt) {
+  const [owner, name] = find.repo.split('/');
+  const flags = flagsFor(s, fetchedAt);
+  const note = wrap(find.note, 54, 2);
+  const title = `${find.repo}: found in the wild (${find.category})`;
+  const statLine = `by ${owner} · ★ ${compact(s.stars)} · ${compact(s.contributors)} contributors · ${s.licence || 'no licence'}`;
+  const desc = `${find.note} ${s.stars} stars, ${s.contributors ?? 'unknown'} contributors, licence ${s.licence || 'none'}, last push ${s.pushedAt} (stats as of ${fetchedAt}).${flags.length ? ` Flags: ${flags.join('; ')}.` : ''}${find.caution ? ` Caution: ${find.caution}.` : ''}${find.pairs_with ? ` Pairs with: ${find.pairs_with.join(', ')}.` : ''} An external project, linked only.`;
+  let x = 22;
+  const pills = flags.map((fl) => {
+    const w = Math.round(fl.length * 6.1 + 16);
+    const g = `<rect x="${x}" y="162" width="${w}" height="18" rx="9" fill="none" class="ink" stroke-width="2"/><text x="${x + w / 2}" y="175" text-anchor="middle" font-size="10" font-weight="800" class="txt">${esc(fl)}</text>`;
+    x += w + 6;
+    return g;
+  });
+  const lines = [];
+  if (find.caution) lines.push(`<text x="22" y="${flags.length ? 198 : 176}" font-size="11" font-weight="700" font-style="italic" class="txt">${esc(wrap(`Caution: ${find.caution}`, 74, 1)[0])}</text>`);
+  if (find.pairs_with) lines.push(`<text x="22" y="216" font-size="11" font-weight="600" class="mute">${esc(wrap(`Pairs with my ${find.pairs_with.join(', ')}`, 62, 1)[0])}</text>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.width}" height="${CARD.height}" viewBox="0 0 ${CARD.width} ${CARD.height}" role="img" aria-labelledby="t d">
+<title id="t">${esc(title)}</title>
+<desc id="d">${esc(desc)}</desc>
+${style(`
+  .band { fill: #ebe6da; } .tag { fill: ${FIND_GRAY}; }`)}
+<style>@media (prefers-color-scheme: dark) { .band { fill: #2f3647; } .tag { fill: #5d6478; } .ink { stroke: #8a90a0; } }</style>
+<defs>
+${halftone('dots', 1.3, 6, 0.16)}
+<clipPath id="card"><rect x="6" y="6" width="400" height="220" rx="12"/></clipPath>
+</defs>
+<rect x="14" y="14" width="400" height="220" rx="12" class="shadow" fill-opacity="0.35"/>
+<g clip-path="url(#card)">
+  <rect x="6" y="6" width="400" height="220" class="paper"/>
+  <rect x="6" y="6" width="400" height="50" class="band"/>
+  <rect x="6" y="6" width="400" height="50" fill="url(#dots)"/>
+  <line x1="6" y1="56" x2="406" y2="56" class="ink" stroke-width="3" stroke-dasharray="10 6"/>
+</g>
+<rect x="6" y="6" width="400" height="220" rx="12" fill="none" class="ink" stroke-width="4" stroke-dasharray="14 8"/>
+<g transform="rotate(-3 90 31)">
+  <rect x="20" y="17" width="168" height="28" rx="4" class="tag ink" stroke-width="3"/>
+  <text x="104" y="36" text-anchor="middle" font-size="13" font-weight="900" letter-spacing="1.5" fill="#fffaf0">FOUND IN THE WILD</text>
+</g>
+<text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">${esc(find.category.toUpperCase())}</text>
+<text x="22" y="84" font-size="20" font-weight="900" class="txt">${esc(wrap(name, 32, 1)[0])}</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">${esc(wrap(statLine, 66, 1)[0])}</text>
+${note.map((l, i) => `<text x="22" y="${126 + i * 17}" font-size="13" class="txt">${esc(l)}</text>`).join('\n')}
+${pills.join('\n')}
+${lines.join('\n')}
+</svg>
+`;
+}
+
+/** Card path for a find. */
+export const findCardPath = (repo) => `depot/finds/cards/${repo.replace('/', '__')}.svg`;
+
+/** Finds with stats, grouped by category in FIND_CATEGORIES order. Returns { groups, fetchedAt, problems }. */
+export function findShelf(root, knownIds) {
+  const { finds, problems } = loadFinds(root, knownIds);
+  const stats = loadStats(root);
+  problems.push(...statsProblems(stats, finds));
+  if (problems.length) return { groups: [], fetchedAt: null, problems };
+  const groups = FIND_CATEGORIES.map((c) => ({
+    category: c,
+    finds: finds.filter((f) => f.category === c).sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase(), 'en')).map((f) => ({ ...f, stats: stats.repos[f.repo] })),
+  })).filter((g) => g.finds.length);
+  return { groups, fetchedAt: stats ? stats.fetchedAt : null, problems };
+}
+
+const CATEGORY_LABEL = { workflow: 'Workflow', design: 'Design', content: 'Content', agents: 'Agents', security: 'Security', scraping: 'Scraping', reference: 'Reference' };
+
+/** The README section for finds. */
+export function findsBlock(fs) {
+  if (!fs.groups.length) return [];
+  const L = ['## Found in the wild', ''];
+  L.push("Links only. Each project keeps its own licence; nothing here is copied or endorsed beyond my note.");
+  L.push('');
+  L.push(`These are other people's projects that I use or recommend. Stars, contributors, licence and last push come from the GitHub API (as of ${fs.fetchedAt}) and are refreshed weekly through a pull request. Flags are worked out from those numbers: *no licence* (look, don't copy), *copyleft* (AGPL/GPL), *stale* (no push for 180 days), *archived*, and *thin team* (more than 5,000 stars per contributor).`);
+  for (const g of fs.groups) {
+    L.push('');
+    L.push(`### ${CATEGORY_LABEL[g.category]}`);
+    L.push('');
+    L.push('<p>');
+    for (const f of g.finds) {
+      const flags = flagsFor(f.stats, fs.fetchedAt);
+      const alt = `${f.repo} (found in the wild, ${g.category}): ${f.note}${flags.length ? ` Flags: ${flags.join('; ')}.` : ''}`;
+      L.push(`<a href="${esc(f.url)}"><img src="${findCardPath(f.repo)}" width="420" alt="${esc(alt)}"></a>`);
+    }
+    L.push('</p>');
+    L.push('');
+    for (const f of g.finds) {
+      const flags = flagsFor(f.stats, fs.fetchedAt);
+      const extra = [...flags, ...(f.caution ? [`caution: ${f.caution}`] : [])];
+      L.push(`- [${cell(f.repo)}](${f.url}): ${cell(f.note)}${extra.length ? ` *(${cell(extra.join('; '))})*` : ''}`);
+    }
+  }
+  L.push('');
+  return L;
+}
+
 // ---------------------------------------------------------------- README blocks
 
 export const MARK_START = '<!-- depot:start -->';
@@ -471,7 +586,7 @@ export function shelf(root, items) {
 const altFor = (e) => `${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch}`;
 
 /** The generated part of the root README. */
-export function rootBlock(entries) {
+export function rootBlock(entries, finds = { groups: [] }) {
   const L = [];
   L.push('<p align="center"><img src="depot/hero.svg" width="840" alt="The depot: a comic-style warehouse with shelves of crates under a big sign that reads THE DEPOT"></p>');
   L.push('');
@@ -532,6 +647,7 @@ export function rootBlock(entries) {
     }
   }
   L.push('');
+  L.push(...findsBlock(finds));
   L.push('## Why trust it');
   L.push('');
   L.push('Every item passes the same gate before it can be committed or pushed, and again in CI on every push (`node tools/gate.mjs`):');
@@ -575,10 +691,13 @@ export function generate(root = REPO_ROOT) {
   const { items, problems } = loadItems(root);
   if (problems.length) return { files: {}, problems, entries: [] };
   const entries = shelf(root, items);
+  const finds = findShelf(root, items.map((i) => i.id));
+  if (finds.problems.length) return { files: {}, problems: finds.problems, entries: [] };
   const files = {};
   for (const e of entries) files[`depot/cards/${e.item.id}.svg`] = renderCard(e.item, e.ev);
+  for (const g of finds.groups) for (const f of g.finds) files[findCardPath(f.repo)] = renderFindCard(f, f.stats, finds.fetchedAt);
   files['depot/hero.svg'] = renderHero();
-  for (const [rel, block] of [['README.md', rootBlock(entries)], ['projects/README.md', projectsBlock(entries)]]) {
+  for (const [rel, block] of [['README.md', rootBlock(entries, finds)], ['projects/README.md', projectsBlock(entries)]]) {
     const abs = join(root, rel);
     if (!existsSync(abs)) { problems.push(`${rel}: missing`); continue; }
     try {
@@ -600,10 +719,10 @@ export function check(root = REPO_ROOT) {
     if (!existsSync(abs)) diffs.push(`${rel}: missing (run node tools/depot.mjs)`);
     else if (readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') !== content) diffs.push(`${rel}: out of date (run node tools/depot.mjs)`);
   }
-  const cardsDir = join(root, 'depot', 'cards');
-  if (existsSync(cardsDir)) {
-    for (const f of readdirSync(cardsDir).sort()) {
-      if (!files[`depot/cards/${f}`]) diffs.push(`depot/cards/${f}: no item for this card (delete it, or run node tools/depot.mjs)`);
+  for (const dir of ['depot/cards', 'depot/finds/cards']) {
+    if (!existsSync(join(root, dir))) continue;
+    for (const f of readdirSync(join(root, dir)).sort()) {
+      if (!files[`${dir}/${f}`]) diffs.push(`${dir}/${f}: no item or find for this card (delete it, or run node tools/depot.mjs)`);
     }
   }
   return diffs;

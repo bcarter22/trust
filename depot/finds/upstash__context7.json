@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/upstash/context7",
+  "category": "workflow",
+  "note": "Feeds agents current library docs, so they stop guessing at APIs that changed.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

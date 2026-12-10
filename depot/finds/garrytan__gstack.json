@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/garrytan/gstack",
+  "category": "workflow",
+  "note": "Review, QA and a destructive-command guard, so agent-written code ships with evidence.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

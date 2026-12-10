@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/meta/astryx",
+  "category": "design",
+  "note": "An open, agent-ready design system to start a UI from instead of a blank page.",
+  "pairs_with": [
+    "static-site-guardrails"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/thedotmack/claude-mem",
+  "category": "workflow",
+  "note": "Keeps context across agent sessions, so each new chat doesn't start from zero.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

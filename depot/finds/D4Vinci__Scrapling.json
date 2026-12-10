@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/D4Vinci/Scrapling",
+  "category": "scraping",
+  "note": "An adaptive Python scraping framework, from one request to a full crawl.",
+  "caution": "respect robots.txt and site terms"
+}

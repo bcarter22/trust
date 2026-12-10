@@ -286,7 +286,7 @@ test('write then --check: in sync; a hand-edited card or README block is caught;
     assert.match(check(r.root).join('\n'), /depot\/cards\/kit\.svg: out of date/);
     write(r.root);
     writeFileSync(join(r.root, 'depot/cards/ghost.svg'), '<svg/>');
-    assert.match(check(r.root).join('\n'), /ghost\.svg: no item for this card/);
+    assert.match(check(r.root).join('\n'), /ghost\.svg: no item or find for this card/);
     rmSync(join(r.root, 'depot/cards/ghost.svg'));
     writeFileSync(join(r.root, 'README.md'), readme.replace('## The shelves', '## Shelves (edited)'));
     assert.match(check(r.root).join('\n'), /README\.md: out of date/);

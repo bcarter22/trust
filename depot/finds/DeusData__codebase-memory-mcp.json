@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/DeusData/codebase-memory-mcp",
+  "category": "workflow",
+  "note": "A local code graph agents can query instead of re-reading the whole repo every time.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

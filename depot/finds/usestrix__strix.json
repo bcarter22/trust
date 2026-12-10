@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/usestrix/strix",
+  "category": "security",
+  "note": "AI penetration-testing agents that find vulnerabilities in your app and suggest fixes.",
+  "caution": "only against apps you own or are authorised to test"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/obra/superpowers",
+  "category": "workflow",
+  "note": "A skills library that makes coding agents brainstorm, plan and test before they write code.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "category": "design",
+  "note": "Gives coding agents art direction and a browser check, instead of generic-looking UI.",
+  "pairs_with": [
+    "static-site-guardrails"
+  ]
+}

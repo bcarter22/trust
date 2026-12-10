@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/addyosmani/agent-skills",
+  "category": "workflow",
+  "note": "Engineering skills for coding agents: good habits to borrow when writing agent rules.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}

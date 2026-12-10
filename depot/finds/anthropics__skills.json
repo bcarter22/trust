@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/anthropics/skills",
+  "category": "workflow",
+  "note": "Anthropic's own Agent Skills: the reference for how a skill folder should look.",
+  "pairs_with": [
+    "ai-handoff-kit"
+  ]
+}
