@@ -7,6 +7,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 
 <!-- depot:start -->
 - [`ai-handoff-kit/`](ai-handoff-kit/) (MIT, Epic): Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents.
+- [`offline-license-keys/`](offline-license-keys/) (MIT, Epic): Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo.
 - [`static-site-guardrails/`](static-site-guardrails/) (MIT, Epic): Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files.
 <!-- depot:end -->
 

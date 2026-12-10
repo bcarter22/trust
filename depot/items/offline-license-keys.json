@@ -1,0 +1,16 @@
+{
+  "id": "offline-license-keys",
+  "name": "offline-license-keys",
+  "path": "projects/offline-license-keys",
+  "type": "library",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Signed licence keys that verify offline, can't be forged, and say which group holds a typo.",
+  "who": "Indie developers selling desktop apps, browser extensions or offline tools",
+  "grab": true,
+  "claims": [
+    { "text": "Keys verify fully offline", "test": "projects/offline-license-keys/test/offline.test.mjs" },
+    { "text": "Every single-character typo is caught and located", "test": "projects/offline-license-keys/test/typos.test.mjs" },
+    { "text": "Forged or tampered keys are rejected", "test": "projects/offline-license-keys/test/roundtrip.test.mjs" }
+  ]
+}

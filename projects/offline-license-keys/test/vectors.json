@@ -1,0 +1,42 @@
+[
+  {
+    "name": "minimal, no features, never expires",
+    "payload": {
+      "v": 1,
+      "product": "recipe-box",
+      "features": [],
+      "issued": "2026-01-15",
+      "id": "A1"
+    },
+    "expected": "0457T-4SB3S-D5R6F-ABB2T-DXW0K-0997K-0000V-4G9HN-Y0Q76-H648F-1VMKD-HJTEV-SDZ01-7SY0D-ZTJKZ-PXHYW-4YSZE-WA75F-51JES-0QPV6-J19EP-DXC44-E3B2F-JEX5H-M072D-NJ0CP-D4V5T-KGYW5-M6B5Q-AWZR5-8HEE5-0Y9DG-Q68FS-03RW"
+  },
+  {
+    "name": "features and an expiry date",
+    "payload": {
+      "v": 1,
+      "product": "recipe-box",
+      "features": [
+        "export",
+        "sync"
+      ],
+      "issued": "2026-03-01",
+      "expires": "2027-02-28",
+      "id": "ORDER-1042"
+    },
+    "expected": "0457T-4SB3S-D5R6F-ABB2T-DXW0K-41K5G-F1R6V-YWKMB-0HSQM-JVK39-4NA2R-DG0AQ-9X942-8HAJQ-5MRKH-0D1JR-EFH0X-5EJ95-HMHYE-7X0J3-Y6ZRE-ZNWTN-28D4Q-28JC2-D5G1S-R7JW6-25R6K-13SXZ-YE7KG-MVW6V-AWZ6S-S227Z-MHR7Z-CR65R-SWWWZ-AGB6M-KEVR0-D8PM5-RAYSR-30MBM-H91YA-A00B"
+  },
+  {
+    "name": "longer product and id",
+    "payload": {
+      "v": 1,
+      "product": "garden-planner-desktop",
+      "features": [
+        "pro"
+      ],
+      "issued": "2030-12-31",
+      "expires": "2031-12-31",
+      "id": "INV-2030-000981"
+    },
+    "expected": "04B65-ERBJ7-CHJP6-WBBGS-DHGP0-WVK57-E8PPH-8SBK5-DDT6A-YW018-0DR74-4VSC6-78PTA-E3T95-9SB29-TCHG2-6CR2M-TC1G2-60WK6-GCBTM-Q73FP-WG3M2-RY48K-50ZB8-6C2GZ-CTW5R-X980W-740MM-ET4AQ-STNPS-HMACN-GPD6H-CWBRW-A3E7G-RSTYY-95DHB-A6DH3-G8YEJ-P29KB-MH9KM-VNA92-ESSWW-FA4YT-5C0FJ-5TA05-E1"
+  }
+]

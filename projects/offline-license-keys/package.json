@@ -1,0 +1,28 @@
+{
+  "name": "offline-license-keys",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline, signed licence keys that catch typos: Ed25519 signatures in grouped Crockford Base32 with a check character per group.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "olk": "bin/olk.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.3.0"
+  }
+}

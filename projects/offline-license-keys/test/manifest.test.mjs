@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: MIT
+// EXPORT-MANIFEST.json must match the files on disk.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SKIP = new Set(['node_modules', '.git']);
+const files = (dir = ROOT, out = []) => {
+  for (const name of readdirSync(dir)) {
+    if (SKIP.has(name)) continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) files(full, out);
+    else out.push(relative(ROOT, full).split(sep).join('/'));
+  }
+  return out;
+};
+const manifest = JSON.parse(readFileSync(join(ROOT, 'EXPORT-MANIFEST.json'), 'utf8'));
+
+test('the manifest source is "written for this repo"', () => {
+  assert.equal(manifest.source, 'written for this repo');
+});
+
+test('every listed file matches its size and sha256', () => {
+  for (const f of manifest.files) {
+    const buf = readFileSync(join(ROOT, f.path));
+    assert.equal(buf.length, f.bytes, f.path);
+    assert.equal(createHash('sha256').update(buf).digest('hex'), f.sha256, f.path);
+  }
+});
+
+test('every file is listed (except the manifest)', () => {
+  const listed = new Set(manifest.files.map((f) => f.path));
+  assert.deepEqual(files().filter((p) => p !== 'EXPORT-MANIFEST.json' && !listed.has(p)), []);
+});
