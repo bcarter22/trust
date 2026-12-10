@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 // The one gate for this repo:  node tools/gate.mjs
 //   1. tools tests (node:test, tools/test/*.test.mjs)
-//   2. each projects/<name> "test" script, if its package.json has one
+//   2. each projects/<name> "test" script, if its package.json has one (a project with a
+//      package-lock.json but no node_modules fails: run npm ci in it first)
 //   3. check-spdx
 //   4. check-structure
 //   5. check-forbidden (skipped with a warning in CI when no denylist exists)
@@ -17,6 +18,15 @@ import { REPO_ROOT, isMain, projectNames } from './lib.mjs';
 
 const node = process.execPath;
 const isWin = process.platform === 'win32';
+
+/**
+ * The environment without git's per-repository variables (GIT_DIR, GIT_INDEX_FILE, GIT_WORK_TREE,
+ * ...). Git sets these while a hook runs; a test that creates its own temporary repo would
+ * otherwise act on THIS repo instead. Test steps always run with this environment.
+ */
+export function envWithoutGit(env = process.env) {
+  return Object.fromEntries(Object.entries(env).filter(([k]) => !/^GIT_/i.test(k)));
+}
 
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { cwd: REPO_ROOT, stdio: 'inherit', ...opts });
@@ -46,7 +56,7 @@ export function steps(root = REPO_ROOT) {
         console.log('gate: no tools tests found');
         return false;
       }
-      return run(node, ['--test', ...files]);
+      return run(node, ['--test', ...files], { env: envWithoutGit() });
     },
   });
   for (const name of projectNames(root)) {
@@ -59,10 +69,18 @@ export function steps(root = REPO_ROOT) {
       list.push({ name: `projects/${name} tests`, run: () => (console.log(`gate: projects/${name}/package.json does not parse`), false) });
       continue;
     }
+    if (existsSync(join(root, 'projects', name, 'package-lock.json')) && !existsSync(join(root, 'projects', name, 'node_modules'))) {
+      // Never skip a project's tests just because its dependencies aren't installed.
+      list.push({
+        name: `projects/${name} tests`,
+        run: () => (console.log(`gate: projects/${name} has a package-lock.json but no node_modules: run npm ci in projects/${name}`), false),
+      });
+      continue;
+    }
     if (!scripts.test) continue;
     list.push({
       name: `projects/${name} tests`,
-      run: () => run('npm', ['test'], { cwd: join(root, 'projects', name), shell: isWin }),
+      run: () => run('npm', ['test'], { cwd: join(root, 'projects', name), shell: isWin, env: envWithoutGit() }),
     });
   }
   list.push({ name: 'check-spdx', run: () => run(node, ['tools/check-spdx.mjs']) });

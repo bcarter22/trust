@@ -1,0 +1,150 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 47,
+      "sha256": "a1b9b3aabbabe90958f5b13afee01981b529713cc1a54d5109e4ba88c5b0c77f"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "9c8ea3bb46dcb047ad6f871285224441ee6b60e1a6eca453981a929598c0b4b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7093,
+      "sha256": "e85a003ddc43ba79946b476ed440c8b9b9436572eced3b88c7930566cb90aa84"
+    },
+    {
+      "path": "bin/check-dist.mjs",
+      "bytes": 3984,
+      "sha256": "2fd91e409a54f8364162761da9096cc6ba380a93597400ab7bdff0fdae9f0874"
+    },
+    {
+      "path": "bin/lighthouse.mjs",
+      "bytes": 3184,
+      "sha256": "60cc02006677cf48e76f1dfa21948f393f150b4e0e94561eb5901b6676cf7055"
+    },
+    {
+      "path": "example/bad/built-site/assets/app.js.map",
+      "bytes": 80,
+      "sha256": "1a19e4275083aefbca4e38db6ad28462c029a9b1de37bff85c85bd46d24b156c"
+    },
+    {
+      "path": "example/bad/built-site/index.html",
+      "bytes": 665,
+      "sha256": "8a30ab45f2c92d10a0a12900ef6334bcec2c6b41b0ed4740c5f1f157cb4c954c"
+    },
+    {
+      "path": "example/bad/built-site/originals/README.txt",
+      "bytes": 70,
+      "sha256": "edb586e448fccbb852fb57351ff3c55ae9fd7dc27880b36e4b9969ed5f4bf2d4"
+    },
+    {
+      "path": "example/bad/console-error.html",
+      "bytes": 828,
+      "sha256": "5ddc62d968cf0e0f74464e9bd82757cb6d4c170794682b6562a7c70f9b1d3228"
+    },
+    {
+      "path": "example/bad/cookie.html",
+      "bytes": 794,
+      "sha256": "eb9dae6e943d866107b86979162256b6549c7600221f41757c3073fb8f9cd809"
+    },
+    {
+      "path": "example/bad/no-alt.html",
+      "bytes": 850,
+      "sha256": "db32624bee03a5bb2874d0196c5c6dea1a173efb23bcda26f73c28a452084409"
+    },
+    {
+      "path": "example/bad/third-party.html",
+      "bytes": 861,
+      "sha256": "39682484a0dab8a04936951a8b27f9c4f73cb40e43a058061c9bfb05f4ba6fd3"
+    },
+    {
+      "path": "example/good/about.html",
+      "bytes": 755,
+      "sha256": "6bacb2c034037f4c30ef7d1e7ce2478c86dbde4e5e621e6f6b6b94b5bd9c6d35"
+    },
+    {
+      "path": "example/good/index.html",
+      "bytes": 1010,
+      "sha256": "bd86d23010338fd75655bed036c5abd68b59971bf5a00dd41c3d9ca306c61ff3"
+    },
+    {
+      "path": "example/third-party/tracker.js",
+      "bytes": 226,
+      "sha256": "9bf19857489f029da8cf50f7c5e65ba3544941294b34a754ca840606909dbcc6"
+    },
+    {
+      "path": "lib/checks.mjs",
+      "bytes": 3145,
+      "sha256": "1a9f1ce907bc53e0e9460cd8719a0a5598fed4aeca69d73892be0177afb28f00"
+    },
+    {
+      "path": "lib/config.mjs",
+      "bytes": 2725,
+      "sha256": "c2f4b5dd43d08d5a7952692d845a700ca086a1a059af33ad5746f833995a22da"
+    },
+    {
+      "path": "lib/serve.mjs",
+      "bytes": 2722,
+      "sha256": "86682b923999e44835ad44e062ef3273bbaa8c071607227352cca5e6388783e6"
+    },
+    {
+      "path": "lib/thresholds.mjs",
+      "bytes": 2004,
+      "sha256": "cafa7c8cbd378f412c41aa039dd4db6573ec27aa8d4e59a8f36cc7c6e3cfb0b6"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 33514,
+      "sha256": "22842506bfa9f2db9ff9baaa23b17fd48ebbffea4353bace3960a03c75d8d4a0"
+    },
+    {
+      "path": "package.json",
+      "bytes": 824,
+      "sha256": "e36fe699e04dd59bf7f556f83c28e86cbe487f83d5a01b316e521b48e8218931"
+    },
+    {
+      "path": "playwright.config.mjs",
+      "bytes": 1500,
+      "sha256": "d1071e2b08c9fefe53d37e97032426ceafd5192619e930e00879d8c8ffc92413"
+    },
+    {
+      "path": "templates/guardrails.spec.mjs",
+      "bytes": 1588,
+      "sha256": "95aa96860bab96e15628d9b396c0260c33f89d151534f88de583d6586d5daf2d"
+    },
+    {
+      "path": "test/browser/checks.spec.mjs",
+      "bytes": 3547,
+      "sha256": "2e1c9564105bf5961cb38dc0799fd32a9ecce7c8045f598410949bf28a3c242b"
+    },
+    {
+      "path": "test/fixtures/good.config.mjs",
+      "bytes": 357,
+      "sha256": "eaa77af22ba0cd8f1f5477b6c55fbdca9f26f12614bd608116753ef3539f0c39"
+    },
+    {
+      "path": "test/unit/check-dist.test.mjs",
+      "bytes": 5270,
+      "sha256": "c1a5c33322f1b998bd4ea192133fabc622ad8431c6f2364b9821c79af04fd3b1"
+    },
+    {
+      "path": "test/unit/lib.test.mjs",
+      "bytes": 4356,
+      "sha256": "40a3ecbc13b7de65c57380d1433fb645cbea23b221e942fdceb2a8d1fb52dc7f"
+    },
+    {
+      "path": "test/unit/manifest.test.mjs",
+      "bytes": 1712,
+      "sha256": "038591a72e7dabfffbce93d739e84629f17452b1daa826e8d0bddd93855d95a6"
+    },
+    {
+      "path": "test/unit/thresholds.test.mjs",
+      "bytes": 2997,
+      "sha256": "dbaadb5a2dbc83ac3bc7b1e0bce59d71db0f5e003743b6736568322add6e3b8e"
+    }
+  ]
+}

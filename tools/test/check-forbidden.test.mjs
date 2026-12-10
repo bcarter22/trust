@@ -8,6 +8,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkForbidden, defaultDenylistPath, formatReport, hitLines, parseDenylist } from '../check-forbidden.mjs';
 
+// These tests create throwaway git repos. Inside a git hook, GIT_DIR / GIT_INDEX_FILE / ... point
+// at the real repo, and every git command here would act on it instead. Drop them first.
+for (const k of Object.keys(process.env)) if (/^GIT_/i.test(k)) delete process.env[k];
+
 // Made-up terms only. The real list lives outside the repo.
 const DENY = '# comment\n\nZorblax\nQuux Industries\nacct_9ZZ*\n';
 

@@ -1,0 +1,28 @@
+{
+  "name": "static-site-guardrails",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks that a static site sends no third-party requests, sets no cookies, has zero axe violations and ships no source files.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "check-dist": "bin/check-dist.mjs",
+    "guardrails-lighthouse": "bin/lighthouse.mjs"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test test/unit/*.test.mjs",
+    "test:browser": "playwright test",
+    "check-dist": "node bin/check-dist.mjs",
+    "lighthouse": "node bin/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0"
+  }
+}
