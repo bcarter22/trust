@@ -1,0 +1,110 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": "GUIDE.md",
+      "bytes": 11465,
+      "sha256": "0b5363a1a6c9d7148c030086b6e4a14ad0d9e12afd2431e8ade6fe727217ed5b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "9c8ea3bb46dcb047ad6f871285224441ee6b60e1a6eca453981a929598c0b4b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5365,
+      "sha256": "4a71421dd57a1548698703dcd22b9ed5b24133d7908784f7c456e5098f63da34"
+    },
+    {
+      "path": "bin/gated-push.mjs",
+      "bytes": 6106,
+      "sha256": "36f712da8349cf7893e2fcd0fcfb5790a44a88a9878c4d331671dfcd91ba1ab2"
+    },
+    {
+      "path": "bin/init-handoff.mjs",
+      "bytes": 3053,
+      "sha256": "464c3b9c6e516a319583085199a6ea37b1b0eb97d3658c4a7e2f3a20ecbcfa69"
+    },
+    {
+      "path": "bin/plan-board.mjs",
+      "bytes": 6318,
+      "sha256": "4012a9e2a92f0eabbf140711962dd06cdfd65a4b42e79ec06edd2e0a417cff20"
+    },
+    {
+      "path": "lib/run.mjs",
+      "bytes": 2775,
+      "sha256": "85915ea17bbfefedf0d82bd485d776121262fba0c4abbffb4fe3590bbfdc90e3"
+    },
+    {
+      "path": "package.json",
+      "bytes": 494,
+      "sha256": "32dddb85b945d26678a96b7ae8966521c157bbe43b3a32e1c96edcb694b73b67"
+    },
+    {
+      "path": "templates/AGENT-RULES.md",
+      "bytes": 2037,
+      "sha256": "04afe6de40814d50e1e8862819a90ed590bb978595a668609cda5dcc1ad8ed46"
+    },
+    {
+      "path": "templates/BRIEF.md",
+      "bytes": 1666,
+      "sha256": "86de6f8a55d0b482e3abccce2adae30bdea8c77a605cd7e36000906b026e82f9"
+    },
+    {
+      "path": "templates/CURRENT.md",
+      "bytes": 737,
+      "sha256": "1fa3a9946949529a482f9fe002755a6050d2277795269bef032472d9d62e9744"
+    },
+    {
+      "path": "templates/REPORT-CHECKLIST.md",
+      "bytes": 1637,
+      "sha256": "076692136c35f1b7619486ebb65949b55e42ba4735bcf846bf7e41a2d8e96871"
+    },
+    {
+      "path": "templates/handoff/README.md",
+      "bytes": 2916,
+      "sha256": "ea828bad558f601bfcefa1d4787e545ae7da27e1289c0662ce0152f5d2960ddc"
+    },
+    {
+      "path": "test/fixtures/plans/failing.md",
+      "bytes": 298,
+      "sha256": "0bd12204fe60e2826e4332aeb8917a982b2c7dd0a233c7229475c1d346005e98"
+    },
+    {
+      "path": "test/fixtures/plans/good.md",
+      "bytes": 260,
+      "sha256": "65ffcaf18385b92e0d70324af81ec73765a824d191822b87f07d69b578bcf272"
+    },
+    {
+      "path": "test/fixtures/plans/malformed.md",
+      "bytes": 186,
+      "sha256": "f1b87a6c7621795f80b95d0ad7726600bc93121e7517bae3294382c3ce5757c5"
+    },
+    {
+      "path": "test/fixtures/plans/timeout.md",
+      "bytes": 238,
+      "sha256": "de6e580f727d2358f427d5faf6c4e2696e8d3a6c303e326217cffca826d39609"
+    },
+    {
+      "path": "test/gated-push.test.mjs",
+      "bytes": 10271,
+      "sha256": "ae680fe31192aa504c5d5f76ef71ea651e97387406d55a3bfe157a7097b88a90"
+    },
+    {
+      "path": "test/init-handoff.test.mjs",
+      "bytes": 3678,
+      "sha256": "2ab8568ce47b56939a7efe399b84ae7ad5410ede686c481e75bd69351d353b24"
+    },
+    {
+      "path": "test/manifest.test.mjs",
+      "bytes": 1672,
+      "sha256": "154c4129fc1552a0d934c3d7d7d25dba3a00b12283f7233d00dc6397ec02d264"
+    },
+    {
+      "path": "test/plan-board.test.mjs",
+      "bytes": 5214,
+      "sha256": "c5d315b49e06ccb5cae661418f483a5a0eb58a5f7d81c9157ad88cb212401b9f"
+    }
+  ]
+}

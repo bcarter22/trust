@@ -1,0 +1,19 @@
+{
+  "name": "ai-handoff-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A guide, templates and small tools for directing AI coding agents: write the brief, verify the evidence, gate the commit.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "init-handoff": "bin/init-handoff.mjs",
+    "gated-push": "bin/gated-push.mjs",
+    "plan-board": "bin/plan-board.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

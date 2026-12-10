@@ -34,6 +34,7 @@ Every project in `projects/` has to pass the same four checks before it can be c
 |---|---|---|---|
 | [Sentry Sam (trust subset)](sentry-sam/) | The read-only guard, offline licence check and local storage of Sentry Sam, a Chrome extension that warns about trick emails in Gmail | Shows that Sam only reads and sends nothing anywhere, with a script anyone can run against the Chrome Web Store package | FSL-1.1-MIT (UpStartWebs L.L.C.) |
 | [static-site-guardrails](projects/static-site-guardrails) | Checks that a static site sends no third-party requests, sets no cookies, has zero axe violations and ships no source files | "No tracking" becomes a test that fails, not a promise | MIT |
+| [ai-handoff-kit](projects/ai-handoff-kit) | A guide, templates and small tools for directing AI coding agents: write the brief, verify the evidence, gate the commit | A repeatable, testable process for AI-assisted development, written for non-engineers too | MIT |
 
 Sentry Sam sits in `sentry-sam/` at the top level rather than in `projects/`. It comes in through
 its own export pipeline (in the private Sentry Sam repository) with its own export manifest
