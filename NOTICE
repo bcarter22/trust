@@ -22,7 +22,8 @@ The software licences here let you use the code. They do not let you use these n
 or suggest that a product of yours is made, endorsed or approved by their owners. Describing a
 product accurately (for example, "compatible with Zodiac Hours") is fine.
 
-"The depot" artwork (the banner in depot/hero.svg and the item-card design in depot/cards/) is
+"The depot" artwork (the banner in depot/hero.svg, the item-card design in depot/cards/, and the
+walk-in site built by tools/build-site.mjs, including its rarity ladder) is
 part of the repo tooling's output and its files are covered by the repo's MIT licence, but the
 artwork is NOT licensed for reuse as a brand, logo or identity for your own project or product.
 

@@ -1,4 +1,4 @@
-This licence covers the repository tooling only: tools/, .githooks/, .github/ and templates/
+This licence covers the repository tooling only: tools/, site/, .githooks/, .github/ and templates/
 (except templates/LICENSE-FSL-1.1-MIT, which keeps its own terms). It does not cover anything
 under projects/: each project's own LICENSE file governs that project. See LICENSING.md.
 

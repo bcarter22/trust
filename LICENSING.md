@@ -28,7 +28,7 @@ The gate (`tools/check-spdx.mjs`) checks this.
 |---|---|---|---|
 | `sentry-sam/` | FSL-1.1-MIT ([sentry-sam/LICENSE](sentry-sam/LICENSE)) | `FSL-1.1-MIT` | UpStartWebs L.L.C. |
 | `projects/<name>/` | that project's own `LICENSE` | `MIT` or `FSL-1.1-MIT` | named in that `LICENSE` |
-| `tools/`, `.githooks/`, `.github/`, `templates/` | MIT ([LICENSE](LICENSE)) | `MIT` | Brandon Carter |
+| `tools/`, `site/`, `.githooks/`, `.github/`, `templates/` | MIT ([LICENSE](LICENSE)) | `MIT` | Brandon Carter |
 
 `sentry-sam/SPDX.md` lists the licence of every exported Sentry Sam file, including the ones whose
 format cannot hold a comment (JSON, the public-key file). The Sentry Sam name, logo and cat artwork
@@ -53,6 +53,7 @@ Each project's `LICENSE` names its licensor. The licensor is one of:
 The repository's own tooling is MIT-licensed, copyright Brandon Carter (see [LICENSE](LICENSE)):
 
 - `tools/`
+- `site/` (the walk-in depot site's settings; the site itself is built by `tools/build-site.mjs`)
 - `.githooks/`
 - `.github/`
 - `templates/`

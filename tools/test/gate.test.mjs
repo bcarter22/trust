@@ -28,6 +28,7 @@ test('the gate runs every step in the documented order', () => {
         'check-structure',
         'check-forbidden',
         'depot --check',
+        'site guardrails',
         'gitleaks dir (working tree)',
         'gitleaks git --staged',
       ],

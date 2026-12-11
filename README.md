@@ -1,6 +1,8 @@
 # The depot
 
 <!-- depot:start -->
+<p align="center"><strong><a href="https://bcarter22.github.io/trust/">🚪 Walk in: browse the depot</a></strong></p>
+
 <p align="center"><img src="depot/hero.svg" width="840" alt="The depot: a comic-style warehouse with shelves of crates under a big sign that reads THE DEPOT"></p>
 
 **A personally curated warehouse of things I've built. Every item is audited, tested where there's code, and free to take under its own licence.**
@@ -85,7 +87,7 @@ These are other people's projects that I use or recommend. Stars, contributors, 
 
 <p>
 <a href="https://github.com/addyosmani/agent-skills"><img src="depot/finds/cards/addyosmani__agent-skills.svg" width="420" alt="addyosmani/agent-skills (found in the wild, workflow): Engineering skills for coding agents: good habits to borrow when writing agent rules."></a>
-<a href="https://github.com/anthropics/skills"><img src="depot/finds/cards/anthropics__skills.svg" width="420" alt="anthropics/skills (found in the wild, workflow): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. Flags: no licence: look, don&#39;t copy; thin team."></a>
+<a href="https://github.com/anthropics/skills"><img src="depot/finds/cards/anthropics__skills.svg" width="420" alt="anthropics/skills (found in the wild, workflow): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. Flags: thin team."></a>
 <a href="https://github.com/DeusData/codebase-memory-mcp"><img src="depot/finds/cards/DeusData__codebase-memory-mcp.svg" width="420" alt="DeusData/codebase-memory-mcp (found in the wild, workflow): A local code graph agents can query instead of re-reading the whole repo every time."></a>
 <a href="https://github.com/garrytan/gstack"><img src="depot/finds/cards/garrytan__gstack.svg" width="420" alt="garrytan/gstack (found in the wild, workflow): Review, QA and a destructive-command guard, so agent-written code ships with evidence. Flags: thin team."></a>
 <a href="https://github.com/obra/superpowers"><img src="depot/finds/cards/obra__superpowers.svg" width="420" alt="obra/superpowers (found in the wild, workflow): A skills library that makes coding agents brainstorm, plan and test before they write code. Flags: thin team."></a>
@@ -94,7 +96,7 @@ These are other people's projects that I use or recommend. Stars, contributors, 
 </p>
 
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): Engineering skills for coding agents: good habits to borrow when writing agent rules.
-- [anthropics/skills](https://github.com/anthropics/skills): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. *(no licence: look, don&#39;t copy; thin team)*
+- [anthropics/skills](https://github.com/anthropics/skills): Anthropic&#39;s own Agent Skills: the reference for how a skill folder should look. *(thin team; caution: Licensed per skill — check each skill folder&#39;s LICENSE before reusing)*
 - [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp): A local code graph agents can query instead of re-reading the whole repo every time.
 - [garrytan/gstack](https://github.com/garrytan/gstack): Review, QA and a destructive-command guard, so agent-written code ships with evidence. *(thin team)*
 - [obra/superpowers](https://github.com/obra/superpowers): A skills library that makes coding agents brainstorm, plan and test before they write code. *(thin team)*
@@ -220,7 +222,7 @@ find useful.
 - Code tied to a product I sell is **FSL-1.1-MIT**: you can read it, run it and change it for
   most purposes, but you can't use it to build a competing product. Two years after each release,
   that release becomes MIT.
-- The repo's own tooling (`tools/`, `.githooks/`, `.github/`, `templates/`) is MIT. See
+- The repo's own tooling (`tools/`, `site/`, `.githooks/`, `.github/`, `templates/`) is MIT. See
   [LICENSE](LICENSE).
 - Product names, logos and artwork are not licensed at all. See [NOTICE](NOTICE).
 
@@ -244,11 +246,12 @@ order. Each one runs even if an earlier one fails, and any failure makes the exi
 |---|---|---|
 | 1 | tools tests | `node --test` over `tools/test/*.test.mjs` |
 | 2 | project tests | `npm test` in each `projects/<name>` whose `package.json` has a `test` script. A project with a `package-lock.json` but no `node_modules` fails with "run npm ci in projects/<name>" rather than being skipped |
-| 3 | `tools/check-spdx.mjs` | Every source file under `tools/` and `projects/*` has an `SPDX-License-Identifier` in its first 5 lines that matches its licence (`MIT` or `FSL-1.1-MIT`) |
+| 3 | `tools/check-spdx.mjs` | Every source file under `tools/`, `site/` and `projects/*` has an `SPDX-License-Identifier` in its first 5 lines that matches its licence (`MIT` or `FSL-1.1-MIT`) |
 | 4 | `tools/check-structure.mjs` | Every project has a `LICENSE` and a `README.md` with the headings from `templates/PROJECT_README.md`, and is listed on the shelves above |
 | 5 | `tools/check-forbidden.mjs` | Tracked and staged content holds none of the terms in a local denylist kept **outside** the repo (`%USERPROFILE%\.trust\denylist.txt`). It prints `path:line` only, never the term. Without a denylist it fails locally and is skipped, with a warning, in CI |
 | 6 | `tools/depot.mjs --check` | Every `projects/*` and `sentry-sam/` has a valid item file in `depot/items/`, every claim points at a test file that exists, and the cards, hero and README blocks match what the tool generates (rarity included) |
-| 7 | gitleaks | `gitleaks dir --redact` over the working tree, and `gitleaks git --staged --redact` over staged changes, using `.gitleaks.toml` (the default rules, with no allowlists) |
+| 7 | `tools/site-check.mjs` | Builds the walk-in site (`tools/build-site.mjs` → `site/dist`) and holds it to my own [static-site-guardrails](projects/static-site-guardrails/): `check-dist` (no source files, nothing over 300 KB), then every view and an open inspect panel of each kind at 360 and 1280 px with zero third-party requests, cookies, axe violations and console errors. Needs `npm ci` in `projects/static-site-guardrails` |
+| 8 | gitleaks | `gitleaks dir --redact` over the working tree, and `gitleaks git --staged --redact` over staged changes, using `.gitleaks.toml` (the default rules, with no allowlists) |
 
 **Where it runs**
 
@@ -258,8 +261,10 @@ order. Each one runs even if an earlier one fails, and any failure makes the exi
   pinned to commit SHAs, the token is read-only, and gitleaks is downloaded from its release with a
   fixed SHA-256 check.
 - `.github/workflows/finds-refresh.yml` refreshes the "Found in the wild" stats every Monday (or
-  on demand) and opens a pull request when they change. It is the only workflow with write access,
-  and the gate never needs the network: it reads the cached `depot/finds/_stats.json`.
+  on demand) and opens a pull request when they change. Its one job may push a branch and open a
+  pull request; the gate never needs the network: it reads the cached `depot/finds/_stats.json`.
+- `.github/workflows/pages.yml` rebuilds the walk-in site on every push to `main`, runs the same
+  site guardrails, and only then deploys it to GitHub Pages. Only its deploy job may write to Pages.
 
 **Where Sentry Sam lives**
 

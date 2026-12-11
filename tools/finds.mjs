@@ -16,7 +16,7 @@ import { REPO_ROOT, isMain } from './lib.mjs';
 
 export const FIND_CATEGORIES = ['workflow', 'design', 'content', 'agents', 'security', 'scraping', 'reference'];
 export const STATS_FILE = 'depot/finds/_stats.json';
-const FIELDS = { url: true, category: true, note: true, pairs_with: false, caution: false };
+const FIELDS = { url: true, category: true, note: true, pairs_with: false, caution: false, licence_note: false };
 const NAME = /^[A-Za-z0-9_.-]+$/;
 export const STALE_DAYS = 180;
 export const THIN_TEAM_RATIO = 5000;
@@ -41,6 +41,7 @@ export function validateFind(find, { file, knownIds = [] }) {
   if (!FIND_CATEGORIES.includes(find.category)) p.push(`${at}: category must be one of ${FIND_CATEGORIES.join(', ')}`);
   if (typeof find.note !== 'string' || !find.note.trim() || find.note.length > 112 || /\n/.test(find.note)) p.push(`${at}: note must be one line of 1-112 characters`);
   if ('caution' in find && (typeof find.caution !== 'string' || !find.caution.trim() || find.caution.length > 80)) p.push(`${at}: caution must be 1-80 characters`);
+  if ('licence_note' in find && (typeof find.licence_note !== 'string' || !/^[a-z0-9][a-z0-9 -]{0,23}$/.test(find.licence_note))) p.push(`${at}: licence_note must be a short lowercase label (1-24 characters), e.g. "per-skill"`);
   if ('pairs_with' in find) {
     if (!Array.isArray(find.pairs_with) || !find.pairs_with.length || !find.pairs_with.every((x) => typeof x === 'string')) p.push(`${at}: pairs_with must be a non-empty array of ids`);
     else for (const id of find.pairs_with) if (!knownIds.includes(id)) p.push(`${at}: pairs_with names "${id}", which is not one of my depot items`);
@@ -90,18 +91,27 @@ export function statsProblems(stats, finds) {
 
 /**
  * Flags for one repo's stats, judged as of the day they were fetched.
+ * A find that sets licence_note (e.g. "per-skill": the repo licenses each folder separately, so
+ * GitHub reports no single licence) does not get the "no licence" flag; its caution says what to check.
  * @param {{ stars: number, contributors: number|null, pushedAt: string, licence: string|null, archived: boolean }} s
  * @param {string} fetchedAt YYYY-MM-DD
+ * @param {{ licence_note?: string }} [find]
  */
-export function flagsFor(s, fetchedAt) {
+export function flagsFor(s, fetchedAt, find = {}) {
   const flags = [];
-  if (!s.licence || s.licence === 'NOASSERTION') flags.push("no licence: look, don't copy");
+  if ((!s.licence || s.licence === 'NOASSERTION') && !find.licence_note) flags.push("no licence: look, don't copy");
   else if (/^(AGPL|GPL)-/i.test(s.licence)) flags.push('copyleft');
   const days = (Date.parse(`${fetchedAt}T00:00:00Z`) - Date.parse(`${s.pushedAt}T00:00:00Z`)) / 86_400_000;
   if (days > STALE_DAYS) flags.push('stale');
   if (s.archived) flags.push('archived');
   if (s.contributors && s.stars / s.contributors > THIN_TEAM_RATIO) flags.push('thin team');
   return flags;
+}
+
+/** What to show as a find's licence: the SPDX id, else its licence_note, else "none". */
+export function licenceLabel(s, find = {}) {
+  if (s.licence && s.licence !== 'NOASSERTION') return s.licence;
+  return find.licence_note || 'none';
 }
 
 /** The page count in a GitHub Link header's rel="last", or null. */
@@ -170,7 +180,7 @@ function table(root) {
   const lines = [`finds: stats as of ${stats.fetchedAt}`];
   for (const f of finds) {
     const s = stats.repos[f.repo];
-    lines.push(`${f.category.padEnd(9)} ${f.repo.padEnd(38)} ★${String(s.stars).padStart(7)}  ${String(s.contributors ?? '?').padStart(5)} contrib  ${String(s.licence ?? 'none').padEnd(12)} ${flagsFor(s, stats.fetchedAt).join(', ')}`);
+    lines.push(`${f.category.padEnd(9)} ${f.repo.padEnd(38)} ★${String(s.stars).padStart(7)}  ${String(s.contributors ?? '?').padStart(5)} contrib  ${licenceLabel(s, f).padEnd(12)} ${flagsFor(s, stats.fetchedAt, f).join(', ')}`);
   }
   return { problems, lines };
 }

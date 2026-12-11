@@ -80,16 +80,23 @@ folder in `projects/` has no item file.
 Commit with a message that names the item, then push. The `pre-commit` and `pre-push` hooks run the
 gate again, and CI runs it on GitHub.
 
+The walk-in site rebuilds itself: once the push reaches `main`, `.github/workflows/pages.yml` builds
+it from `depot/items`, `depot/finds` and the cards, checks it with static-site-guardrails and deploys
+it. To preview it first, run `node tools/build-site.mjs` and open `site/dist/index.html`, or run
+`node tools/site-check.mjs` for the full check.
+
 ## Adding a find (someone else's project)
 
 Finds are link cards only: nothing from the other project is copied into this repo.
 
 1. Add `depot/finds/<owner>__<repo>.json` with `url` (`https://github.com/<owner>/<repo>`),
    `category` (`workflow`, `design`, `content`, `agents`, `security`, `scraping` or `reference`),
-   and a one-line `note`. Optional: `pairs_with` (ids of items in `depot/items/`) and `caution`.
+   and a one-line `note`. Optional: `pairs_with` (ids of items in `depot/items/`), `caution`, and
+   `licence_note` (a short label such as `per-skill`, for a repo that licenses each folder separately
+   so GitHub reports no single licence; it turns off the "no licence" flag, so say in `caution` what to check).
 2. Run `node tools/finds.mjs` to fetch its stats into `depot/finds/_stats.json` (set `GITHUB_TOKEN`
    to avoid the API's low anonymous rate limit). The gate itself never uses the network.
 3. Run `node tools/depot.mjs`, then the gate, then commit and push.
 
 Every Monday `.github/workflows/finds-refresh.yml` refreshes the stats and opens a pull request when
-they change.
+they change. Merging that pull request redeploys the walk-in site with the new numbers.

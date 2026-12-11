@@ -98,6 +98,19 @@ test('flag: no licence (missing or NOASSERTION)', () => {
   assert.deepEqual(flagsFor({ ...base, licence: 'NOASSERTION' }, '2026-06-30'), ["no licence: look, don't copy"]);
 });
 
+test('licence_note: a find that licenses per folder skips "no licence", shows its note, and must be a short label', () => {
+  const noLicence = { ...base, licence: null };
+  assert.deepEqual(flagsFor(noLicence, '2026-06-30', { licence_note: 'per-skill' }), []);
+  assert.deepEqual(flagsFor({ ...noLicence, stars: 900_000 }, '2026-06-30', { licence_note: 'per-skill' }), ['thin team'], 'other flags still apply');
+  assert.deepEqual(flagsFor(noLicence, '2026-06-30', {}), ["no licence: look, don't copy"], 'without the note the flag fires');
+  const file = 'acme__widget.json';
+  assert.deepEqual(validateFind({ ...FIND, licence_note: 'per-skill' }, { file, knownIds: ['kit'] }), []);
+  for (const bad of ['', 'Per Skill', 'x'.repeat(25), 3]) assert.equal(validateFind({ ...FIND, licence_note: bad }, { file, knownIds: ['kit'] }).length, 1, String(bad));
+  const svg = renderFindCard({ ...FIND, repo: 'acme/widget', licence_note: 'per-skill' }, noLicence, '2026-06-30');
+  assert.match(svg, /per-skill/);
+  assert.doesNotMatch(svg, /no licence/);
+});
+
 test('flag: copyleft for AGPL and GPL only', () => {
   for (const l of ['AGPL-3.0', 'GPL-3.0', 'GPL-2.0']) assert.deepEqual(flagsFor({ ...base, licence: l }, '2026-06-30'), ['copyleft'], l);
   for (const l of ['MIT', 'Apache-2.0', 'BSD-3-Clause', 'LGPL-3.0']) assert.deepEqual(flagsFor({ ...base, licence: l }, '2026-06-30'), [], l);

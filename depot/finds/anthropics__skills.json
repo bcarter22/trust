@@ -4,5 +4,7 @@
   "note": "Anthropic's own Agent Skills: the reference for how a skill folder should look.",
   "pairs_with": [
     "ai-handoff-kit"
-  ]
+  ],
+  "caution": "Licensed per skill — check each skill folder's LICENSE before reusing",
+  "licence_note": "per-skill"
 }

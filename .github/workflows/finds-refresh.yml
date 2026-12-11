@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # push the refresh branch
-      pull-requests: write # open the pull request (needs "Allow GitHub Actions to create pull requests" in the repo settings)
+      contents: write # push the refresh branch (this job only; every other job and workflow stays read-only)
+      pull-requests: write # open the pull request ("Allow GitHub Actions to create and approve pull requests" is on)
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Check that every source file under projects/* and tools/ starts with an SPDX header that
+// Check that every source file under projects/*, tools/ and site/ starts with an SPDX header that
 // matches its licence:
-//   tools/            -> MIT (the repo tooling licence)
+//   tools/, site/     -> MIT (the repo tooling licence)
 //   projects/<name>/  -> whatever projects/<name>/LICENSE is: MIT or FSL-1.1-MIT
 // The header must appear in the first 5 lines as "SPDX-License-Identifier: <id>".
 // projects/sentry-sam is skipped for now, and the output says so.
@@ -52,6 +52,7 @@ export function checkSpdx(root = REPO_ROOT) {
   };
 
   checkDir('tools', MIT);
+  checkDir('site', MIT);
 
   for (const name of projectNames(root)) {
     if (IGNORED_PROJECTS.includes(name)) {

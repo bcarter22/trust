@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { REPO_ROOT, isBinaryBuffer, isMain, projectNames, toPosix } from './lib.mjs';
-import { FIND_CATEGORIES, flagsFor, loadFinds, loadStats, statsProblems } from './finds.mjs';
+import { FIND_CATEGORIES, flagsFor, licenceLabel, loadFinds, loadStats, statsProblems } from './finds.mjs';
 
 // ---------------------------------------------------------------- schema
 
@@ -454,17 +454,18 @@ const FIND_GRAY = '#8a90a0';
 
 /**
  * A "found in the wild" card: dashed outline, gray tag, never a rarity colour.
- * @param {{ repo: string, url: string, category: string, note: string, pairs_with?: string[], caution?: string }} find
+ * @param {{ repo: string, url: string, category: string, note: string, pairs_with?: string[], caution?: string, licence_note?: string }} find
  * @param {{ stars: number, contributors: number|null, pushedAt: string, licence: string|null, archived: boolean }} s
  * @param {string} fetchedAt
  */
 export function renderFindCard(find, s, fetchedAt) {
   const [owner, name] = find.repo.split('/');
-  const flags = flagsFor(s, fetchedAt);
+  const flags = flagsFor(s, fetchedAt, find);
+  const lic = licenceLabel(s, find);
   const note = wrap(find.note, 54, 2);
   const title = `${find.repo}: found in the wild (${find.category})`;
-  const statLine = `by ${owner} · ★ ${compact(s.stars)} · ${compact(s.contributors)} contributors · ${s.licence || 'no licence'}`;
-  const desc = `${find.note} ${s.stars} stars, ${s.contributors ?? 'unknown'} contributors, licence ${s.licence || 'none'}, last push ${s.pushedAt} (stats as of ${fetchedAt}).${flags.length ? ` Flags: ${flags.join('; ')}.` : ''}${find.caution ? ` Caution: ${find.caution}.` : ''}${find.pairs_with ? ` Pairs with: ${find.pairs_with.join(', ')}.` : ''} An external project, linked only.`;
+  const statLine = `by ${owner} · ★ ${compact(s.stars)} · ${compact(s.contributors)} contributors · ${lic === 'none' ? 'no licence' : lic}`;
+  const desc = `${find.note} ${s.stars} stars, ${s.contributors ?? 'unknown'} contributors, licence ${lic}, last push ${s.pushedAt} (stats as of ${fetchedAt}).${flags.length ? ` Flags: ${flags.join('; ')}.` : ''}${find.caution ? ` Caution: ${find.caution}.` : ''}${find.pairs_with ? ` Pairs with: ${find.pairs_with.join(', ')}.` : ''} An external project, linked only.`;
   let x = 22;
   const pills = flags.map((fl) => {
     const w = Math.round(fl.length * 6.1 + 16);
@@ -538,14 +539,14 @@ export function findsBlock(fs) {
     L.push('');
     L.push('<p>');
     for (const f of g.finds) {
-      const flags = flagsFor(f.stats, fs.fetchedAt);
+      const flags = flagsFor(f.stats, fs.fetchedAt, f);
       const alt = `${f.repo} (found in the wild, ${g.category}): ${f.note}${flags.length ? ` Flags: ${flags.join('; ')}.` : ''}`;
       L.push(`<a href="${esc(f.url)}"><img src="${findCardPath(f.repo)}" width="420" alt="${esc(alt)}"></a>`);
     }
     L.push('</p>');
     L.push('');
     for (const f of g.finds) {
-      const flags = flagsFor(f.stats, fs.fetchedAt);
+      const flags = flagsFor(f.stats, fs.fetchedAt, f);
       const extra = [...flags, ...(f.caution ? [`caution: ${f.caution}`] : [])];
       L.push(`- [${cell(f.repo)}](${f.url}): ${cell(f.note)}${extra.length ? ` *(${cell(extra.join('; '))})*` : ''}`);
     }
@@ -572,6 +573,8 @@ export function replaceBlock(text, block, file = 'README.md') {
 
 const RARITY_SWATCH = { common: '⬜', uncommon: '🟩', rare: '🟦', epic: '🟪', legendary: '🟧' };
 const REPO = 'bcarter22/trust';
+/** Where the walk-in site is deployed (GitHub Pages). */
+export const SITE_URL = 'https://bcarter22.github.io/trust/';
 
 /** Items with their evidence, highest rarity first, then by name. */
 export function shelf(root, items) {
@@ -588,6 +591,8 @@ const altFor = (e) => `${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch
 /** The generated part of the root README. */
 export function rootBlock(entries, finds = { groups: [] }) {
   const L = [];
+  L.push(`<p align="center"><strong><a href="${SITE_URL}">🚪 Walk in: browse the depot</a></strong></p>`);
+  L.push('');
   L.push('<p align="center"><img src="depot/hero.svg" width="840" alt="The depot: a comic-style warehouse with shelves of crates under a big sign that reads THE DEPOT"></p>');
   L.push('');
   L.push("**A personally curated warehouse of things I've built. Every item is audited, tested where there's code, and free to take under its own licence.**");
