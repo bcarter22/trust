@@ -573,8 +573,8 @@ export function replaceBlock(text, block, file = 'README.md') {
 
 const RARITY_SWATCH = { common: '⬜', uncommon: '🟩', rare: '🟦', epic: '🟪', legendary: '🟧' };
 const REPO = 'bcarter22/trust';
-/** Where the walk-in site is deployed (GitHub Pages). */
-export const SITE_URL = 'https://bcarter22.github.io/trust/';
+/** Where the walk-in site is deployed: GitHub Pages, on a custom domain (https://bcarter22.github.io/trust/ redirects here). */
+export const SITE_URL = 'https://depot.brandoncarter.dev/';
 
 /** Items with their evidence, highest rarity first, then by name. */
 export function shelf(root, items) {

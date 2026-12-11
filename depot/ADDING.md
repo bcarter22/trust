@@ -80,8 +80,8 @@ folder in `projects/` has no item file.
 Commit with a message that names the item, then push. The `pre-commit` and `pre-push` hooks run the
 gate again, and CI runs it on GitHub.
 
-The walk-in site rebuilds itself: once the push reaches `main`, `.github/workflows/pages.yml` builds
-it from `depot/items`, `depot/finds` and the cards, checks it with static-site-guardrails and deploys
+The walk-in site at <https://depot.brandoncarter.dev/> rebuilds itself: once the push reaches `main`,
+`.github/workflows/pages.yml` builds it from `depot/items`, `depot/finds` and the cards, checks it with static-site-guardrails and deploys
 it. To preview it first, run `node tools/build-site.mjs` and open `site/dist/index.html`, or run
 `node tools/site-check.mjs` for the full check.
 

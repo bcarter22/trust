@@ -1,7 +1,7 @@
 # The depot
 
 <!-- depot:start -->
-<p align="center"><strong><a href="https://bcarter22.github.io/trust/">🚪 Walk in: browse the depot</a></strong></p>
+<p align="center"><strong><a href="https://depot.brandoncarter.dev/">🚪 Walk in: browse the depot</a></strong></p>
 
 <p align="center"><img src="depot/hero.svg" width="840" alt="The depot: a comic-style warehouse with shelves of crates under a big sign that reads THE DEPOT"></p>
 
