@@ -8,6 +8,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 <!-- depot:start -->
 - [`agent-approval-gate/`](agent-approval-gate/) (MIT, Epic): A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else.
 - [`ai-handoff-kit/`](ai-handoff-kit/) (MIT, Epic): Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents.
+- [`clone-sanitizer/`](clone-sanitizer/) (MIT, Epic): Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it.
 - [`mobile-privacy-guards/`](mobile-privacy-guards/) (MIT, Epic): Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config.
 - [`offline-license-keys/`](offline-license-keys/) (MIT, Epic): Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo.
 - [`polite-fetch/`](polite-fetch/) (MIT, Epic): A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is.

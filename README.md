@@ -47,6 +47,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 <a href="sentry-sam/"><img src="depot/cards/sentry-sam.svg" width="420" alt="Sentry Sam (trust subset), Legendary: The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage."></a>
 <a href="projects/agent-approval-gate/"><img src="depot/cards/agent-approval-gate.svg" width="420" alt="agent-approval-gate, Epic: A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else."></a>
 <a href="projects/ai-handoff-kit/"><img src="depot/cards/ai-handoff-kit.svg" width="420" alt="ai-handoff-kit, Epic: Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents."></a>
+<a href="projects/clone-sanitizer/"><img src="depot/cards/clone-sanitizer.svg" width="420" alt="clone-sanitizer, Epic: Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it."></a>
 <a href="projects/mobile-privacy-guards/"><img src="depot/cards/mobile-privacy-guards.svg" width="420" alt="mobile-privacy-guards, Epic: Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config."></a>
 <a href="projects/offline-license-keys/"><img src="depot/cards/offline-license-keys.svg" width="420" alt="offline-license-keys, Epic: Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo."></a>
 <a href="projects/polite-fetch/"><img src="depot/cards/polite-fetch.svg" width="420" alt="polite-fetch, Epic: A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is."></a>
@@ -60,6 +61,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
 | [agent-approval-gate](projects/agent-approval-gate/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/agent-approval-gate agent-approval-gate` |
 | [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
+| [clone-sanitizer](projects/clone-sanitizer/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 48 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/clone-sanitizer clone-sanitizer` |
 | [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
 | [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
 | [polite-fetch](projects/polite-fetch/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
@@ -82,6 +84,10 @@ agent-approval-gate:
 ai-handoff-kit:
 - gated-push commits only what you staged, never runs git add, and stops on failing tests or a secret-scan hit ([test](projects/ai-handoff-kit/test/gated-push.test.mjs))
 - A plan row marked done with no verify command is red: done needs evidence ([test](projects/ai-handoff-kit/test/plan-board.test.mjs))
+
+clone-sanitizer:
+- Git hooks and hook-like git config can&#39;t run after sanitising ([test](projects/clone-sanitizer/test/git.test.mjs))
+- A symlink that escapes the repo makes it fail closed ([test](projects/clone-sanitizer/test/symlink.test.mjs))
 
 mobile-privacy-guards:
 - Undeclared Android permissions fail the build ([test](projects/mobile-privacy-guards/test/android-permissions.test.mjs))

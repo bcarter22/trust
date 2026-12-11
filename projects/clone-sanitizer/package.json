@@ -1,0 +1,25 @@
+{
+  "name": "clone-sanitizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Before an AI agent or any tool works inside an untrusted clone, remove or neutralise everything that could run code or reconfigure the agent. Fails closed.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "clone-sanitize": "bin/clone-sanitize.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
