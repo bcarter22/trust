@@ -1,0 +1,16 @@
+{
+  "id": "mobile-privacy-guards",
+  "name": "mobile-privacy-guards",
+  "path": "projects/mobile-privacy-guards",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config.",
+  "who": "Anyone shipping a mobile or Capacitor app that promises no tracking or offline use",
+  "grab": true,
+  "pairs_with": ["static-site-guardrails"],
+  "claims": [
+    { "text": "Undeclared Android permissions fail the build", "test": "projects/mobile-privacy-guards/test/android-permissions.test.mjs" },
+    { "text": "Every network call must be listed with a reason", "test": "projects/mobile-privacy-guards/test/network-calls.test.mjs" }
+  ]
+}

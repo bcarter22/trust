@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+# EXAMPLE workflow: copy to .github/workflows/ in your app's repo and adjust the paths.
+# It assumes mobile-privacy-guards is vendored at tools/mobile-privacy-guards, e.g.
+#   npx degit bcarter22/trust/projects/mobile-privacy-guards tools/mobile-privacy-guards
+# and that the allowlists live in privacy/. No secrets are needed. Actions are pinned to full commit SHAs.
+name: mobile-privacy
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    env:
+      MPG: tools/mobile-privacy-guards/bin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # 2. Every network call in your own source is listed, with a reason.
+      - name: Network calls
+        run: node "$MPG/check-network-calls.mjs" --src src,android/app/src/main,ios/App --allow privacy/network.allow.json
+
+      # 3. The release Capacitor config loads the bundled files only (skip this step if you don't use Capacitor).
+      - name: Capacitor config
+        run: node "$MPG/check-capacitor-config.mjs" --config capacitor.config.ts --allow privacy/capacitor.allow.json
+
+      # 1. The MERGED manifest (yours plus every library's) asks only for allowlisted permissions.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install JS dependencies (Capacitor's Android library lives in node_modules)
+        run: npm ci --ignore-scripts
+      - name: Build the merged release manifest (no signing needed)
+        working-directory: android
+        run: ./gradlew --no-daemon :app:processReleaseMainManifest
+      - name: Android permissions
+        run: |
+          manifest=$(find android/app/build/intermediates -path '*merged_manifest*' -path '*release*' -name AndroidManifest.xml | head -n 1)
+          test -n "$manifest" || { echo "merged release manifest not found"; exit 1; }
+          node "$MPG/check-android-permissions.mjs" --manifest "$manifest" --allow privacy/permissions.allow.json
