@@ -11,6 +11,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 - [`mobile-privacy-guards/`](mobile-privacy-guards/) (MIT, Epic): Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config.
 - [`offline-license-keys/`](offline-license-keys/) (MIT, Epic): Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo.
 - [`polite-fetch/`](polite-fetch/) (MIT, Epic): A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is.
+- [`portfolio-mcp/`](portfolio-mcp/) (MIT, Epic): A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file.
 - [`privacy-first-astro-starter/`](privacy-first-astro-starter/) (MIT, Epic): Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one.
 - [`static-site-guardrails/`](static-site-guardrails/) (MIT, Epic): Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files.
 <!-- depot:end -->

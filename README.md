@@ -50,6 +50,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 <a href="projects/mobile-privacy-guards/"><img src="depot/cards/mobile-privacy-guards.svg" width="420" alt="mobile-privacy-guards, Epic: Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config."></a>
 <a href="projects/offline-license-keys/"><img src="depot/cards/offline-license-keys.svg" width="420" alt="offline-license-keys, Epic: Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo."></a>
 <a href="projects/polite-fetch/"><img src="depot/cards/polite-fetch.svg" width="420" alt="polite-fetch, Epic: A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is."></a>
+<a href="projects/portfolio-mcp/"><img src="depot/cards/portfolio-mcp.svg" width="420" alt="portfolio-mcp, Epic: A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file."></a>
 <a href="projects/privacy-first-astro-starter/"><img src="depot/cards/privacy-first-astro-starter.svg" width="420" alt="privacy-first-astro-starter, Epic: Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one."></a>
 <a href="projects/static-site-guardrails/"><img src="depot/cards/static-site-guardrails.svg" width="420" alt="static-site-guardrails, Epic: Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files."></a>
 </p>
@@ -62,6 +63,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
 | [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
 | [polite-fetch](projects/polite-fetch/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
+| [portfolio-mcp](projects/portfolio-mcp/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 2 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/portfolio-mcp portfolio-mcp` |
 | [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
 | [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
@@ -93,6 +95,10 @@ offline-license-keys:
 polite-fetch:
 - Every redirect hop is checked against that host&#39;s robots.txt ([test](projects/polite-fetch/test/redirects.test.mjs))
 - Matching follows RFC 9309 (longest match, Allow wins ties) ([test](projects/polite-fetch/test/robots-parse.test.mjs))
+
+portfolio-mcp:
+- Every tool is read-only; nothing can send or write ([test](projects/portfolio-mcp/test/server.test.mjs))
+- The PII check fails on phone, address or salary leaks ([test](projects/portfolio-mcp/test/pii.test.mjs))
 
 privacy-first-astro-starter:
 - Ships zero third-party requests and zero cookies ([test](projects/privacy-first-astro-starter/test/guardrails.test.mjs))

@@ -1,0 +1,37 @@
+{
+  "name": "portfolio-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A read-only MCP server template for portfolios: AI assistants can ask about your work, projects, availability and how to reach you.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./node": {
+      "types": "./index.d.ts",
+      "default": "./src/node.mjs"
+    }
+  },
+  "bin": {
+    "pmcp-generate": "bin/generate.mjs",
+    "pmcp-pii-check": "bin/pii-check.mjs"
+  },
+  "scripts": {
+    "generate": "node bin/generate.mjs --profile example/profile.json --out dist",
+    "pii-check": "node bin/pii-check.mjs example/profile.json",
+    "guardrails": "node scripts/guardrails.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
