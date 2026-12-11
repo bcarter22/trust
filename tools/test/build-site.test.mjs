@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { REPO_ROOT } from '../lib.mjs';
 import { PAGES, buildSite, renderLadder, viewWeights, writeSite } from '../build-site.mjs';
-import { MARK_END, MARK_START, write } from '../depot.mjs';
+import { MARK_END, MARK_START, loadItems, write } from '../depot.mjs';
 import { statsJson } from '../finds.mjs';
 
 for (const k of Object.keys(process.env)) if (/^GIT_/i.test(k)) delete process.env[k];
@@ -135,4 +135,28 @@ test('a missing card is reported, not silently re-drawn', () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('depot.json lists every item and find with the fields other sites rely on', () => {
+  const { files, problems } = buildSite(REPO_ROOT);
+  assert.deepEqual(problems, []);
+  const feed = JSON.parse(files['depot.json']);
+  const ids = loadItems(REPO_ROOT).items.map((i) => i.id).sort();
+  assert.deepEqual(feed.items.map((i) => i.id).sort(), ids);
+  const RANK = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+  for (const it of feed.items) {
+    assert.deepEqual(Object.keys(it).sort(), ['grab', 'id', 'licence', 'maker', 'name', 'pairs_with', 'path', 'pitch', 'rarity', 'type']);
+    assert.ok(RANK.includes(it.rarity), it.rarity);
+    assert.ok(it.grab === null || it.grab === `npx degit bcarter22/trust/${it.path} ${it.id}`, it.grab);
+    for (const p of it.pairs_with) assert.ok(ids.includes(p), p);
+  }
+  const ranks = feed.items.map((i) => RANK.indexOf(i.rarity));
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => b - a), 'highest rarity first');
+  assert.ok(feed.finds.list.length > 0);
+  for (const f of feed.finds.list) {
+    assert.deepEqual(Object.keys(f).sort(), ['category', 'flags', 'name', 'note', 'url']);
+    assert.match(f.url, /^https:\/\/github\.com\//);
+    assert.ok(Array.isArray(f.flags) && f.flags.every((x) => typeof x === 'string'));
+  }
+  assert.equal(buildSite(REPO_ROOT).files['depot.json'], files['depot.json'], 'deterministic');
 });

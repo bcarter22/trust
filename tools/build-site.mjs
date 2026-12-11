@@ -493,6 +493,7 @@ export function buildSite(root = REPO_ROOT) {
   files[PAGES.shelves] = page({ file: PAGES.shelves, title: 'The depot: shelves', description: "A personally curated warehouse of things I've built, audited and tested.", main: shelvesMain(entries, findsByItem, itemNames) });
   files[PAGES.wild] = page({ file: PAGES.wild, title: 'The depot: found in the wild', description: "Other people's projects I use or recommend, as link cards with verified stats.", main: wildMain(fs, itemNames) });
   files[PAGES.how] = page({ file: PAGES.how, title: 'The depot: how it works', description: 'How rarity is computed, how to grab an item, and why to trust it.', main: howMain() });
+  files['depot.json'] = depotFeed(entries, fs);
   files['assets/site.css'] = CSS;
   files['assets/site.js'] = JS;
   files['assets/favicon.svg'] = FAVICON;
@@ -501,6 +502,41 @@ export function buildSite(root = REPO_ROOT) {
   for (const e of entries) files[`assets/cards/${e.item.id}.svg`] = read(`depot/cards/${e.item.id}.svg`);
   for (const g of fs.groups) for (const f of g.finds) files[`assets/finds/${findSlug(f.repo)}.svg`] = read(findCardPath(f.repo));
   return { files, problems: missing };
+}
+
+/**
+ * depot.json: a machine-readable copy of the shelves for other sites and AI assistants.
+ * Same data as the pages, no timestamps beyond the finds' own stats date, so it is deterministic.
+ */
+export function depotFeed(entries, fs) {
+  const feed = {
+    v: 1,
+    source: `https://github.com/${REPO}`,
+    site: 'https://depot.brandoncarter.dev/',
+    items: entries.map(({ item, rarity }) => ({
+      id: item.id,
+      name: item.name,
+      type: item.type,
+      maker: item.maker,
+      licence: item.licence,
+      rarity,
+      pitch: item.pitch,
+      path: item.path,
+      grab: item.grab ? `npx degit ${REPO}/${item.path} ${item.id}` : null,
+      pairs_with: item.pairs_with || [],
+    })),
+    finds: {
+      statsFetchedAt: fs.fetchedAt,
+      list: fs.groups.flatMap((g) => g.finds.map((f) => ({
+        name: f.repo,
+        url: f.url,
+        category: f.category,
+        note: f.note,
+        flags: flagsFor(f.stats, fs.fetchedAt, f).map((k) => (FLAG_ICON[k] || [null, k])[1]),
+      }))),
+    },
+  };
+  return JSON.stringify(feed, null, 2) + '\n';
 }
 
 /** Bytes each view downloads: the HTML plus every asset it references. */
