@@ -47,6 +47,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 <a href="sentry-sam/"><img src="depot/cards/sentry-sam.svg" width="420" alt="Sentry Sam (trust subset), Legendary: The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage."></a>
 <a href="projects/agent-approval-gate/"><img src="depot/cards/agent-approval-gate.svg" width="420" alt="agent-approval-gate, Epic: A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else."></a>
 <a href="projects/ai-handoff-kit/"><img src="depot/cards/ai-handoff-kit.svg" width="420" alt="ai-handoff-kit, Epic: Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents."></a>
+<a href="projects/check-calibrator/"><img src="depot/cards/check-calibrator.svg" width="420" alt="check-calibrator, Epic: Proves a test, verify script or AI judge can fail: it must pass good answers and catch broken ones."></a>
 <a href="projects/claims-ledger/"><img src="depot/cards/claims-ledger.svg" width="420" alt="claims-ledger, Epic: Fails the build when a number on your site has no sourced ledger entry, then publishes the ledger."></a>
 <a href="projects/clone-sanitizer/"><img src="depot/cards/clone-sanitizer.svg" width="420" alt="clone-sanitizer, Epic: Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it."></a>
 <a href="projects/mobile-privacy-guards/"><img src="depot/cards/mobile-privacy-guards.svg" width="420" alt="mobile-privacy-guards, Epic: Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config."></a>
@@ -62,6 +63,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
 | [agent-approval-gate](projects/agent-approval-gate/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/agent-approval-gate agent-approval-gate` |
 | [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
+| [check-calibrator](projects/check-calibrator/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 40 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/check-calibrator check-calibrator` |
 | [claims-ledger](projects/claims-ledger/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/claims-ledger claims-ledger` |
 | [clone-sanitizer](projects/clone-sanitizer/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 48 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/clone-sanitizer clone-sanitizer` |
 | [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
@@ -86,6 +88,10 @@ agent-approval-gate:
 ai-handoff-kit:
 - gated-push commits only what you staged, never runs git add, and stops on failing tests or a secret-scan hit ([test](projects/ai-handoff-kit/test/gated-push.test.mjs))
 - A plan row marked done with no verify command is red: done needs evidence ([test](projects/ai-handoff-kit/test/plan-board.test.mjs))
+
+check-calibrator:
+- A check that lets any mutant through is flagged blind ([test](projects/check-calibrator/test/calibrate.test.mjs))
+- A check that rejects a known-good answer is flagged over-strict ([test](projects/check-calibrator/test/calibrate.test.mjs))
 
 claims-ledger:
 - A number with no sourced ledger entry fails the build ([test](projects/claims-ledger/test/rules.test.mjs))

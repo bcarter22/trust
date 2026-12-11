@@ -8,6 +8,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 <!-- depot:start -->
 - [`agent-approval-gate/`](agent-approval-gate/) (MIT, Epic): A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else.
 - [`ai-handoff-kit/`](ai-handoff-kit/) (MIT, Epic): Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents.
+- [`check-calibrator/`](check-calibrator/) (MIT, Epic): Proves a test, verify script or AI judge can fail: it must pass good answers and catch broken ones.
 - [`claims-ledger/`](claims-ledger/) (MIT, Epic): Fails the build when a number on your site has no sourced ledger entry, then publishes the ledger.
 - [`clone-sanitizer/`](clone-sanitizer/) (MIT, Epic): Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it.
 - [`mobile-privacy-guards/`](mobile-privacy-guards/) (MIT, Epic): Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config.

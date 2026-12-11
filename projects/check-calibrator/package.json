@@ -1,0 +1,25 @@
+{
+  "name": "check-calibrator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Before you trust an automated check, prove it can fail: it must pass every known-good answer and fail every deliberately broken one.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "calibrate": "bin/calibrate.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

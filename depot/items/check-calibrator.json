@@ -1,0 +1,16 @@
+{
+  "id": "check-calibrator",
+  "name": "check-calibrator",
+  "path": "projects/check-calibrator",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Proves a test, verify script or AI judge can fail: it must pass good answers and catch broken ones.",
+  "who": "Anyone relying on automated checks, especially checks that grade AI-written work",
+  "grab": true,
+  "pairs_with": ["ai-handoff-kit", "agent-approval-gate"],
+  "claims": [
+    { "text": "A check that lets any mutant through is flagged blind", "test": "projects/check-calibrator/test/calibrate.test.mjs" },
+    { "text": "A check that rejects a known-good answer is flagged over-strict", "test": "projects/check-calibrator/test/calibrate.test.mjs" }
+  ]
+}
