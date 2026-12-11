@@ -20,7 +20,7 @@ import { FIND_CATEGORIES, flagsFor, licenceLabel, loadFinds, loadStats, statsPro
 
 export const TYPES = ['guide', 'tool', 'library', 'template', 'audit'];
 const REQUIRED = { id: 'string', name: 'string', path: 'string', type: 'string', maker: 'string', licence: 'string', pitch: 'string', who: 'string', grab: 'boolean' };
-const OPTIONAL = { claims: 'array', flagship: 'boolean' };
+const OPTIONAL = { claims: 'array', flagship: 'boolean', pairs_with: 'array' };
 const LIMITS = { name: 40, pitch: 112, who: 160 };
 
 /** Folders that must each have an item: every projects/<name>, plus sentry-sam/ if present. */
@@ -71,6 +71,12 @@ export function validateItem(item, { root = REPO_ROOT, file = '' } = {}) {
     if (lic.licence !== item.licence) p.push(`${at}: "licence" is ${item.licence} but ${item.path}/LICENSE says ${lic.licence}`);
     if (lic.maker !== item.maker) p.push(`${at}: "maker" is ${item.maker} but the licensor in ${item.path}/LICENSE is ${lic.maker}`);
   }
+  if ('pairs_with' in item) {
+    const ids = item.pairs_with;
+    if (!ids.length || !ids.every((x) => typeof x === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(x))) p.push(`${at}: "pairs_with" must be a non-empty list of item ids`);
+    else if (new Set(ids).size !== ids.length) p.push(`${at}: "pairs_with" names an item twice`);
+    else if (ids.includes(item.id)) p.push(`${at}: "pairs_with" cannot name the item itself`);
+  }
   for (const [n, c] of (item.claims || []).entries()) {
     const ca = `${at}: claims[${n}]`;
     if (!c || typeof c !== 'object' || Array.isArray(c)) { p.push(`${ca} must be an object`); continue; }
@@ -103,6 +109,8 @@ export function loadItems(root = REPO_ROOT) {
     if (p.length) problems.push(...p);
     else items.push(item);
   }
+  const ids = new Set(items.map((it) => it.id));
+  for (const it of items) for (const id of it.pairs_with || []) if (!ids.has(id)) problems.push(`depot/items/${it.id}.json: pairs_with names "${id}", which is not an item`);
   const seen = new Map();
   for (const it of items) {
     if (seen.has(it.path)) problems.push(`depot/items: ${it.id} and ${seen.get(it.path)} both point at ${it.path}`);

@@ -4,6 +4,7 @@
 //
 //   node bin/gated-push.mjs --test "<command>" -m "<message>"
 //                           [--no-push] [--require-secret-scan] [--allow-branch <name>]...
+//                           [--require-approval <dir>]
 //
 // Order:
 //   1. check this is a git repo on a named branch (not a detached HEAD)
@@ -13,6 +14,9 @@
 //   5. print the staged files and a diff stat
 //   6. secret scan of the staged changes with gitleaks, if it is on PATH; if it is missing, warn,
 //      or stop when --require-secret-scan is set
+//   6b. with --require-approval <dir>: a person must have signed off on this exact staged diff.
+//      The check is delegated to agent-approval-gate (`aag verify --staged --approvals <dir>`);
+//      if it rejects, or the verifier cannot be found, nothing is committed
 //   7. commit with your message (your git hooks still run)
 //   8. push the current branch to origin (skipped with --no-push)
 //
@@ -29,9 +33,13 @@ export const EXIT = {
   COMMIT_FAILED: 9,
   PUSH_FAILED: 10,
   SCANNER_ERROR: 11,
+  NOT_APPROVED: 12,
+  VERIFIER_MISSING: 13,
 };
 // The gitleaks command can be replaced with GATED_PUSH_GITLEAKS (a program name, or a .mjs/.js file
 // that is run with node). The tests use this; you normally don't need it.
+// Likewise GATED_PUSH_AAG names the approval verifier (default: `aag` on PATH, from
+// agent-approval-gate; a path to its bin/aag.mjs works too).
 
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
@@ -39,10 +47,9 @@ import { envWithoutGit, git, isMain, runCommand } from '../lib/run.mjs';
 
 export const PROTECTED = ['main', 'master'];
 
-function scanner(env) {
-  const name = env.GATED_PUSH_GITLEAKS || 'gitleaks';
-  return /\.(m?js)$/i.test(name) ? { cmd: process.execPath, pre: [name] } : { cmd: name, pre: [] };
-}
+const program = (name) => (/\.(m?js)$/i.test(name) ? { cmd: process.execPath, pre: [name] } : { cmd: name, pre: [] });
+const scanner = (env) => program(env.GATED_PUSH_GITLEAKS || 'gitleaks');
+const verifier = (env) => program(env.GATED_PUSH_AAG || 'aag');
 
 /** Run the whole flow. log(line) gets every line of output. Resolves to an exit code. */
 export async function gatedPush(argv, { cwd = process.cwd(), env = process.env, log = console.log } = {}) {
@@ -56,6 +63,7 @@ export async function gatedPush(argv, { cwd = process.cwd(), env = process.env, 
         'no-push': { type: 'boolean', default: false },
         'require-secret-scan': { type: 'boolean', default: false },
         'allow-branch': { type: 'string', multiple: true, default: [] },
+        'require-approval': { type: 'string' },
       },
     }));
   } catch (e) {
@@ -63,7 +71,7 @@ export async function gatedPush(argv, { cwd = process.cwd(), env = process.env, 
     return EXIT.USAGE;
   }
   if (!values.test || !values.message || !values.message.trim()) {
-    log('usage: gated-push --test "<command>" -m "<message>" [--no-push] [--require-secret-scan] [--allow-branch <name>]');
+    log('usage: gated-push --test "<command>" -m "<message>" [--no-push] [--require-secret-scan] [--allow-branch <name>] [--require-approval <dir>]');
     return EXIT.USAGE;
   }
 
@@ -128,6 +136,23 @@ export async function gatedPush(argv, { cwd = process.cwd(), env = process.env, 
     return EXIT.SCANNER_ERROR;
   } else {
     log('gated-push: secret scan clean');
+  }
+
+  // 6b. Human approval of this exact diff.
+  if (values['require-approval'] !== undefined) {
+    const v = verifier(env);
+    const res = spawnSync(v.cmd, [...v.pre, 'verify', '--staged', '--approvals', values['require-approval']], { cwd, encoding: 'utf8', env: envWithoutGit(env) });
+    if (res.error && res.error.code === 'ENOENT') {
+      log('gated-push: --require-approval is set but the approval verifier (aag, from agent-approval-gate) was not found; nothing was committed');
+      return EXIT.VERIFIER_MISSING;
+    }
+    const said = (res.stdout + res.stderr).trimEnd();
+    if (said) log(said);
+    if (res.status !== 0) {
+      log('gated-push: this staged change has no valid approval; nothing was committed. Run `aag request --staged` and have the approver sign it.');
+      return EXIT.NOT_APPROVED;
+    }
+    log('gated-push: approval verified');
   }
 
   // 7. Commit.

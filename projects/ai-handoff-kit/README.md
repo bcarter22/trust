@@ -23,7 +23,8 @@ the evidence, gate the commit.
     AGENT-RULES.md). It never overwrites a file and reports what it skipped.
   - `gated-push.mjs --test "<cmd>" -m "<msg>"` commits only what you staged, after the tests pass
     and a gitleaks secret scan is clean, then pushes the branch. It refuses `main`/`master` unless
-    you pass `--allow-branch`.
+    you pass `--allow-branch`. With `--require-approval <dir>` it also needs a person's signed
+    approval of the exact staged diff (see [agent-approval-gate](../agent-approval-gate/)).
   - `plan-board.mjs [PLAN.md]` runs the check command in each row of a PLAN.md table and prints a
     green/red board.
 
@@ -45,6 +46,10 @@ node bin/init-handoff.mjs path/to/your-project
 node bin/gated-push.mjs --test "npm test" -m "Add recipe search"
 node bin/gated-push.mjs --test "npm test" -m "WIP" --no-push --require-secret-scan
 
+# only commit if a person signed off on this exact staged diff (needs agent-approval-gate's aag
+# on PATH, or GATED_PUSH_AAG=path/to/agent-approval-gate/bin/aag.mjs)
+node bin/gated-push.mjs --test "npm test" -m "Add recipe search" --require-approval ../approvals
+
 # show a green/red board for a plan
 node bin/plan-board.mjs path/to/PLAN.md
 node bin/plan-board.mjs path/to/PLAN.md --json --timeout 120000
@@ -65,6 +70,8 @@ node bin/plan-board.mjs path/to/PLAN.md --json --timeout 120000
 | 9 | `git commit` failed (for example, a hook rejected it) |
 | 10 | push failed (the commit stays local) |
 | 11 | the secret scanner itself failed to run |
+| 12 | `--require-approval`: no valid approval for the staged diff |
+| 13 | `--require-approval`: the approval verifier (`aag`) was not found, so nothing was committed |
 
 `plan-board` expects a table with the columns `id`, `title`, `status` and `verify`. A row with a
 command is green if the command exits 0, and red if it fails or times out (60 seconds by default).
@@ -83,7 +90,10 @@ npm test      # node --test test/*.test.mjs
   there's no network. It covers the happy path (only staged files committed, branch pushed),
   `--no-push`, nothing staged, failing tests, secrets found, scanner missing (warn vs.
   `--require-secret-scan`), scanner error, protected branch, commit rejected by a hook, push
-  failure, usage errors, and that every exit code is different. The tests clear all `GIT_*`
+  failure, usage errors, and that every exit code is different. `--require-approval` passes with
+  an approved change, blocks a rejected one, fails closed when the verifier is missing, and is
+  never consulted without the flag (stand-in verifier here; agent-approval-gate's own tests run the
+  real `gated-push` with a real signed approval). The tests clear all `GIT_*`
   environment variables first, and one test proves the test command never sees them.
 - **plan-board:** fixtures for a good plan, a failing row, a malformed table and a hanging command
   (killed at the timeout, with its child processes). Also missing separators, duplicate ids,

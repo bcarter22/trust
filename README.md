@@ -45,6 +45,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 
 <p>
 <a href="sentry-sam/"><img src="depot/cards/sentry-sam.svg" width="420" alt="Sentry Sam (trust subset), Legendary: The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage."></a>
+<a href="projects/agent-approval-gate/"><img src="depot/cards/agent-approval-gate.svg" width="420" alt="agent-approval-gate, Epic: A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else."></a>
 <a href="projects/ai-handoff-kit/"><img src="depot/cards/ai-handoff-kit.svg" width="420" alt="ai-handoff-kit, Epic: Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents."></a>
 <a href="projects/offline-license-keys/"><img src="depot/cards/offline-license-keys.svg" width="420" alt="offline-license-keys, Epic: Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo."></a>
 <a href="projects/static-site-guardrails/"><img src="depot/cards/static-site-guardrails.svg" width="420" alt="static-site-guardrails, Epic: Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files."></a>
@@ -53,7 +54,8 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | Item | Rarity | Evidence | Get it |
 |---|---|---|---|
 | [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
-| [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | code with 31 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
+| [agent-approval-gate](projects/agent-approval-gate/) | 🟪 Epic | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/agent-approval-gate agent-approval-gate` |
+| [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
 | [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
 | [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
@@ -63,6 +65,11 @@ Sentry Sam (trust subset):
 - Gmail is read with exactly one body-less GET to the one allowlisted path; anything else makes no request ([test](sentry-sam/guard/tests/readonly-get.test.mjs))
 - With no account key on the page it stays silent: zero requests ([test](sentry-sam/guard/tests/raw-headers.test.mjs))
 - Licence keys are checked offline: verify() makes no network request, and a mistyped key is caught before any signature work ([test](sentry-sam/tests/license-verify.test.mjs))
+
+agent-approval-gate:
+- An approval only matches the exact diff it was given for ([test](projects/agent-approval-gate/test/approval.test.mjs))
+- Replayed or expired approvals are rejected ([test](projects/agent-approval-gate/test/approval.test.mjs))
+- Any edit to the audit log is detected ([test](projects/agent-approval-gate/test/audit-log.test.mjs))
 
 ai-handoff-kit:
 - gated-push commits only what you staged, never runs git add, and stops on failing tests or a secret-scan hit ([test](projects/ai-handoff-kit/test/gated-push.test.mjs))

@@ -163,6 +163,23 @@ test('schema: unknown fields, wrong types and bad values are rejected', () => {
   }
 });
 
+test('pairs_with: a list of other item ids; an unknown id fails the whole run', () => {
+  const r = repo();
+  try {
+    const v = (it) => validateItem(it, { root: r.root, file: 'depot/items/kit.json' }).join('\n');
+    assert.equal(v(item({ pairs_with: ['other-kit'] })), '');
+    assert.match(v(item({ pairs_with: [] })), /non-empty list of item ids/);
+    assert.match(v(item({ pairs_with: ['Bad Id'] })), /non-empty list of item ids/);
+    assert.match(v(item({ pairs_with: ['a', 'a'] })), /names an item twice/);
+    assert.match(v(item({ pairs_with: ['kit'] })), /cannot name the item itself/);
+    assert.match(v(item({ pairs_with: 'other-kit' })), /"pairs_with" must be an array/);
+    writeFileSync(join(r.root, 'depot/items/kit.json'), JSON.stringify(item({ pairs_with: ['ghost'] })));
+    assert.match(loadItems(r.root).problems.join('\n'), /pairs_with names "ghost", which is not an item/);
+  } finally {
+    r.cleanup();
+  }
+});
+
 test('a claim pointing at a missing test fails, and so does one outside the item or not a test', () => {
   const r = repo({ 'projects/kit/README.md': '# x\n' });
   try {

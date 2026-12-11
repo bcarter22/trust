@@ -1,0 +1,28 @@
+{
+  "name": "agent-approval-gate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Human approval for AI-agent code changes: sign off on the exact diff with a key the agent never holds, enforce it in CI, and keep a tamper-evident log.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "aag": "bin/aag.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.3.0"
+  }
+}

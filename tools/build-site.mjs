@@ -106,7 +106,7 @@ ${main}
 
 // ---------------------------------------------------------------- shelves
 
-function itemPanel(e, findsByItem) {
+function itemPanel(e, findsByItem, itemNames) {
   const { item, ev, rarity } = e;
   const s = ev.stats;
   const id = `i-${item.id}`;
@@ -132,8 +132,10 @@ function itemPanel(e, findsByItem) {
     L.push('</ul>');
   }
   const pairs = findsByItem.get(item.id) || [];
-  if (pairs.length) {
+  const mine = item.pairs_with || [];
+  if (pairs.length || mine.length) {
     L.push('<h4>Pairs with</h4><ul class="pairs">');
+    for (const id of mine) L.push(`<li><a href="#i-${esc(id)}">${esc(itemNames.get(id) || id)}</a> (on these shelves)</li>`);
     for (const f of pairs) L.push(`<li><a href="${PAGES.wild}#f-${esc(findSlug(f.repo))}">${esc(f.repo)}</a></li>`);
     L.push('</ul>');
   }
@@ -150,7 +152,7 @@ function itemPanel(e, findsByItem) {
   return L.join('\n');
 }
 
-function shelvesMain(entries, findsByItem) {
+function shelvesMain(entries, findsByItem, itemNames) {
   const makers = [...new Set(entries.map((e) => e.item.maker))].sort((a, b) => a.localeCompare(b, 'en'));
   const types = TYPES.filter((t) => entries.some((e) => e.item.type === t));
   const rarities = [...RARITIES].reverse().filter((r) => entries.some((e) => e.rarity === r));
@@ -169,7 +171,7 @@ function shelvesMain(entries, findsByItem) {
     L.push(`<li data-rarity="${e.rarity}" data-type="${esc(e.item.type)}" data-maker="${esc(e.item.maker)}"><a class="card r-${e.rarity}" href="#i-${esc(e.item.id)}"><img src="assets/cards/${esc(e.item.id)}.svg" width="420" height="240" alt="${esc(`${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch}`)}"></a></li>`);
   }
   L.push('</ul>');
-  for (const e of entries) L.push(itemPanel(e, findsByItem));
+  for (const e of entries) L.push(itemPanel(e, findsByItem, itemNames));
   return L.join('\n');
 }
 
@@ -488,7 +490,7 @@ export function buildSite(root = REPO_ROOT) {
   const itemNames = new Map(items.map((i) => [i.id, i.name]));
 
   const files = {};
-  files[PAGES.shelves] = page({ file: PAGES.shelves, title: 'The depot: shelves', description: "A personally curated warehouse of things I've built, audited and tested.", main: shelvesMain(entries, findsByItem) });
+  files[PAGES.shelves] = page({ file: PAGES.shelves, title: 'The depot: shelves', description: "A personally curated warehouse of things I've built, audited and tested.", main: shelvesMain(entries, findsByItem, itemNames) });
   files[PAGES.wild] = page({ file: PAGES.wild, title: 'The depot: found in the wild', description: "Other people's projects I use or recommend, as link cards with verified stats.", main: wildMain(fs, itemNames) });
   files[PAGES.how] = page({ file: PAGES.how, title: 'The depot: how it works', description: 'How rarity is computed, how to grab an item, and why to trust it.', main: howMain() });
   files['assets/site.css'] = CSS;

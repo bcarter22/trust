@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# agent-approval-gate pre-push hook (template). Copy to .git/hooks/pre-push, or into your
+# core.hooksPath folder, and make it executable.
+#
+# Refuses a push unless every pushed branch's change (from its merge base with $AAG_BASE_REF) has a
+# matching, signed approval in .approvals/<diffHash>.json, committed or not. The approver allowlist
+# is read from .github/approval-keys.json on $AAG_BASE_REF, never from the change being pushed.
+#
+# ADVISORY ONLY: anyone (or any agent) that controls this machine can run `git push --no-verify`,
+# delete this file or change core.hooksPath. The check that cannot be skipped is the server-side
+# one (templates/approval-check.yml) made required by branch protection.
+#
+#   AAG           path to bin/aag.mjs   (default: tools/agent-approval-gate/bin/aag.mjs)
+#   AAG_BASE_REF  branch to compare with (default: origin/main)
+AAG="${AAG:-tools/agent-approval-gate/bin/aag.mjs}"
+exec node "$AAG" verify --pre-push --base-ref "${AAG_BASE_REF:-origin/main}"
