@@ -1,0 +1,16 @@
+{
+  "id": "claims-ledger",
+  "name": "claims-ledger",
+  "path": "projects/claims-ledger",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Fails the build when a number on your site has no sourced ledger entry, then publishes the ledger.",
+  "who": "Anyone publishing numbers about their work who wants each figure traceable",
+  "grab": true,
+  "pairs_with": ["static-site-guardrails", "privacy-first-astro-starter"],
+  "claims": [
+    { "text": "A number with no sourced ledger entry fails the build", "test": "projects/claims-ledger/test/rules.test.mjs" },
+    { "text": "Unused or missing ledger entries fail the build", "test": "projects/claims-ledger/test/rules.test.mjs" }
+  ]
+}

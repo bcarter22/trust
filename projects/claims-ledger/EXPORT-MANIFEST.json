@@ -1,0 +1,175 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 28,
+      "sha256": "6d54dc4153b2ddbc00996a60ad0cb0b2503b7e62466aa425bb95dfae51d5584c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "9c8ea3bb46dcb047ad6f871285224441ee6b60e1a6eca453981a929598c0b4b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8584,
+      "sha256": "fb65cce2afd87561a4f08f2ef8996fbac2df89de37e3917ed920c21f61184ecc"
+    },
+    {
+      "path": "bin/claims.mjs",
+      "bytes": 5611,
+      "sha256": "fd05bbe473d46ca8d7cca7e61ed713f8d1c7c000fd1b06cbe84c688aee5e8819"
+    },
+    {
+      "path": "examples/astro/astro.config.mjs",
+      "bytes": 351,
+      "sha256": "a62a8e4d3cd1776d43c855d818895c299c3859c41ce1b3ffee5f15ecd55c2408"
+    },
+    {
+      "path": "examples/astro/claims-integration.mjs",
+      "bytes": 3048,
+      "sha256": "d27d07c5ea40b01cb2597043564bf96b8e531946b3b047f11bff4d34d3cbdbe2"
+    },
+    {
+      "path": "examples/astro/claims.json",
+      "bytes": 110,
+      "sha256": "fa678ee1c3399bc39c9a59459052d6450632bb080ca5e32fd8113e7c87fbbda4"
+    },
+    {
+      "path": "examples/astro/src/pages/index.astro",
+      "bytes": 424,
+      "sha256": "f79378c3449f4150f26afcc81bb4d93470e79159758abda3e1701104398e0b04"
+    },
+    {
+      "path": "examples/html/claims.json",
+      "bytes": 110,
+      "sha256": "fa678ee1c3399bc39c9a59459052d6450632bb080ca5e32fd8113e7c87fbbda4"
+    },
+    {
+      "path": "examples/html/index.html",
+      "bytes": 455,
+      "sha256": "7a090accaf9d5c1e292018a68d43659595504944215b677e78ecb8ac028270a6"
+    },
+    {
+      "path": "examples/markdown/claims.json",
+      "bytes": 505,
+      "sha256": "3b3d0ad67cb7231a54441eaef5a6c731bd8f6e2b429498b935b03044010d20d6"
+    },
+    {
+      "path": "examples/markdown/content/about.md",
+      "bytes": 637,
+      "sha256": "9299055641b93357658a8ebb72962f133edffe1cbf0a500417676cdca2a23fe9"
+    },
+    {
+      "path": "examples/markdown/content/press.md",
+      "bytes": 103,
+      "sha256": "a6611f4c08246f80106be394e6595ba9a70ac8fe9e2b018160e7ab2bce76ef51"
+    },
+    {
+      "path": "index.d.ts",
+      "bytes": 4204,
+      "sha256": "6e8fa33b05f6b0a793f3e1dae26aa7f9806a7d9d9c89fbb33dcd92c2977ad9bc"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 1824,
+      "sha256": "2f8a288ac0506c8f623c805e23ce2d8600ebd4d5a5548d569c5980d6f17db9c4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 686,
+      "sha256": "6799c06734c21debd5741c5f7554396b679f78fb1718a51a170271eb2fb2533d"
+    },
+    {
+      "path": "src/browser.mjs",
+      "bytes": 4759,
+      "sha256": "d550e538fdf152b44ccd53a3cf03ab3a1dcccc9e7dc449a84d7790c0bdfefeb6"
+    },
+    {
+      "path": "src/build.mjs",
+      "bytes": 5688,
+      "sha256": "1ddfedda3c1589f1f1630e9b77b02d066502fb9b7c3932c380583380dfe0f8be"
+    },
+    {
+      "path": "src/check.mjs",
+      "bytes": 5165,
+      "sha256": "6fd8874808214b6622b830ae468dd25d0fb6f17f8f78b4104cb0ecaedd87f42a"
+    },
+    {
+      "path": "src/extract.mjs",
+      "bytes": 6552,
+      "sha256": "5d6b47b6cea6f6ca5fd8e08bef94f835bee7d5dd29d2e7fbb4cdd0cb08690e1e"
+    },
+    {
+      "path": "src/figures.mjs",
+      "bytes": 6365,
+      "sha256": "974bbf002b00e28d2f2b030b22bea936f62c573ed370f7022c720223d2dd571e"
+    },
+    {
+      "path": "src/glob.mjs",
+      "bytes": 1926,
+      "sha256": "d4c4a51c832da9ef7009d1d7240026d191e8b7c6ea1fa767cf61e2f660cb96ea"
+    },
+    {
+      "path": "src/index.mjs",
+      "bytes": 630,
+      "sha256": "0e5d652652f5c8dd6985b21ca6bbdd1de4ada3fc6a988e2ca2fbf8911b437cad"
+    },
+    {
+      "path": "src/ledger.mjs",
+      "bytes": 1845,
+      "sha256": "aa380ef2ae9ceecdbb57303c42c5d35aa55ef936aab9dd8678754e7a2420240a"
+    },
+    {
+      "path": "src/markers.mjs",
+      "bytes": 1209,
+      "sha256": "a4c8b655d8ddf267bd643b6189843022f7e39b797a8c4d0775422d8d2bc227e8"
+    },
+    {
+      "path": "src/rendered.mjs",
+      "bytes": 4658,
+      "sha256": "066ca17a7b0dbf6998b5a6219f5a14712e6c5190e7636876d81f93bdedb2f91d"
+    },
+    {
+      "path": "test/browser.test.mjs",
+      "bytes": 1966,
+      "sha256": "eadb72d26c2ad8925985cc4b48d0dd4cfe4b23a9976702bf7b069e55b8f85460"
+    },
+    {
+      "path": "test/build.test.mjs",
+      "bytes": 4986,
+      "sha256": "70f8864cb8a37e77b30967e1110fbe0300d13b55a4004c8f4c4a2a0a4fdbf409"
+    },
+    {
+      "path": "test/cli.test.mjs",
+      "bytes": 5354,
+      "sha256": "00da69b4622279d12f4d02d60b40df0f9feed52f33257cbaba571885bb5ddb1b"
+    },
+    {
+      "path": "test/helpers.mjs",
+      "bytes": 1655,
+      "sha256": "953624086b444deb007981e6160af13202d592d3c1ff6a6d1cfa4c7bd7e02f51"
+    },
+    {
+      "path": "test/ignore.test.mjs",
+      "bytes": 4317,
+      "sha256": "e608adc01a4aeb82e6b531c95c683dcc461ee6148641a73ea6745a5993eeb1ef"
+    },
+    {
+      "path": "test/manifest.test.mjs",
+      "bytes": 1579,
+      "sha256": "eafbbf10f06f51275441425d53dd1ab26a98e0b536f8ce3a824b356d0187e34c"
+    },
+    {
+      "path": "test/rendered.test.mjs",
+      "bytes": 3540,
+      "sha256": "09607a6dfbc36e7d757ade5d5a25bd49276d137639d0c02b4931c67bdd721bcd"
+    },
+    {
+      "path": "test/rules.test.mjs",
+      "bytes": 6207,
+      "sha256": "790233b448320439ee50b7c22d35957cd2e12842272619eda6774a717b2bd11f"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+const cards = ['Soups', 'Breads', 'Pickles'];
+const columns = 3;
+---
+<html lang="en">
+  <head><meta charset="utf-8"><title>Recipe box</title></head>
+  <body>
+    <main>
+      <h1>The recipe box</h1>
+      <p>[[1,240|recipes.total]] recipes, sorted into {cards.length} shelves.</p>
+      <ul class="grid-cols-3">{cards.map((c) => <li>{c}</li>)}</ul>
+      <p>&copy; 2026 Example Kitchen</p>
+    </main>
+  </body>
+</html>

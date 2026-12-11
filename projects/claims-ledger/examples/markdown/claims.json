@@ -1,0 +1,6 @@
+{
+  "recipes.total": { "value": 1240, "source": "https://example.com/stats/recipes", "date": "2026-12-01" },
+  "cooks.monthly": { "value": 3140, "source": "analytics export, November 2026 (monthly active accounts)", "date": "2026-12-01", "note": "Signed-in accounts only." },
+  "recipes.kitchen-tested-pct": { "value": 87, "source": "https://example.com/stats/tested", "date": "2026-11-28" },
+  "search.p95-ms": { "value": 120, "source": "npm run bench:search (95th percentile)", "date": "2026-11-20" }
+}

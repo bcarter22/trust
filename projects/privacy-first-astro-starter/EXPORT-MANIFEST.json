@@ -48,13 +48,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 137978,
-      "sha256": "ddd57256816cd7b5985d029e791cc30246ec96848ac029308d961eaf31cfc38d"
+      "bytes": 138009,
+      "sha256": "7452cfac6b62740c9dab3210a3198b7b156276343e9a9bdffa39fffc8702818a"
     },
     {
       "path": "package.json",
-      "bytes": 717,
-      "sha256": "e14f005a7db525e2d85e134eb6a05bf6706c83ff2ce4ad79210089d611c7c2c1"
+      "bytes": 763,
+      "sha256": "93f5f8d9528bee953285b4cc933743e678904c01dda8f72516d120f54a446864"
     },
     {
       "path": "playwright.config.mjs",
