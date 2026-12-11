@@ -1,36 +1,36 @@
 {
-  "fetchedAt": "2026-12-10",
+  "fetchedAt": "2026-12-11",
   "repos": {
     "ACE-Music/ACE-Step-1.5": {
-      "stars": 15744,
+      "stars": 15748,
       "contributors": 84,
       "pushedAt": "2026-11-08",
       "licence": "MIT",
       "archived": false
     },
     "D4Vinci/Scrapling": {
-      "stars": 108913,
+      "stars": 108926,
       "contributors": 60,
       "pushedAt": "2026-12-08",
       "licence": "BSD-3-Clause",
       "archived": false
     },
     "DeusData/codebase-memory-mcp": {
-      "stars": 49891,
-      "contributors": 254,
+      "stars": 49893,
+      "contributors": 255,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "Leonxlnx/taste-skill": {
-      "stars": 127967,
+      "stars": 127996,
       "contributors": 27,
-      "pushedAt": "2026-12-04",
+      "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "OpenCut-app/OpenCut": {
-      "stars": 100250,
+      "stars": 100255,
       "contributors": 101,
       "pushedAt": "2026-09-24",
       "licence": "MIT",
@@ -44,126 +44,126 @@
       "archived": false
     },
     "addyosmani/agent-skills": {
-      "stars": 123983,
+      "stars": 124007,
       "contributors": 112,
       "pushedAt": "2026-12-03",
       "licence": "MIT",
       "archived": false
     },
     "alibaba/page-agent": {
-      "stars": 29805,
+      "stars": 29806,
       "contributors": 34,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "andrewyng/openworker": {
-      "stars": 22870,
+      "stars": 22913,
       "contributors": 77,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "anthropics/skills": {
-      "stars": 206715,
+      "stars": 206761,
       "contributors": 17,
       "pushedAt": "2026-12-04",
       "licence": null,
       "archived": false
     },
     "debpalash/VoiceStudio": {
-      "stars": 125639,
+      "stars": 125667,
       "contributors": 181,
-      "pushedAt": "2026-12-10",
+      "pushedAt": "2026-12-11",
       "licence": "AGPL-3.0",
       "archived": false
     },
     "garrytan/gstack": {
-      "stars": 143390,
+      "stars": 143421,
       "contributors": 18,
-      "pushedAt": "2026-12-10",
+      "pushedAt": "2026-12-11",
       "licence": "MIT",
       "archived": false
     },
     "givemotion/givemotion": {
-      "stars": 461,
+      "stars": 468,
       "contributors": 1,
-      "pushedAt": "2026-12-06",
+      "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "harry0703/MoneyPrinterTurbo": {
-      "stars": 148712,
+      "stars": 148719,
       "contributors": 196,
       "pushedAt": "2026-12-09",
       "licence": "MIT",
       "archived": false
     },
     "krillinai/OpenCreator": {
-      "stars": 15024,
+      "stars": 15027,
       "contributors": 38,
       "pushedAt": "2026-12-10",
       "licence": "Apache-2.0",
       "archived": false
     },
     "louislam/uptime-kuma": {
-      "stars": 95401,
+      "stars": 95404,
       "contributors": 1172,
-      "pushedAt": "2026-12-10",
+      "pushedAt": "2026-12-11",
       "licence": "MIT",
       "archived": false
     },
     "meta/astryx": {
-      "stars": 35907,
+      "stars": 35916,
       "contributors": 162,
-      "pushedAt": "2026-12-10",
+      "pushedAt": "2026-12-11",
       "licence": "MIT",
       "archived": false
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "stars": 162166,
+      "stars": 162195,
       "contributors": 143,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "obra/superpowers": {
-      "stars": 335968,
+      "stars": 335995,
       "contributors": 44,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "public-apis/public-apis": {
-      "stars": 504157,
+      "stars": 504173,
       "contributors": 2579,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "ripienaar/free-for-dev": {
-      "stars": 145280,
+      "stars": 145287,
       "contributors": 2454,
       "pushedAt": "2026-12-10",
       "licence": null,
       "archived": false
     },
     "thedotmack/claude-mem": {
-      "stars": 122493,
+      "stars": 122501,
       "contributors": 451,
-      "pushedAt": "2026-12-10",
+      "pushedAt": "2026-12-11",
       "licence": "Apache-2.0",
       "archived": false
     },
     "upstash/context7": {
-      "stars": 66219,
+      "stars": 66224,
       "contributors": 149,
       "pushedAt": "2026-12-10",
       "licence": "MIT",
       "archived": false
     },
     "usestrix/strix": {
-      "stars": 79906,
+      "stars": 79919,
       "contributors": 82,
       "pushedAt": "2026-12-10",
       "licence": "Apache-2.0",

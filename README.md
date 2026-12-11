@@ -124,7 +124,7 @@ static-site-guardrails:
 
 Links only. Each project keeps its own licence; nothing here is copied or endorsed beyond my note.
 
-These are other people's projects that I use or recommend. Stars, contributors, licence and last push come from the GitHub API (as of 2026-12-10) and are refreshed weekly through a pull request. Flags are worked out from those numbers: *no licence* (look, don't copy), *copyleft* (AGPL/GPL), *stale* (no push for 180 days), *archived*, and *thin team* (more than 5,000 stars per contributor).
+These are other people's projects that I use or recommend. Stars, contributors, licence and last push come from the GitHub API (as of 2026-12-11) and are refreshed weekly through a pull request. Flags are worked out from those numbers: *no licence* (look, don't copy), *copyleft* (AGPL/GPL), *stale* (no push for 180 days), *archived*, and *thin team* (more than 5,000 stars per contributor).
 
 ### Workflow
 

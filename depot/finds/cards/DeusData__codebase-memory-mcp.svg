@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">DeusData/codebase-memory-mcp: found in the wild (workflow)</title>
-<desc id="d">A local code graph agents can query instead of re-reading the whole repo every time. 49891 stars, 254 contributors, licence MIT, last push 2026-12-10 (stats as of 2026-12-10). Pairs with: ai-handoff-kit. An external project, linked only.</desc>
+<desc id="d">A local code graph agents can query instead of re-reading the whole repo every time. 49893 stars, 255 contributors, licence MIT, last push 2026-12-10 (stats as of 2026-12-11). Pairs with: ai-handoff-kit. An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">WORKFLOW</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">codebase-memory-mcp</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by DeusData · ★ 49.9k · 254 contributors · MIT</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by DeusData · ★ 49.9k · 255 contributors · MIT</text>
 <text x="22" y="126" font-size="13" class="txt">A local code graph agents can query instead of</text>
 <text x="22" y="143" font-size="13" class="txt">re-reading the whole repo every time.</text>
 
