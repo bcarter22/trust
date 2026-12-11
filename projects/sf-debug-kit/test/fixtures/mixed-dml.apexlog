@@ -1,0 +1,25 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|EXECUTION_STARTED
+10:00:00.001 (1300000)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex
+10:00:00.001 (1450000)|METHOD_ENTRY|[2]|fAkC00000000Svc|acme.OnboardingService.activate(Id)
+10:00:00.001 (1600000)|DML_BEGIN|[14]|Op:Update|Type:User|Rows:1
+10:00:00.004 (4600000)|DML_END|[14]
+10:00:00.004 (4750000)|DML_BEGIN|[15]|Op:Insert|Type:Invoice__c|Rows:1
+10:00:00.004 (4900000)|EXCEPTION_THROWN|[15]|System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Invoice__c, original object: User: []
+10:00:00.005 (5050000)|DML_END|[15]
+10:00:00.005 (5200000)|METHOD_EXIT|[2]|fAkC00000000Svc|acme.OnboardingService.activate(Id)
+10:00:00.005 (5350000)|FATAL_ERROR|System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Invoice__c, original object: User: []
+10:00:00.005 (5500000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.005 (5650000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 0 out of 100
+  Number of query rows: 0 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 2 out of 150
+  Number of DML rows: 2 out of 10000
+  Maximum CPU time: 50 out of 10000
+  Maximum heap size: 2000 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.005 (5800000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.005 (5950000)|CODE_UNIT_FINISHED|execute_anonymous_apex
+10:00:00.006 (6100000)|EXECUTION_FINISHED

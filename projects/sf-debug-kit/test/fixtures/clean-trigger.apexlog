@@ -1,0 +1,31 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|demo.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|fAkT00000000Trg|OrderTrigger on Order__c trigger event BeforeInsert|__sfdc_trigger/OrderTrigger
+10:00:00.001 (1600000)|METHOD_ENTRY|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.001 (1750000)|METHOD_ENTRY|[18]|fAkC00000000Svc|acme.InvoiceService.draftInvoices(List<Order__c>)
+10:00:00.001 (1900000)|SOQL_EXECUTE_BEGIN|[24]|Aggregations:0|SELECT Id, Status__c FROM Invoice__c WHERE Status__c = 'Open' AND Customer__c IN :customerIds
+10:00:00.003 (3900000)|SOQL_EXECUTE_END|[24]|Rows:3
+10:00:00.004 (4050000)|SOQL_EXECUTE_BEGIN|[31]|Aggregations:0|SELECT Id, Rate__c FROM Tax_Rate__c WHERE Region__c = :region LIMIT 1
+10:00:00.005 (5550000)|SOQL_EXECUTE_END|[31]|Rows:1
+10:00:00.005 (5700000)|SOQL_EXECUTE_BEGIN|[36]|Aggregations:1|SELECT COUNT(Id) total FROM Invoice__c WHERE CreatedDate = TODAY
+10:00:00.006 (6900000)|SOQL_EXECUTE_END|[36]|Rows:1
+10:00:00.007 (7050000)|USER_DEBUG|[40]|DEBUG|drafting 3 invoices
+10:00:00.007 (7200000)|DML_BEGIN|[44]|Op:Insert|Type:Invoice__c|Rows:3
+10:00:00.016 (16200000)|DML_END|[44]
+10:00:00.016 (16350000)|METHOD_EXIT|[18]|fAkC00000000Svc|acme.InvoiceService.draftInvoices(List<Order__c>)
+10:00:00.016 (16500000)|METHOD_EXIT|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.016 (16650000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.016 (16800000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 3 out of 100
+  Number of query rows: 12 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 1 out of 150
+  Number of DML rows: 1 out of 10000
+  Maximum CPU time: 140 out of 10000
+  Maximum heap size: 5200 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.016 (16950000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.017 (17100000)|CODE_UNIT_FINISHED|OrderTrigger on Order__c trigger event BeforeInsert
+10:00:00.017 (17250000)|EXECUTION_FINISHED

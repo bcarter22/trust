@@ -16,6 +16,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 - [`polite-fetch/`](polite-fetch/) (MIT, Epic): A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is.
 - [`portfolio-mcp/`](portfolio-mcp/) (MIT, Epic): A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file.
 - [`privacy-first-astro-starter/`](privacy-first-astro-starter/) (MIT, Epic): Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one.
+- [`sf-debug-kit/`](sf-debug-kit/) (MIT, Epic): Explains a Salesforce Apex/Flow debug log in plain English and redacts it before you ask an AI about it.
 - [`static-site-guardrails/`](static-site-guardrails/) (MIT, Epic): Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files.
 <!-- depot:end -->
 

@@ -1,0 +1,28 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|demo.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|fAkT00000000Trg|OrderTrigger on Order__c trigger event BeforeInsert|__sfdc_trigger/OrderTrigger
+10:00:00.001 (1600000)|METHOD_ENTRY|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.001 (1750000)|METHOD_ENTRY|[22]|fAkC00000000Svc|acme.InvoiceService.applyDiscount(Invoice__c, Decimal)
+10:00:00.001 (1900000)|EXCEPTION_THROWN|[57]|System.NullPointerException: Attempt to de-reference a null object
+10:00:00.002 (2050000)|METHOD_EXIT|[22]|fAkC00000000Svc|acme.InvoiceService.applyDiscount(Invoice__c, Decimal)
+10:00:00.002 (2200000)|METHOD_EXIT|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.002 (2350000)|FATAL_ERROR|System.NullPointerException: Attempt to de-reference a null object
+
+Class.acme.InvoiceService.applyDiscount: line 57, column 1
+Class.acme.OrderTriggerHandler.beforeInsert: line 22, column 1
+Trigger.OrderTrigger: line 3, column 1
+10:00:00.002 (2500000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.002 (2650000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 1 out of 100
+  Number of query rows: 4 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 0 out of 150
+  Number of DML rows: 0 out of 10000
+  Maximum CPU time: 60 out of 10000
+  Maximum heap size: 3000 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.002 (2800000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.002 (2950000)|CODE_UNIT_FINISHED|OrderTrigger on Order__c trigger event BeforeInsert
+10:00:00.003 (3100000)|EXECUTION_FINISHED

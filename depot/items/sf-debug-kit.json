@@ -1,0 +1,16 @@
+{
+  "id": "sf-debug-kit",
+  "name": "sf-debug-kit",
+  "path": "projects/sf-debug-kit",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Explains a Salesforce Apex/Flow debug log in plain English and redacts it before you ask an AI about it.",
+  "who": "Salesforce developers and admins, and anyone asking an AI about a log without leaking org data",
+  "grab": true,
+  "pairs_with": ["check-calibrator"],
+  "claims": [
+    { "text": "Uncaught exceptions are traced to class, method and line", "test": "projects/sf-debug-kit/test/diagnose.test.mjs" },
+    { "text": "Record IDs, emails and debug values are redacted before a log leaves your machine", "test": "projects/sf-debug-kit/test/redact.test.mjs" }
+  ]
+}

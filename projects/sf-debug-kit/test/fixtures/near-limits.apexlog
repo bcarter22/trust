@@ -1,0 +1,20 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|demo.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|fAkT00000000Trg|OrderTrigger on Order__c trigger event BeforeInsert|__sfdc_trigger/OrderTrigger
+10:00:00.001 (1600000)|METHOD_ENTRY|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.901 (901600000)|METHOD_EXIT|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.901 (901750000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.901 (901900000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 85 out of 100
+  Number of query rows: 340 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 2 out of 150
+  Number of DML rows: 2 out of 10000
+  Maximum CPU time: 9100 out of 10000
+  Maximum heap size: 5400000 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.902 (902050000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.902 (902200000)|CODE_UNIT_FINISHED|OrderTrigger on Order__c trigger event BeforeInsert
+10:00:00.902 (902350000)|EXECUTION_FINISHED

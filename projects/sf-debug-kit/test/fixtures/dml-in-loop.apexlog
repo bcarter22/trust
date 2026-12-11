@@ -1,0 +1,72 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|demo.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|fAkT00000000Trg|OrderTrigger on Order__c trigger event BeforeInsert|__sfdc_trigger/OrderTrigger
+10:00:00.001 (1600000)|METHOD_ENTRY|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.001 (1750000)|METHOD_ENTRY|[40]|fAkC00000000Svc|acme.InvoiceService.postLines(List<Invoice_Line__c>)
+10:00:00.001 (1900000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.003 (3900000)|DML_END|[48]
+10:00:00.004 (4050000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.006 (6050000)|DML_END|[48]
+10:00:00.006 (6200000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.008 (8200000)|DML_END|[48]
+10:00:00.008 (8350000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.010 (10350000)|DML_END|[48]
+10:00:00.010 (10500000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.012 (12500000)|DML_END|[48]
+10:00:00.012 (12650000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.014 (14650000)|DML_END|[48]
+10:00:00.014 (14800000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.016 (16800000)|DML_END|[48]
+10:00:00.016 (16950000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.018 (18950000)|DML_END|[48]
+10:00:00.019 (19100000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.021 (21100000)|DML_END|[48]
+10:00:00.021 (21250000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.023 (23250000)|DML_END|[48]
+10:00:00.023 (23400000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.025 (25400000)|DML_END|[48]
+10:00:00.025 (25550000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.027 (27550000)|DML_END|[48]
+10:00:00.027 (27700000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.029 (29700000)|DML_END|[48]
+10:00:00.029 (29850000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.031 (31850000)|DML_END|[48]
+10:00:00.032 (32000000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.034 (34000000)|DML_END|[48]
+10:00:00.034 (34150000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.036 (36150000)|DML_END|[48]
+10:00:00.036 (36300000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.038 (38300000)|DML_END|[48]
+10:00:00.038 (38450000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.040 (40450000)|DML_END|[48]
+10:00:00.040 (40600000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.042 (42600000)|DML_END|[48]
+10:00:00.042 (42750000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.044 (44750000)|DML_END|[48]
+10:00:00.044 (44900000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.046 (46900000)|DML_END|[48]
+10:00:00.047 (47050000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.049 (49050000)|DML_END|[48]
+10:00:00.049 (49200000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.051 (51200000)|DML_END|[48]
+10:00:00.051 (51350000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.053 (53350000)|DML_END|[48]
+10:00:00.053 (53500000)|DML_BEGIN|[48]|Op:Update|Type:Invoice_Line__c|Rows:1
+10:00:00.055 (55500000)|DML_END|[48]
+10:00:00.055 (55650000)|METHOD_EXIT|[40]|fAkC00000000Svc|acme.InvoiceService.postLines(List<Invoice_Line__c>)
+10:00:00.055 (55800000)|METHOD_EXIT|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.055 (55950000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.056 (56100000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 0 out of 100
+  Number of query rows: 0 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 25 out of 150
+  Number of DML rows: 25 out of 10000
+  Maximum CPU time: 900 out of 10000
+  Maximum heap size: 20000 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.056 (56250000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.056 (56400000)|CODE_UNIT_FINISHED|OrderTrigger on Order__c trigger event BeforeInsert
+10:00:00.056 (56550000)|EXECUTION_FINISHED

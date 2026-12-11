@@ -1,0 +1,7 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|demo.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|fAkT00000000Trg|OrderTrigger on Order__c trigger event BeforeInsert|__sfdc_trigger/OrderTrigger
+10:00:00.001 (1600000)|METHOD_ENTRY|[3]|fAkC00000000Hnd|acme.OrderTriggerHandler.beforeInsert(List<Order__c>)
+10:00:00.001 (1750000)|METHOD_ENTRY|[18]|fAkC00000000Svc|acme.InvoiceService.draftInvoices(List<Order__c>)
+10:00:00.001 (1900000)|SOQL_EXECUTE_BEGIN|[24]|Aggregations:0|SELECT Id FROM Invoice__c WHERE Status__c = 'Open'

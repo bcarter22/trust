@@ -1,0 +1,22 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|EXECUTION_STARTED
+10:00:00.001 (1300000)|CODE_UNIT_STARTED|[EXTERNAL]|acme.RateSyncJob
+10:00:00.001 (1450000)|METHOD_ENTRY|[9]|fAkC00000000Svc|acme.RateClient.fetchRates(String)
+10:00:00.001 (1600000)|CALLOUT_REQUEST|[21]|System.HttpRequest[Endpoint=https://rates.example.invalid/v1/latest, Method=GET]
+10:00:10.001 (10001750000)|EXCEPTION_THROWN|[21]|System.CalloutException: Read timed out
+10:00:10.001 (10001900000)|METHOD_EXIT|[9]|fAkC00000000Svc|acme.RateClient.fetchRates(String)
+10:00:10.002 (10002050000)|FATAL_ERROR|System.CalloutException: Read timed out
+10:00:10.002 (10002200000)|CUMULATIVE_LIMIT_USAGE
+10:00:10.002 (10002350000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 0 out of 100
+  Number of query rows: 0 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 0 out of 150
+  Number of DML rows: 0 out of 10000
+  Maximum CPU time: 30 out of 10000
+  Maximum heap size: 1000 out of 6000000
+  Number of callouts: 1 out of 100
+
+10:00:10.002 (10002500000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:10.002 (10002650000)|CODE_UNIT_FINISHED|acme.RateSyncJob
+10:00:10.002 (10002800000)|EXECUTION_FINISHED

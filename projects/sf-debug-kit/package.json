@@ -1,0 +1,25 @@
+{
+  "name": "sf-debug-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a Salesforce Apex/Flow debug log into a plain-English diagnosis, and a redacted packet that is safe to hand to an AI assistant.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "sfdk": "bin/sfdk.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

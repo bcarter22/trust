@@ -1,0 +1,27 @@
+60.0 APEX_CODE,FINEST;APEX_PROFILING,INFO;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG;VALIDATION,INFO;VISUALFORCE,NONE;WORKFLOW,FINER
+10:00:00.001 (1150000)|USER_INFO|[EXTERNAL]|fAkU00000000Usr|canary.user@example.invalid|(GMT-05:00) Eastern Standard Time (America/New_York)|GMT-05:00
+10:00:00.001 (1300000)|EXECUTION_STARTED
+10:00:00.001 (1450000)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex
+10:00:00.001 (1600000)|SOQL_EXECUTE_BEGIN|[7]|Aggregations:0|SELECT Id, Name FROM Invoice__c WHERE Customer_Name__c = 'CANARY-NAME-7731' AND Amount__c > 4417 AND Due__c < 2031-04-09
+10:00:00.001 (1750000)|SOQL_EXECUTE_END|[7]|Rows:1
+10:00:00.001 (1900000)|USER_DEBUG|[9]|DEBUG|customer phone CANARY-DEBUG-0042 for fAkA00000000Cst
+second line of the debug message CANARY-DEBUG-0043
+10:00:00.002 (2050000)|VARIABLE_ASSIGNMENT|[10]|notes|"CANARY-VAR-5512"|0x5c3e1a
+10:00:00.002 (2200000)|CALLOUT_REQUEST|[12]|System.HttpRequest[Endpoint=https://partner.example.invalid/api?ref=CANARY-URL-9, Method=POST] X-Canary-Header: CANARY-HEADER-77
+10:00:00.002 (2350000)|CALLOUT_RESPONSE|[12]|System.HttpResponse[Status=OK, StatusCode=200] {"account":"CANARY-BODY-31"}
+10:00:00.002 (2500000)|USER_DEBUG|[14]|INFO|sent from 203.0.113.45 and 2001:db8:0:0:0:0:0:42 to owner other.person@example.invalid record fAkA00000000CstAAA
+10:00:00.002 (2650000)|EXCEPTION_THROWN|[16]|System.QueryException: no rows for fAkA00000000Cst
+10:00:00.002 (2800000)|CUMULATIVE_LIMIT_USAGE
+10:00:00.002 (2950000)|LIMIT_USAGE_FOR_NS|(default)|
+  Number of SOQL queries: 1 out of 100
+  Number of query rows: 4 out of 50000
+  Number of SOSL queries: 0 out of 20
+  Number of DML statements: 0 out of 150
+  Number of DML rows: 0 out of 10000
+  Maximum CPU time: 10 out of 10000
+  Maximum heap size: 0 out of 6000000
+  Number of callouts: 0 out of 100
+
+10:00:00.003 (3100000)|CUMULATIVE_LIMIT_USAGE_END
+10:00:00.003 (3250000)|CODE_UNIT_FINISHED|execute_anonymous_apex
+10:00:00.003 (3400000)|EXECUTION_FINISHED

@@ -55,6 +55,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 <a href="projects/polite-fetch/"><img src="depot/cards/polite-fetch.svg" width="420" alt="polite-fetch, Epic: A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is."></a>
 <a href="projects/portfolio-mcp/"><img src="depot/cards/portfolio-mcp.svg" width="420" alt="portfolio-mcp, Epic: A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file."></a>
 <a href="projects/privacy-first-astro-starter/"><img src="depot/cards/privacy-first-astro-starter.svg" width="420" alt="privacy-first-astro-starter, Epic: Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one."></a>
+<a href="projects/sf-debug-kit/"><img src="depot/cards/sf-debug-kit.svg" width="420" alt="sf-debug-kit, Epic: Explains a Salesforce Apex/Flow debug log in plain English and redacts it before you ask an AI about it."></a>
 <a href="projects/static-site-guardrails/"><img src="depot/cards/static-site-guardrails.svg" width="420" alt="static-site-guardrails, Epic: Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files."></a>
 </p>
 
@@ -71,6 +72,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | [polite-fetch](projects/polite-fetch/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
 | [portfolio-mcp](projects/portfolio-mcp/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 2 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/portfolio-mcp portfolio-mcp` |
 | [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
+| [sf-debug-kit](projects/sf-debug-kit/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 50 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/sf-debug-kit sf-debug-kit` |
 | [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
 **Claims, and the tests that prove them**
@@ -121,6 +123,10 @@ portfolio-mcp:
 privacy-first-astro-starter:
 - Ships zero third-party requests and zero cookies ([test](projects/privacy-first-astro-starter/test/guardrails.test.mjs))
 - Security headers can&#39;t drift between hosts ([test](projects/privacy-first-astro-starter/test/headers.test.mjs))
+
+sf-debug-kit:
+- Uncaught exceptions are traced to class, method and line ([test](projects/sf-debug-kit/test/diagnose.test.mjs))
+- Record IDs, emails and debug values are redacted before a log leaves your machine ([test](projects/sf-debug-kit/test/redact.test.mjs))
 
 static-site-guardrails:
 - A script from another origin fails the check, with its URL; the allow list is empty by default ([test](projects/static-site-guardrails/test/browser/checks.spec.mjs))
