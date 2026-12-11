@@ -13,7 +13,7 @@
  *        this build's date is after updatesUntil             -> 'updates_ended'
  *        otherwise                                           -> 'licensed'
  *   2. No key:
- *        within TRIAL_DAYS of the recorded trial start       -> 'trial' (trialDaysLeft 1..30)
+ *        within TRIAL_DAYS of the recorded trial start       -> 'trial' (trialDaysLeft 1..TRIAL_DAYS)
  *        otherwise (no recorded start counts as over)        -> 'expired', reason 'trial_over' (or 'trial_clock')
  *
  * `extras` is the one gating answer: true when the key is 'licensed', or while the free trial is
@@ -81,7 +81,7 @@ export function trialStatus(now: number, trialStart?: number): { running: boolea
   const start = trialStart;
   const endsAt = start + TRIAL_MS;
   // The clock was moved back to before the recorded start (beyond a small skew): no trial. This can
-  // only shorten a trial, never lengthen it, and it never ends later than start + 30 days.
+  // only shorten a trial, never lengthen it, and it never ends later than start + TRIAL_DAYS.
   if (now < start - CLOCK_SKEW_MS) return { running: false, daysLeft: 0, endsAt, clock: true };
   if (now >= endsAt) return { running: false, daysLeft: 0, endsAt, clock: false };
   const daysLeft = Math.min(TRIAL_DAYS, Math.ceil((endsAt - now) / DAY_MS));

@@ -56,7 +56,7 @@ export const ADD_ONS = {
 } as const;
 
 /** Free trial: full features from first install, no card, nothing converts on its own. */
-export const TRIAL_DAYS = 30;
+export const TRIAL_DAYS = 14;
 
 /** Where the "Buy" link goes. A plain link the person clicks; Sam itself never contacts it. */
 export const BUY_URL = 'https://www.sentrysam.com/buy';

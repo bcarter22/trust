@@ -16,6 +16,7 @@ try {
     ...(await import('../license-verify/src/verify.ts')),
     ...(await import('../license-verify/src/public-key-file.ts')),
     ...(await import('../license-verify/src/format.ts')),
+    ...(await import('../license-verify/src/plans.ts')),
   };
 } catch (err) {
   if (!/@noble\/ed25519/.test(String(err?.message))) throw err;
@@ -76,9 +77,10 @@ describe('offline licence verification', { skip }, () => {
     assert.equal(s.extras, false);
   });
 
-  it('no key: 30-day trial from the recorded start, never longer; no recorded start means no trial', async () => {
-    assert.equal((await lic.verify('', prod(), NOW, '2026-12-10', NOW - 10 * DAY)).state, 'trial');
-    assert.equal((await lic.verify('', prod(), NOW, '2026-12-10', NOW - 31 * DAY)).state, 'expired');
+  it('no key: 14-day trial from the recorded start, never longer; no recorded start means no trial', async () => {
+    assert.equal(lic.TRIAL_DAYS, 14);
+    assert.equal((await lic.verify('', prod(), NOW, '2026-12-10', NOW - 13 * DAY)).state, 'trial');
+    assert.equal((await lic.verify('', prod(), NOW, '2026-12-10', NOW - 14 * DAY)).state, 'expired');
     assert.equal((await lic.verify('', prod(), NOW, '2026-12-10', undefined)).extras, false);
     // Clock moved back more than 2 days before the start: no trial.
     assert.equal((await lic.verify('', prod(), NOW - 5 * DAY, '2026-12-10', NOW)).reason, 'trial_clock');

@@ -70,6 +70,11 @@ export interface Verdict {
   ms: number;
   /** Set when level is UNCHECKED. */
   failure?: string;
+  /**
+   * Warning signs taken out of `reasons` by the warning-sign floor in 'notice' mode (signs.ts): the
+   * level stayed SAFE, so they are shown only as "Things Sam noticed", never as chips.
+   */
+  noticed?: RuleHit[];
 }
 
 export interface StoredReason {
@@ -88,6 +93,8 @@ export interface StoredRecord {
   fromDomain: string;
   subject: string;
   coverage: Coverage;
+  /** "Things Sam noticed" on a SAFE verdict (same shape as reasons; see Verdict.noticed). */
+  noticed?: StoredReason[];
 }
 
 export type SamStatus =
