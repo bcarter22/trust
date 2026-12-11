@@ -49,6 +49,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 <a href="projects/ai-handoff-kit/"><img src="depot/cards/ai-handoff-kit.svg" width="420" alt="ai-handoff-kit, Epic: Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents."></a>
 <a href="projects/mobile-privacy-guards/"><img src="depot/cards/mobile-privacy-guards.svg" width="420" alt="mobile-privacy-guards, Epic: Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config."></a>
 <a href="projects/offline-license-keys/"><img src="depot/cards/offline-license-keys.svg" width="420" alt="offline-license-keys, Epic: Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo."></a>
+<a href="projects/polite-fetch/"><img src="depot/cards/polite-fetch.svg" width="420" alt="polite-fetch, Epic: A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is."></a>
 <a href="projects/privacy-first-astro-starter/"><img src="depot/cards/privacy-first-astro-starter.svg" width="420" alt="privacy-first-astro-starter, Epic: Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one."></a>
 <a href="projects/static-site-guardrails/"><img src="depot/cards/static-site-guardrails.svg" width="420" alt="static-site-guardrails, Epic: Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files."></a>
 </p>
@@ -60,6 +61,7 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 | [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
 | [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
 | [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
+| [polite-fetch](projects/polite-fetch/) | 🟪 Epic | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
 | [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
 | [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
@@ -87,6 +89,10 @@ offline-license-keys:
 - Keys verify fully offline ([test](projects/offline-license-keys/test/offline.test.mjs))
 - Every single-character typo is caught and located ([test](projects/offline-license-keys/test/typos.test.mjs))
 - Forged or tampered keys are rejected ([test](projects/offline-license-keys/test/roundtrip.test.mjs))
+
+polite-fetch:
+- Every redirect hop is checked against that host&#39;s robots.txt ([test](projects/polite-fetch/test/redirects.test.mjs))
+- Matching follows RFC 9309 (longest match, Allow wins ties) ([test](projects/polite-fetch/test/robots-parse.test.mjs))
 
 privacy-first-astro-starter:
 - Ships zero third-party requests and zero cookies ([test](projects/privacy-first-astro-starter/test/guardrails.test.mjs))
@@ -178,7 +184,7 @@ These are other people's projects that I use or recommend. Stars, contributors, 
 <a href="https://github.com/D4Vinci/Scrapling"><img src="depot/finds/cards/D4Vinci__Scrapling.svg" width="420" alt="D4Vinci/Scrapling (found in the wild, scraping): An adaptive Python scraping framework, from one request to a full crawl."></a>
 </p>
 
-- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling): An adaptive Python scraping framework, from one request to a full crawl. *(caution: respect robots.txt and site terms)*
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling): An adaptive Python scraping framework, from one request to a full crawl. *(caution: pair with polite-fetch for robots.txt and rate limits; respect site terms)*
 
 ### Reference
 

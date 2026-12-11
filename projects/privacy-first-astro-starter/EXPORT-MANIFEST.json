@@ -13,8 +13,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7056,
-      "sha256": "231bcebc452771989c2793f10fd2bd9ed95b599dd4b5f29bc8bd764797a9f5fd"
+      "bytes": 7127,
+      "sha256": "5fe4f1a26b677a823d910469034a424a9d566bf9fcc7f41e0c7152354ab20dc6"
     },
     {
       "path": "astro.config.mjs",
@@ -23,8 +23,8 @@
     },
     {
       "path": "deploy/nginx-headers.conf",
-      "bytes": 1200,
-      "sha256": "dc6802a8fe9cfc1d9c9a0901a7eb4e64a422f30fd01ddf18d0d7fd20097ea909"
+      "bytes": 1180,
+      "sha256": "d389a3c8953f663e6c0409f4960fdfe06f51a82e6d0685868bd82ab58d2b1c69"
     },
     {
       "path": "guardrails.config.mjs",
@@ -33,8 +33,8 @@
     },
     {
       "path": "headers.config.mjs",
-      "bytes": 1761,
-      "sha256": "4594d83a40384619ea4c0a62fae8ef53e89db1349d1d9411d02eaa7bd2c74c19"
+      "bytes": 1742,
+      "sha256": "6c6947d1d7763a5be50ecfdc9daeb6b3557a1e0c7a6646b839fc1a207d1bfbb0"
     },
     {
       "path": "lib/dist-scan.mjs",
@@ -63,8 +63,8 @@
     },
     {
       "path": "public/_headers",
-      "bytes": 811,
-      "sha256": "d5705ec9609422ba027ed953172cf511e2c8165c626e8917fa01fe4bb542f54a"
+      "bytes": 791,
+      "sha256": "07fcd8d7423184c67a3b693f333b19b29302e6fc003099fdc364efd76c51adfb"
     },
     {
       "path": "public/copy-email.js",
@@ -168,8 +168,8 @@
     },
     {
       "path": "test/headers.test.mjs",
-      "bytes": 3836,
-      "sha256": "f213eaa36d92fba94ecd9e360acca832e83da15f929a12bfec4e53fa895f2a0d"
+      "bytes": 4012,
+      "sha256": "369e299733f920e34096d62ebe6442dd52fc4c0da195761cc2a2a49eb935455f"
     },
     {
       "path": "test/helpers.mjs",
@@ -203,8 +203,8 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 1177,
-      "sha256": "9836a1fdce91b959eb14c214838aef0236c308720a389ff31023a1e0511006f2"
+      "bytes": 1157,
+      "sha256": "888f58c2a9963142eb1e0c45c3c5fa45e222c707bb83920097862834fbe3ce4e"
     }
   ]
 }

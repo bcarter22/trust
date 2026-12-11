@@ -19,9 +19,11 @@ test('the policy is the one this starter promises', () => {
   assert.equal(h['X-Content-Type-Options'], 'nosniff');
   assert.equal(h['Cross-Origin-Opener-Policy'], 'same-origin');
   assert.match(h['Strict-Transport-Security'], /^max-age=\d{8,}; includeSubDomains$/);
-  for (const f of ['camera', 'microphone', 'geolocation', 'interest-cohort', 'browsing-topics', 'payment', 'usb']) {
+  for (const f of ['camera', 'microphone', 'geolocation', 'browsing-topics', 'payment', 'usb']) {
     assert.ok(h['Permissions-Policy'].split(', ').includes(`${f}=()`), `Permissions-Policy denies ${f}`);
   }
+  // interest-cohort (FLoC) is gone from Chrome, which now warns about it in the console when it is sent.
+  assert.ok(!h['Permissions-Policy'].includes('interest-cohort'), 'no interest-cohort');
 });
 
 test('the committed vercel.json, public/_headers and nginx snippet are exactly what headers.config renders', () => {

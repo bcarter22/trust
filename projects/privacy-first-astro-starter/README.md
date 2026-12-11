@@ -29,8 +29,8 @@ only JavaScript is a 1 KB "Copy address" button on the contact page, and the pag
   The headers:
   - `Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
   - `Referrer-Policy: no-referrer`
-  - `Permissions-Policy` denying camera, microphone, geolocation, interest-cohort, browsing-topics,
-    payment, USB and the rest
+  - `Permissions-Policy` denying camera, microphone, geolocation, browsing-topics, payment, USB
+    and the rest. (No `interest-cohort`: Chrome dropped that feature and warns about it in the console.)
   - `X-Content-Type-Options: nosniff`
   - `Cross-Origin-Opener-Policy: same-origin`
   - `Strict-Transport-Security: max-age=63072000; includeSubDomains`. Add `preload` only once every
