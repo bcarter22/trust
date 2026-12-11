@@ -56,13 +56,13 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 
 | Item | Rarity | Maker | Evidence | Get it |
 |---|---|---|---|---|
-| [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | [UpStartWebs L.L.C.](https://upstartwebs.com/) | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
+| [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
 | [agent-approval-gate](projects/agent-approval-gate/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/agent-approval-gate agent-approval-gate` |
 | [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
 | [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
 | [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
 | [polite-fetch](projects/polite-fetch/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
-| [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | [UpStartWebs L.L.C.](https://upstartwebs.com/) | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
+| [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
 | [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
 **Claims, and the tests that prove them**
@@ -222,7 +222,7 @@ Details are under [Technical: the gate](#technical-the-gate).
 
 Email **hello@brandoncarter.dev**. To report a security problem, see [SECURITY.md](SECURITY.md) and please don't open a public issue.
 
-<sub>The depot is curated by Brandon Carter · [brandoncarter.dev](https://brandoncarter.dev/) · [UpStartWebs](https://upstartwebs.com/)</sub>
+<sub>The depot is curated by Brandon Carter · [brandoncarter.dev](https://brandoncarter.dev/) · [UpStartWebs](https://www.upstartwebs.com/)</sub>
 <!-- depot:end -->
 
 
