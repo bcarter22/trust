@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+# agent-approval-gate: server-side approval check (template). Copy to .github/workflows/ in the
+# repo you want to protect, then make the "approval-check / approval" check REQUIRED in branch
+# protection (or a ruleset) for your main branch. That is what stops an agent: a hook on its own
+# machine can be skipped, a required check on GitHub cannot.
+#
+# Setup in the protected repo:
+#   1. Vendor this package at tools/agent-approval-gate (e.g. `npx degit bcarter22/trust/projects/agent-approval-gate tools/agent-approval-gate`),
+#      including its package-lock.json.
+#   2. Commit .github/approval-keys.json: { "approvers": [ { "name": "you", "publicKey": "<64 hex>" } ] }
+#   3. Approvals travel in the pull request as .approvals/<diffHash>.json (see the README).
+#
+# Why pull_request_target: the workflow definition, the verifier code and the approver allowlist all
+# come from the TARGET branch, so a pull request cannot edit the check that judges it. The pull
+# request's commits are only fetched and diffed by git; nothing from them is installed or run.
+# Do not add steps that execute code from the pull request to this workflow.
+name: approval-check
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+env:
+  AAG_DIR: tools/agent-approval-gate
+
+jobs:
+  approval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the target branch (trusted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: true # read-only token, needed to fetch the pull request below
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Fetch the pull request's commits (data only, never run)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pr/head"
+
+      - name: Install the verifier from the target branch (lockfile pinned, no install scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix "$AAG_DIR"
+
+      - name: Verify the approval against the pull request's actual diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node "$AAG_DIR/bin/aag.mjs" verify --pr --base "$BASE" --head "$HEAD" --repo "$GITHUB_REPOSITORY"

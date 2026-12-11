@@ -1,0 +1,16 @@
+{
+  "id": "portfolio-mcp",
+  "name": "portfolio-mcp",
+  "path": "projects/portfolio-mcp",
+  "type": "template",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file.",
+  "who": "Developers and designers who want AI assistants to answer questions about their work",
+  "grab": true,
+  "pairs_with": ["static-site-guardrails"],
+  "claims": [
+    { "text": "Every tool is read-only; nothing can send or write", "test": "projects/portfolio-mcp/test/server.test.mjs" },
+    { "text": "The PII check fails on phone, address or salary leaks", "test": "projects/portfolio-mcp/test/pii.test.mjs" }
+  ]
+}

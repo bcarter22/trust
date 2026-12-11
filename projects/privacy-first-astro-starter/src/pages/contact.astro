@@ -1,0 +1,17 @@
+---
+// SPDX-License-Identifier: MIT
+// No form and no form backend: a mailto link, plus a copy button that only appears when JavaScript runs.
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+---
+<Base title="Contact" description={`How to reach ${site.name}.`}>
+  <h1>Contact</h1>
+  <p class="lead">Email is the quickest way to reach us. We reply within one working day.</p>
+  <p class="email"><a href={`mailto:${site.email}`} id="email">{site.email}</a></p>
+  <div class="actions">
+    <a class="button" href={`mailto:${site.email}`}>Write an email</a>
+    <button class="button secondary" type="button" id="copy-email" data-email={site.email} hidden>Copy address</button>
+    <span id="copy-status" role="status" class="muted"></span>
+  </div>
+  <script is:inline src="/copy-email.js" defer></script>
+</Base>

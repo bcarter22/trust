@@ -1,0 +1,210 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 61,
+      "sha256": "f0010dc6a5be29e3a228c487bd968de05fa1ceddba1b0f082c7c20c450bb3dfa"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1075,
+      "sha256": "795c958a37d1ba39810cacaca0b6c0b4f55a3677a440c6ff3128a489a191efad"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7127,
+      "sha256": "5fe4f1a26b677a823d910469034a424a9d566bf9fcc7f41e0c7152354ab20dc6"
+    },
+    {
+      "path": "astro.config.mjs",
+      "bytes": 621,
+      "sha256": "ba897437ceaeea1a4f7381d24933eec56f11364fda9451f02840646fc5f4f17c"
+    },
+    {
+      "path": "deploy/nginx-headers.conf",
+      "bytes": 1180,
+      "sha256": "d389a3c8953f663e6c0409f4960fdfe06f51a82e6d0685868bd82ab58d2b1c69"
+    },
+    {
+      "path": "guardrails.config.mjs",
+      "bytes": 383,
+      "sha256": "e0ae118a7cbb241188b6b073d36143dd8e83de9350abfdba73c6e0ffa64d82b8"
+    },
+    {
+      "path": "headers.config.mjs",
+      "bytes": 1742,
+      "sha256": "6c6947d1d7763a5be50ecfdc9daeb6b3557a1e0c7a6646b839fc1a207d1bfbb0"
+    },
+    {
+      "path": "lib/dist-scan.mjs",
+      "bytes": 1671,
+      "sha256": "8aa5ccdb382069d9fe0f0ebbcd70c51db68842527ea980a818ee5b7d019a2c03"
+    },
+    {
+      "path": "lib/headers.mjs",
+      "bytes": 1854,
+      "sha256": "b59a188f770e47e73130a12f678fa9f1d85ecbcd0ebab1559444600c1e504ff4"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 138009,
+      "sha256": "7452cfac6b62740c9dab3210a3198b7b156276343e9a9bdffa39fffc8702818a"
+    },
+    {
+      "path": "package.json",
+      "bytes": 763,
+      "sha256": "93f5f8d9528bee953285b4cc933743e678904c01dda8f72516d120f54a446864"
+    },
+    {
+      "path": "playwright.config.mjs",
+      "bytes": 1165,
+      "sha256": "0a920832df974f25b6e42fb50b807c400d5b171cb241af0dabb09e5fcf8d0e70"
+    },
+    {
+      "path": "public/_headers",
+      "bytes": 791,
+      "sha256": "07fcd8d7423184c67a3b693f333b19b29302e6fc003099fdc364efd76c51adfb"
+    },
+    {
+      "path": "public/copy-email.js",
+      "bytes": 1139,
+      "sha256": "1f26582579cb9a63c90c681cdacc9b0d308cac23d24b4379d4bc08bc75123df2"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 252,
+      "sha256": "2c460a46096ad27f56a2bd2735bff162a6381477333fe3e7dd27c89635578a11"
+    },
+    {
+      "path": "scripts/astro.mjs",
+      "bytes": 668,
+      "sha256": "fe16468066a610157ec88d66074f934a998e66b74ece0475ae7a381abce6bf51"
+    },
+    {
+      "path": "scripts/guardrails.mjs",
+      "bytes": 2321,
+      "sha256": "55686b67d0596e5335b9e1284873e26e58e740d161b09fc2f7dd765cf8788875"
+    },
+    {
+      "path": "scripts/preview.mjs",
+      "bytes": 416,
+      "sha256": "ab540977945e531c187ad22883f974ad346897f3878f618baa1082b4384ffe6f"
+    },
+    {
+      "path": "scripts/site-config.mjs",
+      "bytes": 4411,
+      "sha256": "2bb21f1e1777b75c535c730744af9fb8da2272c72dde2fe3bd9ad737363008f1"
+    },
+    {
+      "path": "scripts/write-headers.mjs",
+      "bytes": 1138,
+      "sha256": "f402c0dd7648807e377dabdf97edb14e253c6dd45156608cf0bc6dc6aea319fe"
+    },
+    {
+      "path": "site.config.mjs",
+      "bytes": 1382,
+      "sha256": "8d11484031d14684b03e66796d43a460da015b2ec6fe4f002b6370625219a770"
+    },
+    {
+      "path": "src/layouts/Base.astro",
+      "bytes": 2715,
+      "sha256": "a6d727732ede0e4acd393c663d69dbf08669aacc85344af32e452f55ce4410b6"
+    },
+    {
+      "path": "src/pages/404.astro",
+      "bytes": 326,
+      "sha256": "2190711d14681ba7f4246c97b2cbfff9d5067cf61f6d1398027d28b066e1824b"
+    },
+    {
+      "path": "src/pages/about.astro",
+      "bytes": 521,
+      "sha256": "dea434725ca2537b7f0ae7d91116ff7e17be406ad38903998dc70a975bc7d5b2"
+    },
+    {
+      "path": "src/pages/contact.astro",
+      "bytes": 845,
+      "sha256": "c5487f0ef5b1afd7efc9ec9f279a646e0022aed8f36810d031dc20cbca668e98"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "bytes": 664,
+      "sha256": "d4261ff5b57971340d82accd750404d54a67f29ceea3a7351d1555ae502702bd"
+    },
+    {
+      "path": "src/pages/privacy.astro",
+      "bytes": 1681,
+      "sha256": "e2cce00fe63bfaa61ba94ec9950b01be8cc99a80105ad173873f43425e5d79ad"
+    },
+    {
+      "path": "src/pages/robots.txt.ts",
+      "bytes": 317,
+      "sha256": "54bfeafc3d9eddbb3b7b76b885d34efe9524e13fb1853d64f510cf49b73f93f3"
+    },
+    {
+      "path": "src/pages/services.astro",
+      "bytes": 764,
+      "sha256": "ccc8b4088152b06c558df26847e1b5d43c4b3a7602a170d26d392ae6f3f90a7f"
+    },
+    {
+      "path": "src/pages/sitemap.xml.ts",
+      "bytes": 936,
+      "sha256": "3c85707dbeff65cf3d3bb4cb1979b4e48b039b27555b7a280fb8217a5428ef37"
+    },
+    {
+      "path": "src/pages/theme.css.ts",
+      "bytes": 812,
+      "sha256": "65d2510d569e9f4b8b4026f880b43815397d56e89ff797ab5249bfae3f807ed8"
+    },
+    {
+      "path": "src/styles/global.css",
+      "bytes": 3236,
+      "sha256": "40a69bdf6c9acf02c2e785f011cbf854b5ad684e3b46c11990ae4cfeca414f5b"
+    },
+    {
+      "path": "test/guardrails.test.mjs",
+      "bytes": 2117,
+      "sha256": "364257590744d7689a9ce562c17803b8e5ad073b6b04d0688a62afa1ec902e80"
+    },
+    {
+      "path": "test/headers.test.mjs",
+      "bytes": 4012,
+      "sha256": "369e299733f920e34096d62ebe6442dd52fc4c0da195761cc2a2a49eb935455f"
+    },
+    {
+      "path": "test/helpers.mjs",
+      "bytes": 966,
+      "sha256": "dcf40438772bf259926b662a522e0a1d5e4a88c311e938a15f9c7dd12b4ccea7"
+    },
+    {
+      "path": "test/manifest.test.mjs",
+      "bytes": 1700,
+      "sha256": "8c1862dc831b49d299ec502ed9a905f19d6762773b356d83940a6138902b32ec"
+    },
+    {
+      "path": "test/pages.test.mjs",
+      "bytes": 2775,
+      "sha256": "2ad4925733055568ca7c862e4c1f471ac5155c660669a713aab76a510eb41d57"
+    },
+    {
+      "path": "test/site-config.test.mjs",
+      "bytes": 3433,
+      "sha256": "e2537b76a90a445cad341271de7c29c574c0ac727b00ad8761899043ac50afa9"
+    },
+    {
+      "path": "test/urls.test.mjs",
+      "bytes": 1941,
+      "sha256": "be3cd6635b1c36578c5c43c69e0898815e3f37f4c42642ef23f213bea01fd80f"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 109,
+      "sha256": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 1157,
+      "sha256": "888f58c2a9963142eb1e0c45c3c5fa45e222c707bb83920097862834fbe3ce4e"
+    }
+  ]
+}

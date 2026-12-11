@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">ai-handoff-kit: Epic guide</title>
-<desc id="d">Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents. Made by Brandon Carter, MIT licence. 31 test cases, 0 direct dependencies, 22 files, 69.1 KB. Free to take.</desc>
+<desc id="d">Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents. Made by Brandon Carter, MIT licence. 34 test cases, 0 direct dependencies, 22 files, 74.3 KB. Free to take.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -37,11 +37,11 @@
 <rect x="74" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="93" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="112" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="131" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="150" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="169" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="188" y="168" width="16" height="12" rx="2" fill="#9a4fe3" class="ink" stroke-width="2"/><rect x="207" y="168" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="226" y="168" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="245" y="168" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/>
 <text x="22" y="198" font-size="11" font-weight="800" letter-spacing="1" class="txt">DEPS</text>
 <rect x="74" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="93" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="112" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="131" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="150" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="169" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="188" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="207" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="226" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/><rect x="245" y="188" width="16" height="12" rx="2" class="seg-off ink" stroke-width="2"/>
-<text x="270" y="178" font-size="12" font-weight="800" class="txt">31</text>
+<text x="270" y="178" font-size="12" font-weight="800" class="txt">34</text>
 <text x="270" y="198" font-size="12" font-weight="800" class="txt">0</text>
 <g transform="rotate(-6 345 194)">
   <rect x="291.8" y="182" width="106.4" height="24" rx="3" fill="none" class="ink" stroke-width="2.5"/>
   <text x="345" y="199" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="1" class="txt">FREE TO TAKE</text>
 </g>
-<text x="392" y="172" text-anchor="end" font-size="11" font-weight="600" class="mute">22 files · 69.1 KB</text>
+<text x="392" y="172" text-anchor="end" font-size="11" font-weight="600" class="mute">22 files · 74.3 KB</text>
 </svg>

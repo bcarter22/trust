@@ -1,7 +1,7 @@
 # The depot
 
 <!-- depot:start -->
-<p align="center"><strong><a href="https://bcarter22.github.io/trust/">🚪 Walk in: browse the depot</a></strong></p>
+<p align="center"><strong><a href="https://depot.brandoncarter.dev/">🚪 Walk in: browse the depot</a></strong></p>
 
 <p align="center"><img src="depot/hero.svg" width="840" alt="The depot: a comic-style warehouse with shelves of crates under a big sign that reads THE DEPOT"></p>
 
@@ -45,17 +45,31 @@ Rarity is computed from evidence by `tools/depot.mjs`, never set by hand. An ite
 
 <p>
 <a href="sentry-sam/"><img src="depot/cards/sentry-sam.svg" width="420" alt="Sentry Sam (trust subset), Legendary: The audit-only source for the Sentry Sam product: read-only Gmail guard, offline licence check, storage."></a>
+<a href="projects/agent-approval-gate/"><img src="depot/cards/agent-approval-gate.svg" width="420" alt="agent-approval-gate, Epic: A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else."></a>
 <a href="projects/ai-handoff-kit/"><img src="depot/cards/ai-handoff-kit.svg" width="420" alt="ai-handoff-kit, Epic: Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents."></a>
+<a href="projects/claims-ledger/"><img src="depot/cards/claims-ledger.svg" width="420" alt="claims-ledger, Epic: Fails the build when a number on your site has no sourced ledger entry, then publishes the ledger."></a>
+<a href="projects/clone-sanitizer/"><img src="depot/cards/clone-sanitizer.svg" width="420" alt="clone-sanitizer, Epic: Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it."></a>
+<a href="projects/mobile-privacy-guards/"><img src="depot/cards/mobile-privacy-guards.svg" width="420" alt="mobile-privacy-guards, Epic: Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config."></a>
 <a href="projects/offline-license-keys/"><img src="depot/cards/offline-license-keys.svg" width="420" alt="offline-license-keys, Epic: Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo."></a>
+<a href="projects/polite-fetch/"><img src="depot/cards/polite-fetch.svg" width="420" alt="polite-fetch, Epic: A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is."></a>
+<a href="projects/portfolio-mcp/"><img src="depot/cards/portfolio-mcp.svg" width="420" alt="portfolio-mcp, Epic: A read-only MCP server for your portfolio: AI assistants answer questions about your work from one JSON file."></a>
+<a href="projects/privacy-first-astro-starter/"><img src="depot/cards/privacy-first-astro-starter.svg" width="420" alt="privacy-first-astro-starter, Epic: Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one."></a>
 <a href="projects/static-site-guardrails/"><img src="depot/cards/static-site-guardrails.svg" width="420" alt="static-site-guardrails, Epic: Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files."></a>
 </p>
 
-| Item | Rarity | Evidence | Get it |
-|---|---|---|---|
-| [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
-| [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | code with 31 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
-| [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
-| [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
+| Item | Rarity | Maker | Evidence | Get it |
+|---|---|---|---|---|
+| [Sentry Sam (trust subset)](sentry-sam/) | 🟧 Legendary | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 43 test cases · CI: ci.yml · 3 pinned dependencies + lockfile · 3 tested claims · flagship | Audit only |
+| [agent-approval-gate](projects/agent-approval-gate/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/agent-approval-gate agent-approval-gate` |
+| [ai-handoff-kit](projects/ai-handoff-kit/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 34 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/ai-handoff-kit ai-handoff-kit` |
+| [claims-ledger](projects/claims-ledger/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 49 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/claims-ledger claims-ledger` |
+| [clone-sanitizer](projects/clone-sanitizer/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 48 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/clone-sanitizer clone-sanitizer` |
+| [mobile-privacy-guards](projects/mobile-privacy-guards/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 26 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/mobile-privacy-guards mobile-privacy-guards` |
+| [offline-license-keys](projects/offline-license-keys/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 3 tested claims | `npx degit bcarter22/trust/projects/offline-license-keys offline-license-keys` |
+| [polite-fetch](projects/polite-fetch/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 54 test cases · CI: verify.yml · no dependencies · 2 tested claims | `npx degit bcarter22/trust/projects/polite-fetch polite-fetch` |
+| [portfolio-mcp](projects/portfolio-mcp/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 29 test cases · CI: verify.yml · 2 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/portfolio-mcp portfolio-mcp` |
+| [privacy-first-astro-starter](projects/privacy-first-astro-starter/) | 🟪 Epic | [UpStartWebs L.L.C.](https://www.upstartwebs.com/) | code with 27 test cases · CI: verify.yml · 1 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/privacy-first-astro-starter privacy-first-astro-starter` |
+| [static-site-guardrails](projects/static-site-guardrails/) | 🟪 Epic | [Brandon Carter](https://brandoncarter.dev/) | code with 31 test cases · CI: verify.yml · 4 pinned dependencies + lockfile · 2 tested claims | `npx degit bcarter22/trust/projects/static-site-guardrails static-site-guardrails` |
 
 **Claims, and the tests that prove them**
 
@@ -64,14 +78,43 @@ Sentry Sam (trust subset):
 - With no account key on the page it stays silent: zero requests ([test](sentry-sam/guard/tests/raw-headers.test.mjs))
 - Licence keys are checked offline: verify() makes no network request, and a mistyped key is caught before any signature work ([test](sentry-sam/tests/license-verify.test.mjs))
 
+agent-approval-gate:
+- An approval only matches the exact diff it was given for ([test](projects/agent-approval-gate/test/approval.test.mjs))
+- Replayed or expired approvals are rejected ([test](projects/agent-approval-gate/test/approval.test.mjs))
+- Any edit to the audit log is detected ([test](projects/agent-approval-gate/test/audit-log.test.mjs))
+
 ai-handoff-kit:
 - gated-push commits only what you staged, never runs git add, and stops on failing tests or a secret-scan hit ([test](projects/ai-handoff-kit/test/gated-push.test.mjs))
 - A plan row marked done with no verify command is red: done needs evidence ([test](projects/ai-handoff-kit/test/plan-board.test.mjs))
+
+claims-ledger:
+- A number with no sourced ledger entry fails the build ([test](projects/claims-ledger/test/rules.test.mjs))
+- Unused or missing ledger entries fail the build ([test](projects/claims-ledger/test/rules.test.mjs))
+
+clone-sanitizer:
+- Git hooks and hook-like git config can&#39;t run after sanitising ([test](projects/clone-sanitizer/test/git.test.mjs))
+- A symlink that escapes the repo makes it fail closed ([test](projects/clone-sanitizer/test/symlink.test.mjs))
+
+mobile-privacy-guards:
+- Undeclared Android permissions fail the build ([test](projects/mobile-privacy-guards/test/android-permissions.test.mjs))
+- Every network call must be listed with a reason ([test](projects/mobile-privacy-guards/test/network-calls.test.mjs))
 
 offline-license-keys:
 - Keys verify fully offline ([test](projects/offline-license-keys/test/offline.test.mjs))
 - Every single-character typo is caught and located ([test](projects/offline-license-keys/test/typos.test.mjs))
 - Forged or tampered keys are rejected ([test](projects/offline-license-keys/test/roundtrip.test.mjs))
+
+polite-fetch:
+- Every redirect hop is checked against that host&#39;s robots.txt ([test](projects/polite-fetch/test/redirects.test.mjs))
+- Matching follows RFC 9309 (longest match, Allow wins ties) ([test](projects/polite-fetch/test/robots-parse.test.mjs))
+
+portfolio-mcp:
+- Every tool is read-only; nothing can send or write ([test](projects/portfolio-mcp/test/server.test.mjs))
+- The PII check fails on phone, address or salary leaks ([test](projects/portfolio-mcp/test/pii.test.mjs))
+
+privacy-first-astro-starter:
+- Ships zero third-party requests and zero cookies ([test](projects/privacy-first-astro-starter/test/guardrails.test.mjs))
+- Security headers can&#39;t drift between hosts ([test](projects/privacy-first-astro-starter/test/headers.test.mjs))
 
 static-site-guardrails:
 - A script from another origin fails the check, with its URL; the allow list is empty by default ([test](projects/static-site-guardrails/test/browser/checks.spec.mjs))
@@ -159,7 +202,7 @@ These are other people's projects that I use or recommend. Stars, contributors, 
 <a href="https://github.com/D4Vinci/Scrapling"><img src="depot/finds/cards/D4Vinci__Scrapling.svg" width="420" alt="D4Vinci/Scrapling (found in the wild, scraping): An adaptive Python scraping framework, from one request to a full crawl."></a>
 </p>
 
-- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling): An adaptive Python scraping framework, from one request to a full crawl. *(caution: respect robots.txt and site terms)*
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling): An adaptive Python scraping framework, from one request to a full crawl. *(caution: pair with polite-fetch for robots.txt and rate limits; respect site terms)*
 
 ### Reference
 
@@ -196,6 +239,8 @@ Details are under [Technical: the gate](#technical-the-gate).
 ## Contact
 
 Email **hello@brandoncarter.dev**. To report a security problem, see [SECURITY.md](SECURITY.md) and please don't open a public issue.
+
+<sub>The depot is curated by Brandon Carter · [brandoncarter.dev](https://brandoncarter.dev/) · [UpStartWebs](https://www.upstartwebs.com/)</sub>
 <!-- depot:end -->
 
 

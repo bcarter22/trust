@@ -1,0 +1,15 @@
+{
+  "id": "polite-fetch",
+  "name": "polite-fetch",
+  "path": "projects/polite-fetch",
+  "type": "library",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "A fetch() that obeys robots.txt (RFC 9309) on every redirect hop, paces each host and says who it is.",
+  "who": "Anyone writing a crawler, scraper or AI-agent web tool who wants to be a good citizen",
+  "grab": true,
+  "claims": [
+    { "text": "Every redirect hop is checked against that host's robots.txt", "test": "projects/polite-fetch/test/redirects.test.mjs" },
+    { "text": "Matching follows RFC 9309 (longest match, Allow wins ties)", "test": "projects/polite-fetch/test/robots-parse.test.mjs" }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 51,
+      "sha256": "0211c56ebcebc2c0060e7d295ee9eb893a3413ac53edc2468a495b33644c7ce5"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "9c8ea3bb46dcb047ad6f871285224441ee6b60e1a6eca453981a929598c0b4b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6736,
+      "sha256": "4bf57e43fca007840d056377678459feb8a91116992220eca778e245118f478c"
+    },
+    {
+      "path": "bin/generate.mjs",
+      "bytes": 2274,
+      "sha256": "ee9253c87ead021dc24f35bbe02340030b4ab99dded7510acb407eb6eea0dff9"
+    },
+    {
+      "path": "bin/pii-check.mjs",
+      "bytes": 2502,
+      "sha256": "cd7030d3f9d0dffaede4a608fe347663422bbb896b59eaa981224090d604136a"
+    },
+    {
+      "path": "example/feed-snapshot.json",
+      "bytes": 761,
+      "sha256": "d6f9d82125f6bc4a30147441af2c46e08066b0b2ac6666ad5b39a2c8c323289a"
+    },
+    {
+      "path": "example/profile.json",
+      "bytes": 2033,
+      "sha256": "36c1a78f925b0530194599f267e8f637d2d822320ec88336da309e337b1601e9"
+    },
+    {
+      "path": "examples/netlify/netlify/functions/mcp.mjs",
+      "bytes": 491,
+      "sha256": "749758f4a6cdb6e381d46457720f48698b68061303bca1b2fdc39d9246f8730d"
+    },
+    {
+      "path": "examples/next/app/api/mcp/route.ts",
+      "bytes": 570,
+      "sha256": "5047f2196b516471d00992f18065a278166a462674e4b987ee2b07616cd3f09c"
+    },
+    {
+      "path": "examples/node-http/server.mjs",
+      "bytes": 767,
+      "sha256": "6a202ccccf17f35e542865e566064752040861af39b2141545f0dff2820c0123"
+    },
+    {
+      "path": "examples/vercel/api/mcp.mjs",
+      "bytes": 420,
+      "sha256": "24dc584c001270214ad2a9f1795fdebd694410b8e8b0336b81d35a8a6dfff4d3"
+    },
+    {
+      "path": "guardrails.config.mjs",
+      "bytes": 485,
+      "sha256": "043e61f2b9d2bf5102437d9ef775c3d0707fe25f23468acd1fe887225c6acefe"
+    },
+    {
+      "path": "index.d.ts",
+      "bytes": 4006,
+      "sha256": "72b25a7dd558f06989f2f4668c787f954faa89154bd942671893d9c8d5d45373"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 43372,
+      "sha256": "7e55376b478fa3a227717cfa2b53306802f03615c1f239db5fc33d363e57b5ac"
+    },
+    {
+      "path": "package.json",
+      "bytes": 993,
+      "sha256": "710f45be8c871576dea9daa8d2eb3118d11b6f98c3f94e3563e1d540a3624580"
+    },
+    {
+      "path": "playwright.config.mjs",
+      "bytes": 1191,
+      "sha256": "c7ecd88ae6af0a0b28758d22a4779966021d384b6bf8362698a5138be4bff19e"
+    },
+    {
+      "path": "profile.schema.json",
+      "bytes": 3844,
+      "sha256": "e84bc73561fc47a6e309fcad5689a1412d911e3f8dcb904b781055fe23a5cb18"
+    },
+    {
+      "path": "scripts/guardrails.mjs",
+      "bytes": 2953,
+      "sha256": "f7bcefbbf975797f6f027b5f467c9670c67e93205b2eb9fb6d89939397c621e4"
+    },
+    {
+      "path": "src/connect.mjs",
+      "bytes": 1207,
+      "sha256": "f273d99eab35b8b3a3a6be68eedda74186588c2f4b871d9ab71df7e5905d85f1"
+    },
+    {
+      "path": "src/feed.mjs",
+      "bytes": 2937,
+      "sha256": "ef00799febc47a0df206f5b637ade88ce5ae8aba42a72bdef66a5e971cb06a0d"
+    },
+    {
+      "path": "src/index.mjs",
+      "bytes": 604,
+      "sha256": "da4b47dcf1a962bf72c0caf32ff9143335a051503f899bbd251e010fb64226b0"
+    },
+    {
+      "path": "src/llms.mjs",
+      "bytes": 1425,
+      "sha256": "a88ad0859f3a5c57ce362c4754ff5d816ae1e9562439cfd80c4768bf6f02b83a"
+    },
+    {
+      "path": "src/manifest.mjs",
+      "bytes": 962,
+      "sha256": "0c213332fdd4731f5dd75d941af9557a9c657c50e441ef601159e5de1bcb8289"
+    },
+    {
+      "path": "src/node.mjs",
+      "bytes": 1918,
+      "sha256": "73d3bd5d09cddb792073484f49e88158e7fe78bbf8eafaa58285cf45c0883e4c"
+    },
+    {
+      "path": "src/pii.mjs",
+      "bytes": 4503,
+      "sha256": "798e6ecb05b3db5002ab6678c0d102e8255f16ab6ebc220e3e829a833c5ce80c"
+    },
+    {
+      "path": "src/profile.mjs",
+      "bytes": 2593,
+      "sha256": "4354b4df3fb6bc3c081c2fd13d11f6e3f372cd0c9fef2e043b6fb5e36fbbdc51"
+    },
+    {
+      "path": "src/server.mjs",
+      "bytes": 9332,
+      "sha256": "29406444e9aaa010b749bfa8f5cfb40aa2333961a29604ddedd85c4399ee9c39"
+    },
+    {
+      "path": "templates/connect.html",
+      "bytes": 4311,
+      "sha256": "cf3e8d0d201b797d2226b60c8519c42f635276e5ec7a4cc24a4c072f9bb4ef93"
+    },
+    {
+      "path": "test/files.test.mjs",
+      "bytes": 5576,
+      "sha256": "f82fbfa92f1f3cceb54076d60f03d8b8eda85d994c36e5fd3ceb0d0b1e307ced"
+    },
+    {
+      "path": "test/guardrails.test.mjs",
+      "bytes": 2140,
+      "sha256": "9ec3cedbac1592f1fbd26a89c7b03b495c2f8ed6a35b3e8e630734e2ec4f7851"
+    },
+    {
+      "path": "test/helpers.mjs",
+      "bytes": 2246,
+      "sha256": "548a8f9f966b6ea327e2f3f497c772489aa815361b90965e1e72b3c2b355da14"
+    },
+    {
+      "path": "test/http.test.mjs",
+      "bytes": 4516,
+      "sha256": "0eb4ea107032e096f9f52ced04f24b7c0c38fc89623a49208b9eac41e673c8e8"
+    },
+    {
+      "path": "test/manifest.test.mjs",
+      "bytes": 1606,
+      "sha256": "00c927ff035fe8478ff9d96eec49c2745d9b2cfb65d1633494a40bdeadbb69c6"
+    },
+    {
+      "path": "test/pii.test.mjs",
+      "bytes": 5742,
+      "sha256": "1273d352249ea613382a773ff3564ae4b3a5a59419125e9f5419499da5fea07b"
+    },
+    {
+      "path": "test/server.test.mjs",
+      "bytes": 7213,
+      "sha256": "448821a094e4c777a6cb986b221afe7938a829125b45b55fca1571afbd02a566"
+    }
+  ]
+}

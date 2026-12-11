@@ -1,0 +1,18 @@
+{
+  "allow": [
+    { "file": "web/client.ts", "api": "fetch", "reason": "Recipe sync with the user's own server" },
+    { "file": "web/client.ts", "api": "axios", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "ky", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "got", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "XMLHttpRequest", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "WebSocket", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "EventSource", "reason": "fixture" },
+    { "file": "web/client.ts", "api": "sendBeacon", "reason": "fixture" },
+    { "file": "android/*.kt", "api": "HttpURLConnection", "reason": "fixture" },
+    { "file": "android/**", "api": "OkHttp", "reason": "fixture" },
+    { "file": "android/**", "api": "Retrofit", "reason": "fixture" },
+    { "file": "android/Legacy.java", "api": "HttpURLConnection", "reason": "fixture" },
+    { "file": "ios/Net.swift", "api": "URLSession", "reason": "fixture" },
+    { "file": "ios/Net.swift", "api": "NWConnection", "reason": "fixture" }
+  ]
+}

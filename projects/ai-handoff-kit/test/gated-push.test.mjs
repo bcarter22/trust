@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EXIT, gatedPush } from '../bin/gated-push.mjs';
@@ -41,6 +41,11 @@ function setup({ branch = 'feat/search' } = {}) {
   writeFileSync(join(base, 'scan-clean.mjs'), 'process.exit(0);\n');
   writeFileSync(join(base, 'scan-leak.mjs'), "console.log('Finding: REDACTED'); process.exit(1);\n");
   writeFileSync(join(base, 'scan-broken.mjs'), 'process.exit(126);\n');
+  // Stand-ins for agent-approval-gate's `aag verify` (its own tests use the real one).
+  writeFileSync(join(base, 'approve-ok.mjs'),
+    "import { writeFileSync } from 'node:fs';\nwriteFileSync(process.env.AAG_ARGS_FILE, JSON.stringify(process.argv.slice(2)));\n" +
+    "console.log('aag: approved: staged'); process.exit(0);\n");
+  writeFileSync(join(base, 'approve-no.mjs'), "console.log('aag: NOT approved: staged: no-approval'); process.exit(1);\n");
   const env = { ...process.env, GATED_PUSH_GITLEAKS: join(base, 'scan-clean.mjs') };
   return {
     base,
@@ -252,4 +257,54 @@ test('usage errors, a folder that is not a repo, and a detached HEAD', async () 
 test('exit codes are all different', () => {
   const codes = Object.values(EXIT);
   assert.equal(new Set(codes).size, codes.length);
+});
+
+// ---------------------------------------------------------------- --require-approval
+
+test('--require-approval: an approved change is committed; the verifier gets --staged and the folder', async () => {
+  const s = setup();
+  try {
+    writeFileSync(join(s.work, 'search.js'), 'export const search = () => [];\n');
+    run(s.work, 'add', 'search.js');
+    const argsFile = join(s.base, 'args.json');
+    const env = { ...s.env, GATED_PUSH_AAG: join(s.base, 'approve-ok.mjs'), AAG_ARGS_FILE: argsFile };
+    const r = await push(s, ['--test', s.script('pass.mjs'), '-m', 'Add search', '--no-push', '--require-approval', join(s.base, 'approvals')], env);
+    assert.equal(r.code, EXIT.OK, r.out);
+    assert.match(r.out, /approval verified/);
+    assert.equal(head(s), 'Add search');
+    assert.deepEqual(JSON.parse(readFileSync(argsFile, 'utf8')), ['verify', '--staged', '--approvals', join(s.base, 'approvals')]);
+  } finally {
+    s.cleanup();
+  }
+});
+
+test('--require-approval: a rejected change is not committed (exit NOT_APPROVED)', async () => {
+  const s = setup();
+  try {
+    writeFileSync(join(s.work, 'search.js'), 'export const search = () => [];\n');
+    run(s.work, 'add', 'search.js');
+    const r = await push(s, ['--test', s.script('pass.mjs'), '-m', 'Add search', '--require-approval', 'approvals'], { ...s.env, GATED_PUSH_AAG: join(s.base, 'approve-no.mjs') });
+    assert.equal(r.code, EXIT.NOT_APPROVED, r.out);
+    assert.match(r.out, /no-approval/);
+    assert.equal(head(s), 'start', 'nothing committed');
+    assert.equal(remoteHas(s, 'feat/search'), false);
+  } finally {
+    s.cleanup();
+  }
+});
+
+test('--require-approval: a missing verifier fails closed (exit VERIFIER_MISSING); without the flag it is never called', async () => {
+  const s = setup();
+  try {
+    writeFileSync(join(s.work, 'search.js'), 'export const search = () => [];\n');
+    run(s.work, 'add', 'search.js');
+    const missing = { ...s.env, GATED_PUSH_AAG: 'aag-not-installed-anywhere' };
+    const r = await push(s, ['--test', s.script('pass.mjs'), '-m', 'Add search', '--require-approval', 'approvals'], missing);
+    assert.equal(r.code, EXIT.VERIFIER_MISSING, r.out);
+    assert.equal(head(s), 'start');
+    const plain = await push(s, ['--test', s.script('pass.mjs'), '-m', 'Add search', '--no-push'], missing);
+    assert.equal(plain.code, EXIT.OK, plain.out);
+  } finally {
+    s.cleanup();
+  }
 });

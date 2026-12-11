@@ -21,11 +21,14 @@ import {
   licenceLabel,
 } from './finds.mjs';
 import {
+  CURATOR,
   RARITIES,
   RARITY_COLOUR,
   RARITY_LABEL,
   RARITY_RULES,
+  STUDIO,
   TYPES,
+  creditLine,
   esc,
   evidenceLine,
   findCardPath,
@@ -62,7 +65,15 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // ---------------------------------------------------------------- page frame
 
-function page({ file, title, description, main }) {
+/** A maker's name as a link to their site, with the rel from depot/makers.json. Plain text if unknown. */
+function makerLink(makers, name, label = name) {
+  const m = makers.get(name);
+  return m ? `<a href="${esc(m.url)}" rel="${esc(m.rel)}">${esc(label)}</a>` : esc(label);
+}
+
+function page({ file, title, description, main, makers }) {
+  const curator = makers.get(CURATOR);
+  const studio = makers.get(STUDIO);
   const tab = (key, label) => {
     const href = PAGES[key];
     return `<li><a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a></li>`;
@@ -80,7 +91,7 @@ function page({ file, title, description, main }) {
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+${curator ? `<link rel="me" href="${esc(curator.url)}">\n` : ''}<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,7 +108,7 @@ ${tab('how', 'How it works')}
 ${main}
 </main>
 <footer class="foot">
-<p>Source, tests and the gate: <a href="${GH}">github.com/${REPO}</a>. Contact: hello@brandoncarter.dev. No cookies, no trackers, no third-party requests.</p>
+${curator && studio ? `<p class="credits">${creditLine(curator, studio, (m, label) => makerLink(makers, m.name, label))}</p>\n` : ''}<p>Source, tests and the gate: <a href="${GH}">github.com/${REPO}</a>. Contact: hello@brandoncarter.dev. No cookies, no trackers, no third-party requests.</p>
 </footer>
 </body>
 </html>
@@ -106,7 +117,7 @@ ${main}
 
 // ---------------------------------------------------------------- shelves
 
-function itemPanel(e, findsByItem) {
+function itemPanel(e, findsByItem, itemNames, makers) {
   const { item, ev, rarity } = e;
   const s = ev.stats;
   const id = `i-${item.id}`;
@@ -114,7 +125,7 @@ function itemPanel(e, findsByItem) {
   L.push(`<section class="inspect" id="${esc(id)}" aria-labelledby="${esc(id)}-h">`);
   L.push(`<div class="panel r-${rarity}">`);
   L.push(`<a class="close" href="#main" aria-label="Close ${esc(item.name)}">✕</a>`);
-  L.push(`<p class="kicker"><span class="chip r-${rarity}">${RARITY_LABEL[rarity]}</span> ${esc(item.type)} · by ${esc(item.maker)}</p>`);
+  L.push(`<p class="kicker"><span class="chip r-${rarity}">${RARITY_LABEL[rarity]}</span> ${esc(item.type)} · by ${makerLink(makers, item.maker)}</p>`);
   L.push(`<h3 id="${esc(id)}-h" tabindex="-1">${esc(item.name)}</h3>`);
   L.push(`<p>${esc(item.pitch)}</p>`);
   L.push(`<p class="who"><strong>For:</strong> ${esc(item.who)}</p>`);
@@ -132,8 +143,10 @@ function itemPanel(e, findsByItem) {
     L.push('</ul>');
   }
   const pairs = findsByItem.get(item.id) || [];
-  if (pairs.length) {
+  const mine = item.pairs_with || [];
+  if (pairs.length || mine.length) {
     L.push('<h4>Pairs with</h4><ul class="pairs">');
+    for (const id of mine) L.push(`<li><a href="#i-${esc(id)}">${esc(itemNames.get(id) || id)}</a> (on these shelves)</li>`);
     for (const f of pairs) L.push(`<li><a href="${PAGES.wild}#f-${esc(findSlug(f.repo))}">${esc(f.repo)}</a></li>`);
     L.push('</ul>');
   }
@@ -150,8 +163,8 @@ function itemPanel(e, findsByItem) {
   return L.join('\n');
 }
 
-function shelvesMain(entries, findsByItem) {
-  const makers = [...new Set(entries.map((e) => e.item.maker))].sort((a, b) => a.localeCompare(b, 'en'));
+function shelvesMain(entries, findsByItem, itemNames, makers) {
+  const makerNames = [...new Set(entries.map((e) => e.item.maker))].sort((a, b) => a.localeCompare(b, 'en'));
   const types = TYPES.filter((t) => entries.some((e) => e.item.type === t));
   const rarities = [...RARITIES].reverse().filter((r) => entries.some((e) => e.rarity === r));
   const opt = (v, label) => `<option value="${esc(v)}">${esc(label)}</option>`;
@@ -161,15 +174,15 @@ function shelvesMain(entries, findsByItem) {
   L.push('<form class="filters" data-filter="shelf" hidden aria-label="Filter the shelves">');
   L.push(`<label>Rarity <select name="rarity">${opt('', 'All')}${rarities.map((r) => opt(r, RARITY_LABEL[r])).join('')}</select></label>`);
   L.push(`<label>Type <select name="type">${opt('', 'All')}${types.map((t) => opt(t, t)).join('')}</select></label>`);
-  L.push(`<label>Maker <select name="maker">${opt('', 'All')}${makers.map((m) => opt(m, m)).join('')}</select></label>`);
+  L.push(`<label>Maker <select name="maker">${opt('', 'All')}${makerNames.map((m) => opt(m, m)).join('')}</select></label>`);
   L.push('<p class="count" role="status"></p>');
   L.push('</form>');
   L.push('<ul class="grid" data-list="shelf">');
   for (const e of entries) {
-    L.push(`<li data-rarity="${e.rarity}" data-type="${esc(e.item.type)}" data-maker="${esc(e.item.maker)}"><a class="card r-${e.rarity}" href="#i-${esc(e.item.id)}"><img src="assets/cards/${esc(e.item.id)}.svg" width="420" height="240" alt="${esc(`${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch}`)}"></a></li>`);
+    L.push(`<li data-rarity="${e.rarity}" data-type="${esc(e.item.type)}" data-maker="${esc(e.item.maker)}"><a class="card r-${e.rarity}" href="#i-${esc(e.item.id)}"><img src="assets/cards/${esc(e.item.id)}.svg" width="420" height="240" alt="${esc(`${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch}`)}"></a><p class="by">by ${makerLink(makers, e.item.maker)}</p></li>`);
   }
   L.push('</ul>');
-  for (const e of entries) L.push(itemPanel(e, findsByItem));
+  for (const e of entries) L.push(itemPanel(e, findsByItem, itemNames, makers));
   return L.join('\n');
 }
 
@@ -272,7 +285,24 @@ ${parts.join('\n')}
 `;
 }
 
-function howMain() {
+// A small crate mark in the cards' ink style, with initials. Decorative: the name is in the text.
+const crateMark = (initials, fill) => `<svg class="mark" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><rect x="9" y="9" width="52" height="52" rx="4" fill="#14161b"/><rect x="3" y="3" width="52" height="52" rx="4" fill="${fill}" stroke="#14161b" stroke-width="4"/><path d="M3 18h52M3 40h52" stroke="#14161b" stroke-width="3"/><text x="29" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#14161b">${initials}</text></svg>`;
+
+function whoRuns(makers) {
+  const runners = [
+    [makers.get(CURATOR), 'BC', RARITY_COLOUR.legendary, 'See my portfolio →'],
+    [makers.get(STUDIO), 'USW', '#6fa8f0', 'Visit UpStartWebs →'],
+  ].filter(([m]) => m);
+  if (!runners.length) return '';
+  const L = ['<section aria-labelledby="h-who"><h2 id="h-who">Who runs the depot</h2>', '<ul class="runs">'];
+  for (const [m, initials, fill, label] of runners) {
+    L.push(`<li class="runner">${crateMark(initials, fill)}<div><p class="runner-name">${esc(m.name)}</p><p class="runner-tag">${esc(m.tagline)}</p>${makerLink(makers, m.name, label)}</div></li>`);
+  }
+  L.push('</ul></section>');
+  return L.join('\n');
+}
+
+function howMain(makers) {
   const rule = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
   const L = [];
   L.push('<h1>How it works</h1>');
@@ -296,6 +326,7 @@ function howMain() {
   L.push('<li><span class="ico" aria-hidden="true">🛡</span> <strong>This site</strong> is checked by my own static-site-guardrails: no third-party requests, no cookies, no axe violations.</li>');
   L.push('</ul>');
   L.push(`<p><a href="${GH}#technical-the-gate">The gate, in detail</a></p></section>`);
+  L.push(whoRuns(makers));
   return L.join('\n');
 }
 
@@ -373,6 +404,14 @@ h2 { font-weight: 900; margin: 28px 0 8px; }
 .rules, .steps, .trust { padding-left: 1.2em; }
 .rules li, .steps li, .trust li { margin: 6px 0; }
 .trust { list-style: none; padding-left: 0; }
+.by { margin: 6px 4px 0; font-size: 0.9rem; font-weight: 700; color: var(--mute); }
+.runs { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.runner { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--paper); border: 3px solid var(--text); box-shadow: 5px 5px 0 var(--text); border-radius: 10px; }
+.mark { flex: 0 0 56px; }
+.runner-name { margin: 0; font-weight: 900; font-size: 1.15rem; }
+.runner-tag { margin: 2px 0 6px; color: var(--mute); }
+.runner a { font-weight: 800; }
+.credits { font-weight: 700; }
 .foot { margin-top: 40px; padding-top: 12px; border-top: 3px solid var(--text); color: var(--mute); font-size: 0.9rem; }
 @media (prefers-reduced-motion: no-preference) {
   .card, .tabs a, .copy { transition: transform 120ms ease-out; }
@@ -467,7 +506,7 @@ const JS = `// SPDX-License-Identifier: MIT
 
 /** Build every file of the site in memory. Returns { files: { path: string }, problems }. */
 export function buildSite(root = REPO_ROOT) {
-  const { items, problems } = loadItems(root);
+  const { items, problems, makers } = loadItems(root);
   if (problems.length) return { files: {}, problems };
   const entries = shelf(root, items);
   const fs = findShelf(root, items.map((i) => i.id));
@@ -488,9 +527,10 @@ export function buildSite(root = REPO_ROOT) {
   const itemNames = new Map(items.map((i) => [i.id, i.name]));
 
   const files = {};
-  files[PAGES.shelves] = page({ file: PAGES.shelves, title: 'The depot: shelves', description: "A personally curated warehouse of things I've built, audited and tested.", main: shelvesMain(entries, findsByItem) });
-  files[PAGES.wild] = page({ file: PAGES.wild, title: 'The depot: found in the wild', description: "Other people's projects I use or recommend, as link cards with verified stats.", main: wildMain(fs, itemNames) });
-  files[PAGES.how] = page({ file: PAGES.how, title: 'The depot: how it works', description: 'How rarity is computed, how to grab an item, and why to trust it.', main: howMain() });
+  files[PAGES.shelves] = page({ file: PAGES.shelves, title: 'The depot: shelves', description: "A personally curated warehouse of things I've built, audited and tested.", main: shelvesMain(entries, findsByItem, itemNames, makers), makers });
+  files[PAGES.wild] = page({ file: PAGES.wild, title: 'The depot: found in the wild', description: "Other people's projects I use or recommend, as link cards with verified stats.", main: wildMain(fs, itemNames), makers });
+  files[PAGES.how] = page({ file: PAGES.how, title: 'The depot: how it works', description: 'How rarity is computed, how to grab an item, and why to trust it.', main: howMain(makers), makers });
+  files['depot.json'] = depotFeed(entries, fs, makers);
   files['assets/site.css'] = CSS;
   files['assets/site.js'] = JS;
   files['assets/favicon.svg'] = FAVICON;
@@ -499,6 +539,42 @@ export function buildSite(root = REPO_ROOT) {
   for (const e of entries) files[`assets/cards/${e.item.id}.svg`] = read(`depot/cards/${e.item.id}.svg`);
   for (const g of fs.groups) for (const f of g.finds) files[`assets/finds/${findSlug(f.repo)}.svg`] = read(findCardPath(f.repo));
   return { files, problems: missing };
+}
+
+/**
+ * depot.json: a machine-readable copy of the shelves for other sites and AI assistants.
+ * Same data as the pages, no timestamps beyond the finds' own stats date, so it is deterministic.
+ */
+export function depotFeed(entries, fs, makers = new Map()) {
+  const feed = {
+    v: 1,
+    source: `https://github.com/${REPO}`,
+    site: 'https://depot.brandoncarter.dev/',
+    makers: Object.fromEntries([...makers.values()].map((m) => [m.name, { url: m.url, tagline: m.tagline, rel: m.rel }])),
+    items: entries.map(({ item, rarity }) => ({
+      id: item.id,
+      name: item.name,
+      type: item.type,
+      maker: item.maker,
+      licence: item.licence,
+      rarity,
+      pitch: item.pitch,
+      path: item.path,
+      grab: item.grab ? `npx degit ${REPO}/${item.path} ${item.id}` : null,
+      pairs_with: item.pairs_with || [],
+    })),
+    finds: {
+      statsFetchedAt: fs.fetchedAt,
+      list: fs.groups.flatMap((g) => g.finds.map((f) => ({
+        name: f.repo,
+        url: f.url,
+        category: f.category,
+        note: f.note,
+        flags: flagsFor(f.stats, fs.fetchedAt, f).map((k) => (FLAG_ICON[k] || [null, k])[1]),
+      }))),
+    },
+  };
+  return JSON.stringify(feed, null, 2) + '\n';
 }
 
 /** Bytes each view downloads: the HTML plus every asset it references. */

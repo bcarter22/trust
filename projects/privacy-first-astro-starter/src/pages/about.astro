@@ -1,0 +1,13 @@
+---
+// SPDX-License-Identifier: MIT
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+---
+<Base title="About" description={`Who we are at ${site.name}.`}>
+  <h1>About {site.name}</h1>
+  <p class="lead">Tell your story in two or three sentences: who you are, who you serve, and why.</p>
+  <h2>How we started</h2>
+  <p>Replace this paragraph with how the business began.</p>
+  <h2>What we care about</h2>
+  <p>Replace this paragraph with what you will and won't compromise on.</p>
+</Base>

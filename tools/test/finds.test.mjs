@@ -16,6 +16,13 @@ const ITEM = { id: 'kit', name: 'Kit', path: 'projects/kit', type: 'guide', make
 const FIND = { url: 'https://github.com/acme/widget', category: 'workflow', note: 'Makes widgets.', pairs_with: ['kit'] };
 const STATS = { fetchedAt: '2026-06-30', repos: { 'acme/widget': { stars: 1200, contributors: 12, pushedAt: '2026-06-01', licence: 'MIT', archived: false } } };
 
+// Fixture makers: the two the footer credits, plus the fixtures' own maker.
+const MAKERS_JSON = JSON.stringify([
+  { name: 'Brandon Carter', url: 'https://brandoncarter.dev/', tagline: 'AI developer / engineer', rel: 'me author' },
+  { name: 'UpStartWebs L.L.C.', url: 'https://upstartwebs.com/', tagline: 'Websites and AI tools for small businesses', rel: 'author' },
+  { name: 'Test Maker', url: 'https://maker.example/', tagline: 'Makes test kits', rel: 'author' },
+]);
+
 function repo(over = {}) {
   const root = mkdtempSync(join(tmpdir(), 'finds-'));
   const files = {
@@ -23,6 +30,7 @@ function repo(over = {}) {
     'projects/README.md': `${MARK_START}\n${MARK_END}\n`,
     'projects/kit/LICENSE': MIT,
     'projects/kit/GUIDE.md': '# g\n',
+    'depot/makers.json': MAKERS_JSON,
     'depot/items/kit.json': JSON.stringify(ITEM),
     'depot/finds/acme__widget.json': JSON.stringify(FIND),
     'depot/finds/_stats.json': statsJson(STATS),

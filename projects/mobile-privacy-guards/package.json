@@ -1,0 +1,19 @@
+{
+  "name": "mobile-privacy-guards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks that a mobile app asks only for the permissions it lists, makes only the network calls it lists, and ships a Capacitor config that loads nothing remote. Plus no-files-left-behind test templates.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "check-android-permissions": "bin/check-android-permissions.mjs",
+    "check-network-calls": "bin/check-network-calls.mjs",
+    "check-capacitor-config": "bin/check-capacitor-config.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

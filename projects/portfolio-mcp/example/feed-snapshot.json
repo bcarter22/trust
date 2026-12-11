@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "contrast-notes", "name": "Notes on contrast", "summary": "Why a 4.5:1 ratio is a floor, not a target, with worked examples.", "type": "article", "tags": ["accessibility", "colour"], "url": "https://example.com/writing/contrast-notes" },
+    { "id": "token-starter", "name": "Token starter", "summary": "A small design-token file with light and dark themes and a contrast check.", "type": "template", "tags": ["design-systems"], "url": "https://example.com/templates/token-starter" },
+    { "id": "focus-rings", "name": "Focus rings that fit", "summary": "Visible focus styles that match the brand instead of fighting it.", "type": "article", "tags": ["accessibility", "css"], "url": "https://example.com/writing/focus-rings" }
+  ]
+}

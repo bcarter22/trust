@@ -40,6 +40,10 @@ Then:
   that exists. `flagship: true` is for the one or two items that matter most.
 - Any other field is an error, and so is a `maker` or `licence` that doesn't match the item's
   `LICENSE`.
+- The `maker` must also be listed in [`depot/makers.json`](makers.json) (name, https link,
+  tagline, `rel`). Cards, panels and the README link the maker from there. A new licensor needs a
+  new entry first, with a plain link: no query string or tracking parameters, and `rel` of `author`
+  (or `me author` for your own site).
 
 You never set rarity. The tool works it out from evidence:
 
@@ -80,8 +84,8 @@ folder in `projects/` has no item file.
 Commit with a message that names the item, then push. The `pre-commit` and `pre-push` hooks run the
 gate again, and CI runs it on GitHub.
 
-The walk-in site rebuilds itself: once the push reaches `main`, `.github/workflows/pages.yml` builds
-it from `depot/items`, `depot/finds` and the cards, checks it with static-site-guardrails and deploys
+The walk-in site at <https://depot.brandoncarter.dev/> rebuilds itself: once the push reaches `main`,
+`.github/workflows/pages.yml` builds it from `depot/items`, `depot/finds` and the cards, checks it with static-site-guardrails and deploys
 it. To preview it first, run `node tools/build-site.mjs` and open `site/dist/index.html`, or run
 `node tools/site-check.mjs` for the full check.
 

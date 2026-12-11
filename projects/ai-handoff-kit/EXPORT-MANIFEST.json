@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5365,
-      "sha256": "4a71421dd57a1548698703dcd22b9ed5b24133d7908784f7c456e5098f63da34"
+      "bytes": 6233,
+      "sha256": "2f46a74d41420b2eb0a32389b1710330bdf5ccc5feeaf4e76346b4172b7fa08f"
     },
     {
       "path": "bin/gated-push.mjs",
-      "bytes": 6106,
-      "sha256": "36f712da8349cf7893e2fcd0fcfb5790a44a88a9878c4d331671dfcd91ba1ab2"
+      "bytes": 7643,
+      "sha256": "180be1746496527dbb95a7a10a31ad4c677f63e0342503f52d881f3d1f920a1c"
     },
     {
       "path": "bin/init-handoff.mjs",
@@ -88,8 +88,8 @@
     },
     {
       "path": "test/gated-push.test.mjs",
-      "bytes": 10271,
-      "sha256": "ae680fe31192aa504c5d5f76ef71ea651e97387406d55a3bfe157a7097b88a90"
+      "bytes": 13148,
+      "sha256": "63e683013c4eac5bfa666a1fee159847ce9f5030b760f73907bb8dd472b5debe"
     },
     {
       "path": "test/init-handoff.test.mjs",

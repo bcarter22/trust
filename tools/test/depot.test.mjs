@@ -7,8 +7,8 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import {
-  check, countTestCases, esc, evidenceFor, generate, isTestFile, loadItems, rarityOf, readLicense,
-  renderCard, replaceBlock, validateItem, wrap, write, MARK_END, MARK_START,
+  check, countTestCases, esc, evidenceFor, generate, isTestFile, loadItems, loadMakers, rarityOf, readLicense,
+  renderCard, replaceBlock, validateItem, validateMakers, wrap, write, MARK_END, MARK_START,
 } from '../depot.mjs';
 
 for (const k of Object.keys(process.env)) if (/^GIT_/i.test(k)) delete process.env[k];
@@ -17,6 +17,13 @@ const MIT = (who) => `MIT License\n\nCopyright (c) 2026 ${who}\n\nPermission is 
 const README = `# Test\n\n${MARK_START}\n${MARK_END}\n\n## After\n\nkept\n`;
 const PROJECTS_README = `# Projects\n\n${MARK_START}\n${MARK_END}\n`;
 const GATE_WF = 'name: verify\njobs:\n  gate:\n    steps:\n      - run: node tools/gate.mjs\n';
+
+// Fixture makers: the two the footer credits, plus the fixtures' own maker.
+const MAKERS_JSON = JSON.stringify([
+  { name: 'Brandon Carter', url: 'https://brandoncarter.dev/', tagline: 'AI developer / engineer', rel: 'me author' },
+  { name: 'UpStartWebs L.L.C.', url: 'https://upstartwebs.com/', tagline: 'Websites and AI tools for small businesses', rel: 'author' },
+  { name: 'Test Maker', url: 'https://maker.example/', tagline: 'Makes test kits', rel: 'author' },
+]);
 
 /** A temp repo with one project "kit": code, tests, a gate workflow, no dependencies. */
 function repo(over = {}) {
@@ -29,6 +36,7 @@ function repo(over = {}) {
     'projects/kit/package.json': JSON.stringify({ name: 'kit', scripts: { test: 'node --test' } }),
     'projects/kit/bin/kit.mjs': 'export const kit = 1;\n',
     'projects/kit/test/kit.test.mjs': "test('one', () => {});\ntest('two', () => {});\n",
+    'depot/makers.json': MAKERS_JSON,
     'depot/items/kit.json': JSON.stringify(item()),
     ...over,
   };
@@ -158,6 +166,23 @@ test('schema: unknown fields, wrong types and bad values are rejected', () => {
     assert.match(v(item({ claims: [{ text: 'x', test: 'projects/kit/test/kit.test.mjs', extra: 1 }] })).join('\n'), /claims\[0\]: unknown field "extra"/);
     assert.match(v(item({ pitch: 'x'.repeat(200) })).join('\n'), /longer than 112/);
     assert.match(v([]).join('\n'), /not a JSON object/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('pairs_with: a list of other item ids; an unknown id fails the whole run', () => {
+  const r = repo();
+  try {
+    const v = (it) => validateItem(it, { root: r.root, file: 'depot/items/kit.json' }).join('\n');
+    assert.equal(v(item({ pairs_with: ['other-kit'] })), '');
+    assert.match(v(item({ pairs_with: [] })), /non-empty list of item ids/);
+    assert.match(v(item({ pairs_with: ['Bad Id'] })), /non-empty list of item ids/);
+    assert.match(v(item({ pairs_with: ['a', 'a'] })), /names an item twice/);
+    assert.match(v(item({ pairs_with: ['kit'] })), /cannot name the item itself/);
+    assert.match(v(item({ pairs_with: 'other-kit' })), /"pairs_with" must be an array/);
+    writeFileSync(join(r.root, 'depot/items/kit.json'), JSON.stringify(item({ pairs_with: ['ghost'] })));
+    assert.match(loadItems(r.root).problems.join('\n'), /pairs_with names "ghost", which is not an item/);
   } finally {
     r.cleanup();
   }
@@ -310,4 +335,38 @@ test('the shelves are ordered by rarity, highest first', () => {
   } finally {
     r.cleanup();
   }
+});
+
+test('makers: an item whose maker is not in depot/makers.json fails the depot check', () => {
+  const r = repo({
+    'projects/kit/LICENSE': MIT('Nobody Known'),
+    'depot/items/kit.json': JSON.stringify(item({ maker: 'Nobody Known' })),
+  });
+  try {
+    assert.match(check(r.root).join('\n'), /depot\/items\/kit\.json: maker "Nobody Known" is not in depot\/makers\.json/);
+    assert.match(loadItems(r.root).problems.join('\n'), /not in depot\/makers\.json/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('makers: depot/makers.json is required and strictly checked', () => {
+  const r = repo({ 'depot/makers.json': null });
+  try {
+    assert.deepEqual(loadMakers(r.root).problems, ['depot/makers.json: missing']);
+    assert.match(check(r.root).join('\n'), /depot\/makers\.json: missing/);
+  } finally {
+    r.cleanup();
+  }
+  const base = () => JSON.parse(MAKERS_JSON);
+  const bad = (edit) => { const l = base(); edit(l); return validateMakers(l).join('\n'); };
+  assert.equal(validateMakers(base()).length, 0);
+  assert.match(validateMakers({}).join(), /non-empty list/);
+  assert.match(bad((l) => { l[2].logo = 'x.png'; }), /unknown field "logo"/);
+  assert.match(bad((l) => { l[2].url = 'http://maker.example/'; }), /plain https:\/\/ link/);
+  assert.match(bad((l) => { l[2].url = 'https://maker.example/?utm_source=depot'; }), /no query or fragment/);
+  assert.match(bad((l) => { l[2].rel = 'author nofollow'; }), /rel" may only use me and author/);
+  assert.match(bad((l) => { l[2].tagline = ''; }), /"tagline" must be a non-empty string/);
+  assert.match(bad((l) => { l.push({ ...l[2] }); }), /"Test Maker" is listed twice/);
+  assert.match(bad((l) => { l.splice(1, 1); }), /must list "UpStartWebs L\.L\.C\."/);
 });

@@ -1,0 +1,16 @@
+{
+  "id": "clone-sanitizer",
+  "name": "clone-sanitizer",
+  "path": "projects/clone-sanitizer",
+  "type": "tool",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "Strips git hooks, hook-like git settings and agent config from an untrusted clone before an agent opens it.",
+  "who": "Anyone letting an AI agent, CI job or tool work inside repos they didn't write",
+  "grab": true,
+  "pairs_with": ["agent-approval-gate", "ai-handoff-kit"],
+  "claims": [
+    { "text": "Git hooks and hook-like git config can't run after sanitising", "test": "projects/clone-sanitizer/test/git.test.mjs" },
+    { "text": "A symlink that escapes the repo makes it fail closed", "test": "projects/clone-sanitizer/test/symlink.test.mjs" }
+  ]
+}

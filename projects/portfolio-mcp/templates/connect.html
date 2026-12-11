@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- "Connect your AI": a dependency-free page that tells visitors how to add your portfolio's MCP server
+     to Claude or Cursor. bin/generate.mjs fills the {{…}} placeholders from profile.json; you can also
+     edit them by hand. No scripts, no fonts, no images, no third-party requests. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connect your AI to {{NAME}}</title>
+<meta name="description" content="Add {{NAME}}'s read-only MCP server to Claude or Cursor and ask about their work.">
+<style>
+  :root { color-scheme: light dark; --bg: #fbfbf9; --ink: #1b1d22; --muted: #4c5260; --line: #d9dbe0; --accent: #1f4fd1; --code: #eef0f4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111318; --ink: #eceef2; --muted: #b3b8c4; --line: #2c3038; --accent: #8fb0ff; --code: #1b1e25; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.15; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; }
+  p { margin: 0 0 1rem; }
+  .lede { color: var(--muted); font-size: 1.1rem; }
+  .url { display: block; padding: .9rem 1rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--code); font: 600 1rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  ol { padding-left: 1.4rem; margin: 0; }
+  li { margin: 0 0 .5rem; }
+  .steps { display: grid; gap: 1rem; }
+  @media (min-width: 720px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
+  .card h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+  pre { margin: .5rem 0 0; padding: .75rem; border-radius: 8px; background: var(--code); overflow-x: auto; font: .85rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  kbd, code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+  ul.q { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  ul.q li { margin: 0; padding: .7rem .9rem; border-left: 4px solid var(--accent); background: var(--code); border-radius: 0 8px 8px 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Connect your AI to {{NAME}}</h1>
+  <p class="lede">Ask Claude or Cursor about my work. The server only reads: it can't send messages, book time or change anything, and it needs no sign-in.</p>
+
+  <h2 id="url-heading">The server address</h2>
+  <code class="url" aria-labelledby="url-heading">{{MCP_URL}}</code>
+
+  <h2>Add it in three steps</h2>
+  <div class="steps">
+    <section class="card" aria-labelledby="claude-heading">
+      <h3 id="claude-heading">Claude</h3>
+      <ol>
+        <li>Open <strong>Settings → Connectors</strong>.</li>
+        <li>Choose <strong>Add custom connector</strong>.</li>
+        <li>Paste the address above and save. Then ask a question.</li>
+      </ol>
+    </section>
+    <section class="card" aria-labelledby="cursor-heading">
+      <h3 id="cursor-heading">Cursor</h3>
+      <ol>
+        <li>Open <strong>Settings → MCP</strong>.</li>
+        <li>Choose <strong>Add new MCP server</strong>.</li>
+        <li>Add this to <code>mcp.json</code> and save:</li>
+      </ol>
+      <pre><code>{ "mcpServers": { "{{SLUG}}": { "url": "{{MCP_URL}}" } } }</code></pre>
+    </section>
+  </div>
+
+  <h2>Things to ask</h2>
+  <ul class="q">
+    <li>What does {{NAME}} work on, in two sentences?</li>
+    <li>Which of their projects are live, and what does each do?</li>
+    <li>Are they open to new work right now?</li>
+    <li>How do I get in touch?</li>
+  </ul>
+
+  <footer>
+    <p>Prefer email? <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> · <a href="{{CONTACT_PAGE}}">Contact page</a></p>
+  </footer>
+</main>
+</body>
+</html>

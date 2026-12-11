@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">D4Vinci/Scrapling: found in the wild (scraping)</title>
-<desc id="d">An adaptive Python scraping framework, from one request to a full crawl. 108926 stars, 60 contributors, licence BSD-3-Clause, last push 2026-12-08 (stats as of 2026-12-11). Caution: respect robots.txt and site terms. An external project, linked only.</desc>
+<desc id="d">An adaptive Python scraping framework, from one request to a full crawl. 108926 stars, 60 contributors, licence BSD-3-Clause, last push 2026-12-08 (stats as of 2026-12-11). Caution: pair with polite-fetch for robots.txt and rate limits; respect site terms. Pairs with: polite-fetch. An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -34,5 +34,6 @@
 <text x="22" y="126" font-size="13" class="txt">An adaptive Python scraping framework, from one</text>
 <text x="22" y="143" font-size="13" class="txt">request to a full crawl.</text>
 
-<text x="22" y="176" font-size="11" font-weight="700" font-style="italic" class="txt">Caution: respect robots.txt and site terms</text>
+<text x="22" y="176" font-size="11" font-weight="700" font-style="italic" class="txt">Caution: pair with polite-fetch for robots.txt and rate limits; respect…</text>
+<text x="22" y="216" font-size="11" font-weight="600" class="mute">Pairs with my polite-fetch</text>
 </svg>

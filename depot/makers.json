@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Brandon Carter",
+    "url": "https://brandoncarter.dev/",
+    "tagline": "AI developer / engineer",
+    "rel": "me author"
+  },
+  {
+    "name": "UpStartWebs L.L.C.",
+    "url": "https://www.upstartwebs.com/",
+    "tagline": "Websites and AI tools for small businesses",
+    "rel": "author"
+  },
+  {
+    "name": "PlanetWard L.L.C.",
+    "url": "https://planetward.app/",
+    "tagline": "Planetary-time apps",
+    "rel": "author"
+  }
+]

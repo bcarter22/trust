@@ -1,0 +1,24 @@
+{
+  "name": "polite-fetch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "fetch() that obeys robots.txt (RFC 9309) on every redirect hop, rate-limits per host and identifies itself honestly.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "types": "index.d.ts",
+  "bin": {
+    "polite-fetch": "bin/polite-fetch.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

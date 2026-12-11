@@ -1,0 +1,160 @@
+{
+  "source": "written for this repo",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "9c8ea3bb46dcb047ad6f871285224441ee6b60e1a6eca453981a929598c0b4b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8954,
+      "sha256": "95c9ff46b8ca2578363c1a6075d43bb82bd31ea792d7a19f446c5da09301f2af"
+    },
+    {
+      "path": "bin/check-android-permissions.mjs",
+      "bytes": 1855,
+      "sha256": "b79d9a4bebed74ab04236d5911cfd1dad090cea71b4152ce0569cf62b9c21892"
+    },
+    {
+      "path": "bin/check-capacitor-config.mjs",
+      "bytes": 2172,
+      "sha256": "fc038e3ec9d21584e30ba4bc51b8781d6c70a16a66b6d1c6b76ba127483afc97"
+    },
+    {
+      "path": "bin/check-network-calls.mjs",
+      "bytes": 2317,
+      "sha256": "1117da759abb184046ee0886064a6525581ba43ab205ff7a5e24f02e97c5aabc"
+    },
+    {
+      "path": "lib/allow.mjs",
+      "bytes": 2178,
+      "sha256": "fae0dd2f87543216044062d14e256519c8028b9ccb542aca605b3329caf1a2ca"
+    },
+    {
+      "path": "lib/android.mjs",
+      "bytes": 4661,
+      "sha256": "b53c3c9abe317b5fd272a60ea148e86c5281ad0e14e65e3a7b120a4a2e93825a"
+    },
+    {
+      "path": "lib/capacitor.mjs",
+      "bytes": 8313,
+      "sha256": "55e076b62262c2070fc576650fab6d9068eb71b678809318d51f4a6b08758801"
+    },
+    {
+      "path": "lib/cli.mjs",
+      "bytes": 791,
+      "sha256": "f5859272bce0da42be7ed9021969d31553e1252e854f6be64fba20a229763741"
+    },
+    {
+      "path": "lib/lex.mjs",
+      "bytes": 5113,
+      "sha256": "3aa20fa627283bb712eddc1ea5b18b6e5e92b80736129a915df38351acbbd1fa"
+    },
+    {
+      "path": "lib/network.mjs",
+      "bytes": 5402,
+      "sha256": "592a33d6ba6f4b8442040c19b6b6afb424704b958b2708f070ebe092f355e24f"
+    },
+    {
+      "path": "package.json",
+      "bytes": 649,
+      "sha256": "bf706063a65d8b9259332143f7c9e73fc7ef5a69236294e9c721ed879b1f576b"
+    },
+    {
+      "path": "templates/android/LeavesNoFilesTest.kt",
+      "bytes": 3707,
+      "sha256": "e501dbaf5981e025d3b0816bd53a7e7f078df18f3cac205eaec3f98748e033d6"
+    },
+    {
+      "path": "templates/github-actions/mobile-privacy.yml",
+      "bytes": 2225,
+      "sha256": "9216ebf4a3ca3bde6f15df3ae36a9e02d7395f7c824b3ff0ccf30e5252b5d551"
+    },
+    {
+      "path": "templates/ios/LeavesNoFilesTests.swift",
+      "bytes": 4288,
+      "sha256": "e0a6bbdaf76cb41a33c56163ec9d32b844f9d1fefbe77303760feaba24edcf52"
+    },
+    {
+      "path": "test/android-permissions.test.mjs",
+      "bytes": 5169,
+      "sha256": "2be716ec004e0d62d6eefec573b633faca708f2c21093590fb1e69842339af21"
+    },
+    {
+      "path": "test/capacitor-config.test.mjs",
+      "bytes": 4559,
+      "sha256": "59638804e5ebd92cbe8336aa63cd2cf43cf1b3364bf10a306052a0cc310fc7e1"
+    },
+    {
+      "path": "test/fixtures/android/clean.xml",
+      "bytes": 694,
+      "sha256": "79839081de4e6f29d114b56cf5d08a46c8e807b556872be10b5bfecd5edbbd1c"
+    },
+    {
+      "path": "test/fixtures/android/permissions.allow.json",
+      "bytes": 207,
+      "sha256": "47b3daf7873d55b3464ff010523b7f93fd99ed3adf87630707202e294830fe6d"
+    },
+    {
+      "path": "test/fixtures/capacitor/clean.config.ts",
+      "bytes": 485,
+      "sha256": "b1ba8de20a9940f69466d26c1c2e181c75e3362b1cfce4262981f7149862eb2e"
+    },
+    {
+      "path": "test/fixtures/capacitor/dev.config.ts",
+      "bytes": 429,
+      "sha256": "174fddcb181409aa1650bb48fb7705c1894e43ffd9bd4046a743b3b783c895f2"
+    },
+    {
+      "path": "test/fixtures/capacitor/dynamic.config.ts",
+      "bytes": 424,
+      "sha256": "2b2f8dcdf67d5d3b966716de07fa55eb81ec76243f92b5af17caad0239ab501a"
+    },
+    {
+      "path": "test/fixtures/net/allow.good.json",
+      "bytes": 1089,
+      "sha256": "7dc31cf2952c55609244bc3e8a8295f8229f67ddf82d794d481eb9144404093a"
+    },
+    {
+      "path": "test/fixtures/net/android/Legacy.java",
+      "bytes": 592,
+      "sha256": "b982ebb2ea8abb5fdb16db3a2cb35a0a51f8b48c7b77dc9abc40171946ffa193"
+    },
+    {
+      "path": "test/fixtures/net/android/Net.kt",
+      "bytes": 676,
+      "sha256": "384f8cea3e0727e64c38917b7cae0fb02d498139b904068de0e60ddf9977b4fc"
+    },
+    {
+      "path": "test/fixtures/net/ios/Net.swift",
+      "bytes": 643,
+      "sha256": "03b75c69ec1dad3040575e2ccffff75f190dae1bcd7ed6d1711e3e7973baecb1"
+    },
+    {
+      "path": "test/fixtures/net/web/client.ts",
+      "bytes": 1043,
+      "sha256": "5cbd138a45f5d8c2c636d4c51f54710d81db6dbb90e09f4b7db20a947eb24e54"
+    },
+    {
+      "path": "test/helpers.mjs",
+      "bytes": 1033,
+      "sha256": "bd4bedf9c91fbd6d6f582f8a95a7a0ce17ec21eef7684161257bb9a01dbcdf11"
+    },
+    {
+      "path": "test/manifest.test.mjs",
+      "bytes": 1523,
+      "sha256": "fa875e2040f36937dc310eea4f6ff4fa1c5c6b02da7634328880ce8e4b50a173"
+    },
+    {
+      "path": "test/network-calls.test.mjs",
+      "bytes": 6248,
+      "sha256": "c0be27506c5896a20398d52f19055ec15d44298282d828ae2e534def02d94464"
+    },
+    {
+      "path": "test/templates.test.mjs",
+      "bytes": 1635,
+      "sha256": "80251f1447ebec97ee80cbed8c0abcfe87fb866a32940c3d22508e6169b52f82"
+    }
+  ]
+}

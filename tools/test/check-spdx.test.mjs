@@ -39,6 +39,8 @@ test('a clean repo passes; tools/ must be MIT', () => {
     'projects/p2/LICENSE': FSL_TEXT,
     'projects/p2/app.py': '# SPDX-License-Identifier: FSL-1.1-MIT\n',
     'projects/p2/node_modules/dep/i.js': 'no header, but skipped',
+    'projects/p2/.astro/types.d.ts': 'generated, no header, skipped',
+    'projects/p2/test-results/x.js': 'generated, no header, skipped',
   });
   try {
     const out = checkSpdx(r.root);

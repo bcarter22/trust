@@ -1,0 +1,17 @@
+{
+  "id": "agent-approval-gate",
+  "name": "agent-approval-gate",
+  "path": "projects/agent-approval-gate",
+  "type": "library",
+  "maker": "Brandon Carter",
+  "licence": "MIT",
+  "pitch": "A person signs off on the exact diff with a key the agent never holds; CI refuses to merge anything else.",
+  "who": "Anyone letting AI agents commit code or open pull requests, who wants the final say on what ships",
+  "grab": true,
+  "pairs_with": ["ai-handoff-kit", "offline-license-keys"],
+  "claims": [
+    { "text": "An approval only matches the exact diff it was given for", "test": "projects/agent-approval-gate/test/approval.test.mjs" },
+    { "text": "Replayed or expired approvals are rejected", "test": "projects/agent-approval-gate/test/approval.test.mjs" },
+    { "text": "Any edit to the audit log is detected", "test": "projects/agent-approval-gate/test/audit-log.test.mjs" }
+  ]
+}

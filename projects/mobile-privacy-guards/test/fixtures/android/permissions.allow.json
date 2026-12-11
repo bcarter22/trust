@@ -1,0 +1,6 @@
+{
+  "permissions": [
+    { "name": "android.permission.CAMERA", "reason": "Scan a recipe card; the photo stays on the device" },
+    { "name": "android.permission.VIBRATE", "reason": "Kitchen timer" }
+  ]
+}

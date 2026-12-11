@@ -1,0 +1,28 @@
+{
+  "$schema": "../profile.schema.json",
+  "name": "Alex Example",
+  "headline": "Product designer and front-end developer",
+  "summary": "I design and build small, fast web apps for teams that care about accessibility. Most of my work is design systems, data-heavy dashboards and the occasional tiny game.",
+  "location": "Remote, Central European time",
+  "skills": [
+    { "group": "Design", "items": ["Interaction design", "Design systems", "Accessibility audits"] },
+    { "group": "Front end", "items": ["TypeScript", "React", "CSS", "Web components"] },
+    { "group": "AI tooling", "items": ["MCP servers", "Prompt design", "Evaluation sets"] }
+  ],
+  "experience": [
+    { "role": "Independent designer and developer", "company": "Example Studio", "start": "2022", "end": "present", "summary": "Design systems and front-end builds for small product teams." },
+    { "role": "Senior product designer", "company": "Sample Co.", "start": "2018", "end": "2022", "summary": "Led the redesign of a reporting dashboard used across the company." }
+  ],
+  "projects": [
+    { "name": "recipe-box", "summary": "A to-do app for recipes: plan the week, shop once, cook from a checklist.", "url": "https://example.com/projects/recipe-box", "status": "live" },
+    { "name": "Palette Linter", "summary": "Checks a design token file for colour pairs that fail contrast.", "url": "https://example.com/projects/palette-linter", "status": "live" },
+    { "name": "Field Notes", "summary": "A notebook for usability sessions that turns observations into tagged findings.", "url": null, "status": "in progress" }
+  ],
+  "links": [
+    { "label": "Website", "url": "https://example.com/" },
+    { "label": "Code", "url": "https://example.org/alex-example" }
+  ],
+  "availability": { "open": true, "note": "Open to remote contract work from next quarter." },
+  "contact": { "email": "hello@example.com", "page": "https://example.com/contact" },
+  "server": { "url": "https://example.com/api/mcp", "connectPage": "https://example.com/connect" }
+}

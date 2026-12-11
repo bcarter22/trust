@@ -1,0 +1,32 @@
+{
+  "name": "claims-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A build check that fails when a number on your site has no sourced entry in a public ledger.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./browser": {
+      "types": "./index.d.ts",
+      "default": "./src/browser.mjs"
+    }
+  },
+  "bin": {
+    "claims": "bin/claims.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
