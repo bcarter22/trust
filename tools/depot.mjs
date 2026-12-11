@@ -91,9 +91,60 @@ export function validateItem(item, { root = REPO_ROOT, file = '' } = {}) {
 }
 
 /** Read and validate every depot/items/*.json. Returns { items, problems }. */
+// ---------------------------------------------------------------- makers
+
+/** The depot's curator and studio: the footer and the "Who runs the depot" strip credit them. */
+export const CURATOR = 'Brandon Carter';
+export const STUDIO = 'UpStartWebs L.L.C.';
+const MAKER_FIELDS = ['name', 'url', 'tagline', 'rel'];
+const REL_TOKENS = ['me', 'author'];
+
+/**
+ * Validate depot/makers.json: a list of { name, url, tagline, rel }. URLs are plain https links with
+ * no query or fragment (so no tracking parameters), and rel uses only "me" and "author".
+ * Returns a list of problems.
+ */
+export function validateMakers(list, file = 'depot/makers.json') {
+  if (!Array.isArray(list) || !list.length) return [`${file}: must be a non-empty list of makers`];
+  const p = [];
+  const names = new Set();
+  list.forEach((m, i) => {
+    const at = `${file}: maker ${i + 1}`;
+    if (!m || typeof m !== 'object' || Array.isArray(m)) { p.push(`${at}: not an object`); return; }
+    for (const k of Object.keys(m)) if (!MAKER_FIELDS.includes(k)) p.push(`${at}: unknown field "${k}"`);
+    for (const k of MAKER_FIELDS) if (typeof m[k] !== 'string' || !m[k].trim()) p.push(`${at}: "${k}" must be a non-empty string`);
+    if (p.length) return;
+    if (names.has(m.name)) p.push(`${at}: "${m.name}" is listed twice`);
+    names.add(m.name);
+    let u;
+    try { u = new URL(m.url); } catch { /* reported below */ }
+    if (!u || u.protocol !== 'https:' || u.search || u.hash || u.username || u.password) p.push(`${at}: "url" must be a plain https:// link with no query or fragment`);
+    if (m.tagline.length > 80) p.push(`${at}: "tagline" is longer than 80 characters`);
+    const rel = m.rel.split(/\s+/);
+    if (!rel.every((r) => REL_TOKENS.includes(r)) || new Set(rel).size !== rel.length) p.push(`${at}: "rel" may only use ${REL_TOKENS.join(' and ')}, once each`);
+  });
+  for (const need of [CURATOR, STUDIO]) if (!p.length && !names.has(need)) p.push(`${file}: must list "${need}" (the depot's footer credits them)`);
+  return p;
+}
+
+/** depot/makers.json as a Map of name -> { name, url, tagline, rel }, plus problems. */
+export function loadMakers(root = REPO_ROOT) {
+  const rel = 'depot/makers.json';
+  const abs = join(root, rel);
+  if (!existsSync(abs)) return { makers: new Map(), problems: [`${rel}: missing`] };
+  let list;
+  try {
+    list = JSON.parse(readFileSync(abs, 'utf8'));
+  } catch (e) {
+    return { makers: new Map(), problems: [`${rel}: does not parse (${e.message})`] };
+  }
+  const problems = validateMakers(list, rel);
+  return { makers: problems.length ? new Map() : new Map(list.map((m) => [m.name, m])), problems };
+}
+
 export function loadItems(root = REPO_ROOT) {
   const dir = join(root, 'depot', 'items');
-  const problems = [];
+  const { makers, problems } = loadMakers(root);
   const items = [];
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : [];
   for (const f of files) {
@@ -106,6 +157,7 @@ export function loadItems(root = REPO_ROOT) {
       continue;
     }
     const p = validateItem(item, { root, file: rel });
+    if (!p.length && makers.size && !makers.has(item.maker)) p.push(`${rel}: maker "${item.maker}" is not in depot/makers.json`);
     if (p.length) problems.push(...p);
     else items.push(item);
   }
@@ -119,7 +171,7 @@ export function loadItems(root = REPO_ROOT) {
   for (const folder of itemFolders(root)) {
     if (![...seen.keys()].includes(folder)) problems.push(`${folder}: no item file in depot/items/`);
   }
-  return { items, problems };
+  return { items, problems, makers };
 }
 
 // ---------------------------------------------------------------- evidence
@@ -597,7 +649,7 @@ export function shelf(root, items) {
 const altFor = (e) => `${e.item.name}, ${RARITY_LABEL[e.rarity]}: ${e.item.pitch}`;
 
 /** The generated part of the root README. */
-export function rootBlock(entries, finds = { groups: [] }) {
+export function rootBlock(entries, finds = { groups: [] }, makers = new Map()) {
   const L = [];
   L.push(`<p align="center"><strong><a href="${SITE_URL}">🚪 Walk in: browse the depot</a></strong></p>`);
   L.push('');
@@ -643,11 +695,13 @@ export function rootBlock(entries, finds = { groups: [] }) {
   }
   L.push('</p>');
   L.push('');
-  L.push('| Item | Rarity | Evidence | Get it |');
-  L.push('|---|---|---|---|');
+  L.push('| Item | Rarity | Maker | Evidence | Get it |');
+  L.push('|---|---|---|---|---|');
   for (const e of entries) {
     const get = e.item.grab ? `\`npx degit ${REPO}/${e.item.path} ${e.item.id}\`` : 'Audit only';
-    L.push(`| [${cell(e.item.name)}](${e.item.path}/) | ${RARITY_SWATCH[e.rarity]} ${RARITY_LABEL[e.rarity]} | ${cell(evidenceLine(e.ev))} | ${get} |`);
+    const m = makers.get(e.item.maker);
+    const maker = m ? `[${cell(m.name)}](${m.url})` : cell(e.item.maker);
+    L.push(`| [${cell(e.item.name)}](${e.item.path}/) | ${RARITY_SWATCH[e.rarity]} ${RARITY_LABEL[e.rarity]} | ${maker} | ${cell(evidenceLine(e.ev))} | ${get} |`);
   }
   const withClaims = entries.filter((e) => (e.item.claims || []).length);
   if (withClaims.length) {
@@ -684,7 +738,18 @@ export function rootBlock(entries, finds = { groups: [] }) {
   L.push('## Contact');
   L.push('');
   L.push("Email **hello@brandoncarter.dev**. To report a security problem, see [SECURITY.md](SECURITY.md) and please don't open a public issue.");
+  const curator = makers.get(CURATOR);
+  const studio = makers.get(STUDIO);
+  if (curator && studio) {
+    L.push('');
+    L.push(`<sub>${creditLine(curator, studio, (m, label) => `[${label}](${m.url})`)}</sub>`);
+  }
   return L.join('\n');
+}
+
+/** "The depot is curated by Brandon Carter · brandoncarter.dev · UpStartWebs", with `link(maker, label)` for the links. */
+export function creditLine(curator, studio, link) {
+  return `The depot is curated by ${curator.name} · ${link(curator, new URL(curator.url).host)} · ${link(studio, 'UpStartWebs')}`;
 }
 
 /** The generated list in projects/README.md. */
@@ -701,7 +766,7 @@ export function projectsBlock(entries) {
 
 /** Everything the depot writes, as { path: content }, plus problems. */
 export function generate(root = REPO_ROOT) {
-  const { items, problems } = loadItems(root);
+  const { items, problems, makers } = loadItems(root);
   if (problems.length) return { files: {}, problems, entries: [] };
   const entries = shelf(root, items);
   const finds = findShelf(root, items.map((i) => i.id));
@@ -710,7 +775,7 @@ export function generate(root = REPO_ROOT) {
   for (const e of entries) files[`depot/cards/${e.item.id}.svg`] = renderCard(e.item, e.ev);
   for (const g of finds.groups) for (const f of g.finds) files[findCardPath(f.repo)] = renderFindCard(f, f.stats, finds.fetchedAt);
   files['depot/hero.svg'] = renderHero();
-  for (const [rel, block] of [['README.md', rootBlock(entries, finds)], ['projects/README.md', projectsBlock(entries)]]) {
+  for (const [rel, block] of [['README.md', rootBlock(entries, finds, makers)], ['projects/README.md', projectsBlock(entries)]]) {
     const abs = join(root, rel);
     if (!existsSync(abs)) { problems.push(`${rel}: missing`); continue; }
     try {

@@ -40,6 +40,10 @@ Then:
   that exists. `flagship: true` is for the one or two items that matter most.
 - Any other field is an error, and so is a `maker` or `licence` that doesn't match the item's
   `LICENSE`.
+- The `maker` must also be listed in [`depot/makers.json`](makers.json) (name, https link,
+  tagline, `rel`). Cards, panels and the README link the maker from there. A new licensor needs a
+  new entry first, with a plain link: no query string or tracking parameters, and `rel` of `author`
+  (or `me author` for your own site).
 
 You never set rarity. The tool works it out from evidence:
 
