@@ -1,0 +1,19 @@
+---
+// SPDX-License-Identifier: MIT
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+---
+<Base>
+  <h1>{site.name}</h1>
+  <p class="lead">{site.tagline} {site.description}</p>
+  <div class="actions">
+    <a class="button" href="/services/">See what we do</a>
+    <a class="button secondary" href="/contact/">Get in touch</a>
+  </div>
+  <h2>Why people come back</h2>
+  <ul class="cards">
+    <li><h3>Made here</h3><p>Replace this with the first thing customers love about you.</p></li>
+    <li><h3>On time</h3><p>Replace this with the second.</p></li>
+    <li><h3>Local</h3><p>Replace this with the third.</p></li>
+  </ul>
+</Base>

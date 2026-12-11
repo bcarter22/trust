@@ -1,0 +1,68 @@
+---
+// SPDX-License-Identifier: MIT
+// Every page uses this layout: landmarks, skip link, navigation, security meta tags and Open Graph.
+import '../styles/global.css';
+import site from '../../site.config.mjs';
+import { metaCsp } from '../../lib/headers.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = site.ogImage ? new URL(site.ogImage, site.url).href : null;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const year = 2026;
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Fallback for hosts that cannot send headers. Real headers (vercel.json, _headers, nginx) are stronger. -->
+    <meta http-equiv="Content-Security-Policy" content={metaCsp()} />
+    <meta name="referrer" content="no-referrer" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/theme.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {site.nav.map((n) => (
+              <li><a href={n.href} aria-current={n.href === here ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {year} {site.name} · <a href="/privacy/">Privacy</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {site.socials.length > 0 && (
+          <ul aria-label="Elsewhere">
+            {site.socials.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

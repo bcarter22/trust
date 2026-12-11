@@ -12,7 +12,8 @@ import { join } from 'node:path';
 import { REPO_ROOT, IGNORED_PROJECTS, isMain, projectNames, walk } from './lib.mjs';
 
 export const SOURCE_EXT = /\.(js|mjs|cjs|ts|tsx|jsx|css|sh|ps1|py|swift|kt)$/i;
-export const SKIP_DIRS = ['node_modules', '.git', 'dist', 'build', 'coverage', '.vercel'];
+// Installed or generated folders, never committed: .astro is Astro's type cache, test-results is Playwright's.
+export const SKIP_DIRS = ['node_modules', '.git', 'dist', 'build', 'coverage', '.vercel', '.astro', 'test-results'];
 export const MIT = 'MIT';
 export const FSL = 'FSL-1.1-MIT';
 

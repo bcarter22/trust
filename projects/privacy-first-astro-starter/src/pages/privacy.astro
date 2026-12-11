@@ -1,0 +1,33 @@
+---
+// SPDX-License-Identifier: MIT
+// A template notice. Replace every [bracketed] placeholder and have it checked for your jurisdiction.
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+---
+<Base title="Privacy" description={`How ${site.name}'s website handles your data.`}>
+  <h1>Privacy</h1>
+  <p class="lead">This site uses no cookies, analytics or third-party requests.</p>
+  <p class="muted">Last updated: [date]</p>
+
+  <h2>What this website collects</h2>
+  <p>Nothing through the pages themselves. They set no cookies, run no analytics or tracking scripts, and load
+  nothing from other companies: no fonts, maps, videos or social widgets. Everything you see comes from this site.</p>
+
+  <h2>Server logs</h2>
+  <p>Like every web server, our host, [hosting provider], may keep standard request logs (such as IP address, page
+  and time) for security and to keep the site running. We keep them for [retention period] and do not use them to
+  identify or profile visitors.</p>
+
+  <h2>When you email us</h2>
+  <p>If you write to <a href={`mailto:${site.email}`}>{site.email}</a>, we use your message only to reply and to
+  provide what you asked for. We keep it for [retention period] and never sell or share it, except with
+  [email provider], who handles our email.</p>
+
+  <h2>Links to other sites</h2>
+  <p>Links to other websites (for example our social media pages) take you to services with their own
+  privacy policies.</p>
+
+  <h2>Your rights and questions</h2>
+  <p>To ask what we hold about you, or to have it deleted, email <a href={`mailto:${site.email}`}>{site.email}</a>.
+  [Business legal name], [business address].</p>
+</Base>

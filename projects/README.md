@@ -10,6 +10,7 @@ Each project in this folder has its own `LICENSE` file, and that file governs th
 - [`ai-handoff-kit/`](ai-handoff-kit/) (MIT, Epic): Write the brief, verify the evidence, gate the commit: a guide, templates and tools for AI coding agents.
 - [`mobile-privacy-guards/`](mobile-privacy-guards/) (MIT, Epic): Build checks that fail on unlisted Android permissions, network calls or remote Capacitor config.
 - [`offline-license-keys/`](offline-license-keys/) (MIT, Epic): Signed licence keys that verify offline, can&#39;t be forged, and say which group holds a typo.
+- [`privacy-first-astro-starter/`](privacy-first-astro-starter/) (MIT, Epic): Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one.
 - [`static-site-guardrails/`](static-site-guardrails/) (MIT, Epic): Proves a static site sends no third-party requests, sets no cookies, passes axe and ships no source files.
 <!-- depot:end -->
 

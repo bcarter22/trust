@@ -1,0 +1,16 @@
+{
+  "id": "privacy-first-astro-starter",
+  "name": "privacy-first-astro-starter",
+  "path": "projects/privacy-first-astro-starter",
+  "type": "template",
+  "maker": "UpStartWebs L.L.C.",
+  "licence": "MIT",
+  "pitch": "Static Astro starter for small-business sites: no trackers, no cookies, strict headers, accessible from day one.",
+  "who": "Small businesses and the developers or agencies who build their sites",
+  "grab": true,
+  "pairs_with": ["static-site-guardrails"],
+  "claims": [
+    { "text": "Ships zero third-party requests and zero cookies", "test": "projects/privacy-first-astro-starter/test/guardrails.test.mjs" },
+    { "text": "Security headers can't drift between hosts", "test": "projects/privacy-first-astro-starter/test/headers.test.mjs" }
+  ]
+}

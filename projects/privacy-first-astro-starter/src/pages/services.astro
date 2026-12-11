@@ -1,0 +1,19 @@
+---
+// SPDX-License-Identifier: MIT
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+
+const services = [
+  { name: 'First service', text: 'One or two sentences on what it is and who it is for.' },
+  { name: 'Second service', text: 'One or two sentences on what it is and who it is for.' },
+  { name: 'Third service', text: 'One or two sentences on what it is and who it is for.' },
+];
+---
+<Base title="Services" description={`What ${site.name} offers.`}>
+  <h1>Services</h1>
+  <p class="lead">A short line on what you offer and where.</p>
+  <ul class="cards">
+    {services.map((s) => <li><h2>{s.name}</h2><p>{s.text}</p></li>)}
+  </ul>
+  <p class="actions"><a class="button" href="/contact/">Ask about a service</a></p>
+</Base>
