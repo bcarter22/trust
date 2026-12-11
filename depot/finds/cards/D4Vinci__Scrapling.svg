@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">D4Vinci/Scrapling: found in the wild (scraping)</title>
-<desc id="d">An adaptive Python scraping framework, from one request to a full crawl. 108913 stars, 60 contributors, licence BSD-3-Clause, last push 2026-12-08 (stats as of 2026-12-10). Caution: respect robots.txt and site terms. An external project, linked only.</desc>
+<desc id="d">An adaptive Python scraping framework, from one request to a full crawl. 108926 stars, 60 contributors, licence BSD-3-Clause, last push 2026-12-08 (stats as of 2026-12-11). Caution: respect robots.txt and site terms. An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
