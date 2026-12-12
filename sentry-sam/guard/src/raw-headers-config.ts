@@ -37,3 +37,10 @@ export const RAW_HEADERS = {
   /** Only the header block is read; the download is cancelled after it. */
   maxHeaderBytes: 64 * 1024,
 } as const;
+
+/**
+ * Which account a Gmail tab shows: Gmail ends its tab title with "<address> - Gmail"
+ * ("Inbox (3) - <address> - Gmail", "<subject> - <address> - Gmail").
+ * Read from the title only; nothing is clicked or opened to find it.
+ */
+export const ACCOUNT_TITLE = /(?:^|\s)([^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+)\s+-\s+Gmail\s*$/;

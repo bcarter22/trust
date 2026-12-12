@@ -16,7 +16,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const EARLY_ACCESS_VERSION = '0.9.0';
+/**
+ * The version the early-access store package carries: the ONE place it is set (wxt.config.ts and the
+ * release script import it). Bump it for each early-access store upload. The paid build that follows
+ * must be higher (scripts/release.mjs refuses otherwise), so Chrome installs it as an update.
+ */
+export const EARLY_ACCESS_VERSION = '0.9.1';
 export const EARLY_ACCESS_SUFFIX = '(early access)';
 
 /** Purchase and trial wording that must never be in the early-access build. Matched without regard to capitals. */

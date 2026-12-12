@@ -26,7 +26,7 @@
     },
     {
       "host": "www.sentrysam.com",
-      "why": "The plain \"Buy a key\" link on the options page (an <a> the person clicks; opens a normal tab). Sam never requests it: licence keys are checked on the computer."
+      "why": "Two plain links on the options page, \"Buy a key\" and \"What Sam shows you\" (/guide): <a> elements the person clicks; each opens a normal tab. Sam never requests either: licence keys are checked on the computer."
     }
   ]
 }

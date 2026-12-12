@@ -88,13 +88,21 @@ export interface StoredRecord {
   h: string;
   level: Level;
   reasons: StoredReason[];
+  /** When Sam FIRST saw this email (kept stable, so "today" counts don't change on a re-check). */
   ts: number;
+  /** When Sam LAST checked this email (an opened email re-checks a list row). Shown as "Last check". */
+  checkedAt?: number;
   fromName: string;
   fromDomain: string;
   subject: string;
   coverage: Coverage;
   /** "Things Sam noticed" on a SAFE verdict (same shape as reasons; see Verdict.noticed). */
   noticed?: StoredReason[];
+  /**
+   * Which Gmail account the email was in: a short salted SHA-256 of the address (16 hex), never the
+   * address. Absent on records written before 0.9.1 and when Gmail did not show the account.
+   */
+  acct?: string;
 }
 
 export type SamStatus =

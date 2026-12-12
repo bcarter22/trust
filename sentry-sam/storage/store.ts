@@ -30,6 +30,15 @@ export const KEYS = {
   earlyAccess: 'sam.earlyAccess',
   /** Written once by a paid build when it applied that fair start: `{ appliedAt, earlyAccessSince }`. Never applied twice. */
   fairStart: 'sam.licence.fairStart',
+  /**
+   * SESSION storage (memory only, gone when the browser closes): which email each Gmail tab has open,
+   * as salted hashes, plus that tab's account. Lets the report follow the email on screen. See ViewState.
+   */
+  view: 'sam.view',
+  /** The person's own decisions on flagged emails: hashed id -> "I checked it" / "Sam got this wrong". */
+  decisions: 'sam.decisions',
+  /** Private tally of "Sam got this wrong": hashed id, rule ids, level and time only. Never sent anywhere. */
+  wrong: 'sam.wrong',
 } as const;
 
 /**
@@ -83,11 +92,21 @@ export function mergeRecords(existing: StoredRecord[], incoming: StoredRecord[],
   for (const r of incoming) {
     const prev = byHash.get(r.h);
     if (prev && coverageRank(prev.coverage) > coverageRank(r.coverage)) continue;
-    // Keep the first time Sam saw this email so "checked today" counts stay stable.
-    byHash.set(r.h, prev ? { ...r, ts: prev.ts } : r);
+    // Keep the first time Sam saw this email so "checked today" counts stay stable, but record that
+    // Sam just checked it again: an opened email must move "Last check" even when its level is the same.
+    const merged: StoredRecord = prev ? { ...r, ts: prev.ts, checkedAt: r.checkedAt ?? now } : r;
+    // A check that could not see the account never drops the account an earlier check recorded.
+    if (prev?.acct && !merged.acct) merged.acct = prev.acct;
+    byHash.set(r.h, merged);
   }
   const all = [...byHash.values()].sort((a, b) => a.ts - b.ts);
   return all.length > MAX_RECORDS ? all.slice(all.length - MAX_RECORDS) : all;
+}
+
+/** Short salted hash of a Gmail account address (16 hex). The address itself is never stored in local storage. */
+export async function accountHash(address: string, salt: string): Promise<string> {
+  const a = address.trim().toLowerCase();
+  return a.includes('@') ? (await hashId(`account:${a}`, salt)).slice(0, 16) : '';
 }
 
 export async function readSenders(): Promise<SenderMap> {
@@ -120,6 +139,137 @@ export function mergeSenders(senders: SenderMap, domains: string[], now: number)
     for (const k of keys.slice(0, keys.length - MAX_SENDERS)) delete out[k];
   }
   return out;
+}
+
+// ---------- the person's own decisions ----------
+
+/** "I checked it - it's OK" or "Sam got this wrong". The person's decision, never Sam's verdict. */
+export type DecisionKind = 'ok' | 'wrong';
+export interface Decision {
+  d: DecisionKind;
+  ts: number;
+}
+export type Decisions = Record<string, Decision>;
+/** One "Sam got this wrong" note: hashed id + rule ids + level + time, like the records. Nothing else. */
+export interface WrongNote {
+  h: string;
+  level: StoredRecord['level'];
+  rules: string[];
+  ts: number;
+}
+const MAX_WRONG = 1000;
+export const HASH_RE = /^[0-9a-f]{64}$/;
+
+export async function readDecisions(): Promise<Decisions> {
+  const got = await browser.storage.local.get(KEYS.decisions);
+  const v = got[KEYS.decisions];
+  return v && typeof v === 'object' && !Array.isArray(v) ? (v as Decisions) : {};
+}
+
+export async function readWrong(): Promise<WrongNote[]> {
+  const got = await browser.storage.local.get(KEYS.wrong);
+  const v = got[KEYS.wrong];
+  return Array.isArray(v) ? (v as WrongNote[]) : [];
+}
+
+/**
+ * Pure: record the person's decision on one flagged email. "wrong" also adds a note to the private
+ * tally (rule ids from Sam's own record, never from the page that asked). Unknown email: no change.
+ */
+export function applyDecision(
+  records: StoredRecord[],
+  decisions: Decisions,
+  wrong: WrongNote[],
+  h: string,
+  d: DecisionKind,
+  now: number,
+): { decisions: Decisions; wrong: WrongNote[] } | null {
+  const r = records.find((x) => x.h === h);
+  if (!r) return null;
+  const nextWrong = wrong.filter((w) => w.h !== h);
+  if (d === 'wrong') nextWrong.push({ h, level: r.level, rules: r.reasons.slice(0, 6).map((x) => x.id), ts: now });
+  return { decisions: { ...decisions, [h]: { d, ts: now } }, wrong: nextWrong.slice(-MAX_WRONG) };
+}
+
+/** Pure: undo the decision on one email (and its "got this wrong" note). */
+export function undoDecision(decisions: Decisions, wrong: WrongNote[], h: string): { decisions: Decisions; wrong: WrongNote[] } {
+  const next = { ...decisions };
+  delete next[h];
+  return { decisions: next, wrong: wrong.filter((w) => w.h !== h) };
+}
+
+/** Pure: forget decisions and notes older than the 30-day retention, like the records. */
+export function purgeDecisions(decisions: Decisions, wrong: WrongNote[], now: number): { decisions: Decisions; wrong: WrongNote[] } {
+  const kept: Decisions = {};
+  for (const [h, v] of Object.entries(decisions)) if (v && now - v.ts < RETENTION_MS) kept[h] = v;
+  return { decisions: kept, wrong: purgeOld(wrong, now) };
+}
+
+// ---------- which email is open, per Gmail tab (session storage only) ----------
+
+export interface ViewTab {
+  /** Salted hashes of the messages open (expanded) in this tab. Empty = no email open. */
+  hs: string[];
+  /** Short salted hash of the account (see accountHash), '' when Gmail did not show it. */
+  acct: string;
+  /** The account address as Gmail shows it. Session storage only (memory), never in local storage. */
+  account: string;
+  /** When this tab last told Sam what it shows. */
+  at: number;
+  windowId?: number;
+}
+export interface ViewState {
+  tabs: Record<string, ViewTab>;
+  /** The Gmail tab the person looked at last (any window). */
+  active: number | null;
+  /** The same, per browser window: a side panel follows the Gmail tab in its own window. */
+  activeByWindow: Record<string, number>;
+}
+export const EMPTY_VIEW: ViewState = { tabs: {}, active: null, activeByWindow: {} };
+
+export async function readView(): Promise<ViewState> {
+  const got = await browser.storage.session.get(KEYS.view);
+  const v = got[KEYS.view] as Partial<ViewState> | undefined;
+  return { tabs: v?.tabs ?? {}, active: v?.active ?? null, activeByWindow: v?.activeByWindow ?? {} };
+}
+
+/** Pure: a Gmail tab reported what it shows. A visible tab becomes the one the report follows. */
+export function viewReported(view: ViewState, tabId: number, tab: ViewTab, visible: boolean): ViewState {
+  const next: ViewState = { tabs: { ...view.tabs, [String(tabId)]: tab }, active: view.active, activeByWindow: { ...view.activeByWindow } };
+  if (visible || view.active === null) {
+    next.active = tabId;
+    if (tab.windowId !== undefined) next.activeByWindow[String(tab.windowId)] = tabId;
+  }
+  return next;
+}
+
+/** Pure: the person switched to a tab. Only a Gmail tab Sam knows moves the report. */
+export function viewActivated(view: ViewState, tabId: number, windowId: number): ViewState {
+  if (!view.tabs[String(tabId)]) return view;
+  return { tabs: view.tabs, active: tabId, activeByWindow: { ...view.activeByWindow, [String(windowId)]: tabId } };
+}
+
+/** Pure: a tab was closed. */
+export function viewRemoved(view: ViewState, tabId: number): ViewState {
+  const key = String(tabId);
+  if (!view.tabs[key]) return view;
+  const tabs = { ...view.tabs };
+  delete tabs[key];
+  const activeByWindow: Record<string, number> = {};
+  for (const [w, t] of Object.entries(view.activeByWindow)) if (t !== tabId) activeByWindow[w] = t;
+  let active = view.active;
+  if (active === tabId) {
+    const latest = Object.entries(tabs).sort((a, b) => b[1].at - a[1].at)[0];
+    active = latest ? Number(latest[0]) : null;
+  }
+  return { tabs, active, activeByWindow };
+}
+
+/** Pure: the tab a report in `windowId` should follow (its own window first, then the last one used). */
+export function followedTab(view: ViewState, windowId: number | undefined): ViewTab | null {
+  const inWindow = windowId !== undefined ? view.activeByWindow[String(windowId)] : undefined;
+  const id = inWindow ?? view.active;
+  return id === null || id === undefined ? null : (view.tabs[String(id)] ?? null);
 }
 
 export async function readHelper(): Promise<HelperContact> {
