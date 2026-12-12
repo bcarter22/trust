@@ -51,8 +51,21 @@ export const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 export const FIRST_SEEN_GRACE_MS = 24 * 60 * 60 * 1000;
 const MAX_RECORDS = 3000;
 const MAX_SENDERS = 5000;
+/** A sender not seen for this long is forgotten (owner's decision on audit A9-1, 2026-12-12). */
+export const SENDER_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
 
-export type SenderMap = Record<string, number>;
+/** When Sam first and last saw mail from one sender (ms since 1970). */
+export interface SenderSeen {
+  f: number;
+  l: number;
+}
+/**
+ * The sender list: "d:<salted SHA-256 of a domain>" or "a:<salted SHA-256 of a free-mailbox
+ * address>" -> first and last seen. No domain or address is kept in clear.
+ */
+export type SenderMap = Record<string, SenderSeen>;
+const HASHED_SENDER = /^[ad]:[0-9a-f]{64}$/;
+const PLAIN_DOMAIN = /^(?=.{1,253}$)[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 
 const hex = (buf: ArrayBuffer): string =>
   Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -135,36 +148,82 @@ export async function accountHash(address: string, salt: string): Promise<string
   return a.includes('@') ? (await hashId(`account:${a}`, salt)).slice(0, 16) : '';
 }
 
-export async function readSenders(): Promise<SenderMap> {
+/**
+ * The sender list as stored, migrated and purged (see migrateSenders). If that changed anything, the
+ * cleaned list is written back at once, so a 0.9.0 list with plain domains does not stay on disk.
+ */
+export async function readSenders(now: number = Date.now()): Promise<SenderMap> {
   const got = await browser.storage.local.get(KEYS.senders);
-  const v = got[KEYS.senders];
-  return v && typeof v === 'object' ? (v as SenderMap) : {};
+  const raw = got[KEYS.senders];
+  if (!raw || typeof raw !== 'object') return {};
+  const salt = await getSalt();
+  const clean = await migrateSenders(raw, salt, now);
+  if (JSON.stringify(clean) !== JSON.stringify(raw)) await browser.storage.local.set({ [KEYS.senders]: clean });
+  return clean;
 }
 
 /**
- * The key a sender is remembered under. A company is remembered by its registrable domain.
- * A free-mailbox sender (dana at gmail.com) is remembered per ADDRESS, stored only as a salted hash
- * ("a:<sha-256>"), so no personal address is kept at rest. '' if the address cannot be read.
+ * The key a sender is remembered under, always a salted SHA-256: a company by its registrable domain
+ * ("d:<hash>"), a free-mailbox sender (dana at gmail.com) by the address ("a:<hash>"), since "gmail.com"
+ * alone says nothing about who wrote. '' if the address cannot be read.
  */
 export async function senderStoreKey(fromAddress: string, salt: string): Promise<string> {
   const key = senderKey(fromAddress);
-  return key.includes('@') ? `a:${await hashId(`sender:${key}`, salt)}` : key;
+  if (!key) return '';
+  return key.includes('@') ? `a:${await hashId(`sender:${key}`, salt)}` : `d:${await hashId(`sender-domain:${key}`, salt)}`;
 }
 
-/** Senders first seen more than a day ago count as "known". */
-export function knownSenderList(senders: SenderMap, now: number): string[] {
-  return Object.keys(senders).filter((d) => now - (senders[d] ?? now) > FIRST_SEEN_GRACE_MS);
-}
+const seen = (v: unknown): v is SenderSeen =>
+  !!v && typeof v === 'object' && Number.isFinite((v as SenderSeen).f) && Number.isFinite((v as SenderSeen).l);
 
-export function mergeSenders(senders: SenderMap, domains: string[], now: number): SenderMap {
-  const out: SenderMap = { ...senders };
-  for (const d of domains) if (d && out[d] === undefined) out[d] = now;
-  const keys = Object.keys(out);
-  if (keys.length > MAX_SENDERS) {
-    keys.sort((a, b) => (out[a] ?? 0) - (out[b] ?? 0));
-    for (const k of keys.slice(0, keys.length - MAX_SENDERS)) delete out[k];
+/**
+ * Bring a stored sender list to the current form. 0.9.0 kept "example.com" -> first-seen time (and
+ * "a:<hash>" for free-mailbox addresses). Plain domains become "d:<hash>"; a bare time becomes
+ * { f: that time, l: now }: when the old list last saw a sender is unknown, and counting it as seen
+ * now keeps regular senders from turning "new" on the update. Anything else is dropped. Idempotent.
+ */
+export async function migrateSenders(raw: unknown, salt: string, now: number): Promise<SenderMap> {
+  const out: SenderMap = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const value: SenderSeen | null = seen(v) ? { f: v.f, l: v.l } : typeof v === 'number' && Number.isFinite(v) ? { f: v, l: now } : null;
+    if (!value) continue;
+    let key = '';
+    if (HASHED_SENDER.test(k)) key = k;
+    else if (PLAIN_DOMAIN.test(k)) key = `d:${await hashId(`sender-domain:${k}`, salt)}`;
+    if (!key) continue;
+    const prev = out[key];
+    out[key] = prev ? { f: Math.min(prev.f, value.f), l: Math.max(prev.l, value.l) } : value;
   }
+  return purgeSenders(out, now);
+}
+
+/** Forget senders not seen for SENDER_RETENTION_MS, and keep at most MAX_SENDERS (most recently seen). */
+export function purgeSenders(senders: SenderMap, now: number): SenderMap {
+  const keys = Object.keys(senders).filter((k) => now - (senders[k]?.l ?? 0) <= SENDER_RETENTION_MS);
+  keys.sort((a, b) => (senders[b]?.l ?? 0) - (senders[a]?.l ?? 0));
+  const out: SenderMap = {};
+  for (const k of keys.slice(0, MAX_SENDERS).sort()) out[k] = senders[k] as SenderSeen;
   return out;
+}
+
+/** Senders first seen more than a day ago, and seen within the last 12 months, count as "known". */
+export function knownSenderList(senders: SenderMap, now: number): string[] {
+  return Object.keys(senders).filter((k) => {
+    const s = senders[k];
+    return !!s && now - s.f > FIRST_SEEN_GRACE_MS && now - s.l <= SENDER_RETENTION_MS;
+  });
+}
+
+/** Note that these senders wrote now: new ones get first = last = now, known ones a new last seen. */
+export function mergeSenders(senders: SenderMap, keys: string[], now: number): SenderMap {
+  const out: SenderMap = { ...senders };
+  for (const k of keys) {
+    if (!k) continue;
+    const prev = out[k];
+    out[k] = prev ? { f: prev.f, l: Math.max(prev.l, now) } : { f: now, l: now };
+  }
+  return purgeSenders(out, now);
 }
 
 // ---------- the person's own decisions ----------

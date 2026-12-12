@@ -3,7 +3,7 @@
 Written by `scripts/export-trust.mjs` in the private Sentry Sam repository. Do not edit by hand:
 the next export replaces this file and the exported folders.
 
-- Private repository commit: `c7f861fb5a5ab932ace17ae2f0ee97bf45e69e4e`
+- Private repository commit: `67228a4b108468c5e4ad6d2424b3f247939ba560`
 - Sources that differed from that commit at export time: none
 - Secrets scan: gitleaks 8.30.1 (gitleaks detect --no-git): no leaks found
 - Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 24 files, 0 problems
@@ -34,7 +34,7 @@ unless the last column says so.
 | `license-verify/extension/activate.ts` | `apps/extension/src/license/activate.ts` | `d5aa8f02e2c40e4cb02828c6caba22bf735ef0688cd81631a4141e50fd6c4705` | SPDX header line added; workspace package path -> exported file; workspace package path -> exported file |
 | `license-verify/extension/words.ts` | `apps/extension/src/license/words.ts` | `876704dab982fff9483a5e69c743285650785735d9e4952b65cc85e58f2fbf1b` | SPDX header line added; workspace package path -> exported file; workspace package path -> exported file |
 | `license-verify/extension/globals.d.ts` | `apps/extension/src/globals.d.ts` | `4a681d4fa27123e451adc560d28069898f2edc3b46bfc6b0b13c6a4fb2588228` | SPDX header line added; extract: only the build constants the exported licence and storage code use (early-access flag, build date, public key) |
-| `storage/store.ts` | `apps/extension/src/storage/store.ts` | `a7ae2ebf78999a7ece6f556bd508192a6598dc6ffed80041b78f5d79058c83c1` | SPDX header line added; senderKey uses the detection lists, which are not published; sender-key.d.ts states its contract; workspace package path -> exported file; comment only: written without "@" so the export holds no e-mail address |
+| `storage/store.ts` | `apps/extension/src/storage/store.ts` | `a63bdc772494a20f74040d73ac39792f3c7f032eab8ec29caf9072b73eb5878f` | SPDX header line added; senderKey uses the detection lists, which are not published; sender-key.d.ts states its contract; workspace package path -> exported file |
 | `storage/trial-start.ts` | `apps/extension/src/storage/trial-start.ts` | `201217f1d5ed16e41b889a503e769e894e45501ded8c897fc40d034c8fb9d203` | SPDX header line added |
 | `storage/types.ts` | `packages/core/src/shared/types.ts` | `5cb077bf7d68368a855244581e1164e449b4b4af619f3740608637954f68492d` | SPDX header line added |
 | `storage/sender-key.d.ts` | `scripts/export-trust/sender-key.d.ts` | `507b586c3cf5862710c01ad442f6d2bd4a3d342c80c19c29ad32171fd89c0847` | SPDX header line added |
