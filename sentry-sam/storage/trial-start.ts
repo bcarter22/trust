@@ -48,7 +48,7 @@ export interface TrialPlan {
   /** Write this as the fair-start record (absent = leave it as it is). */
   fairStart?: FairStartMark;
   /** Why: nothing to do, a first start, the early-access fair start, or the clock could not be trusted. */
-  reason: 'none' | 'first-start' | 'fair-start' | 'clock';
+  reason: 'none' | 'first-start' | 'fair-start' | 'restored' | 'clock';
 }
 
 /** Earliest time taken as a real clock reading (2020-01-01). A computer whose clock says earlier is not trusted to start a trial. */
@@ -92,6 +92,9 @@ export function planTrialStart(s: TrialStored, now: number): TrialPlan {
     return { trialStart: now, fairStart: { appliedAt: now, earlyAccessSince: ea.since, fromVersion: ea.version }, reason: 'fair-start' };
   }
   if (finite(s.trialStart)) return { reason: 'none' };
+  // The start was deleted but the fair-start record is still there: that record holds the start it
+  // wrote, so put it back instead of granting a new trial (audit 2026-12-12 A4-1).
+  if (isFairStartMark(s.fairStart) && s.fairStart.appliedAt <= now) return { trialStart: s.fairStart.appliedAt, reason: 'restored' };
   return { trialStart: now, reason: 'first-start' };
 }
 

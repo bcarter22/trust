@@ -10,7 +10,11 @@
  *   2. checks the key on this computer (Ed25519, same check as the options page): no network;
  *   3. saves it only if it passes (licensed, or licensed with updates ended), through the background,
  *      exactly as the options page does;
- *   4. if a DIFFERENT valid key is already saved, asks before replacing it; the same key just says so.
+ *   4. saves NOTHING without a real click on its own button (audit 2026-12-12): "Turn Sam on with this
+ *      key?" when no key is saved, "Replace your current key?" when a DIFFERENT valid key is saved; the
+ *      same key just says so;
+ *   5. refuses to run inside a frame (frame-ancestors 'none' in the extension-page CSP, and the
+ *      top-window check below), so another page cannot hide it and steer a click onto it.
  * It reads only the saved licence key from storage, never logs the key, and never touches Gmail.
  *
  * This file is the pure part (parsing and the decision); src/ui/Activate.tsx draws it.
@@ -65,4 +69,25 @@ export async function planActivation(fromHash: string, saved: string, check: (ke
   } catch {
     return { kind: 'bad' };
   }
+}
+
+/** May the page run here? Only as the top page of its tab, never inside a frame (audit 2026-12-12). */
+export function mayRunHere(win: { top: unknown; self: unknown; frameElement?: unknown }): boolean {
+  try {
+    return win.top === win.self && (win.frameElement === null || win.frameElement === undefined);
+  } catch {
+    // Reading `top` across origins can throw: that alone means it is framed.
+    return false;
+  }
+}
+
+/**
+ * Is this a real press by the person? The event must come from the browser (not a script's
+ * dispatchEvent or .click()), and where the browser reports it, the page must have a live user
+ * activation. Nothing is saved otherwise.
+ */
+export function isRealClick(ev: { isTrusted?: boolean } | null | undefined, nav?: { userActivation?: { isActive?: boolean } }): boolean {
+  if (!ev || ev.isTrusted !== true) return false;
+  const ua = nav?.userActivation;
+  return ua === undefined || ua.isActive === true;
 }

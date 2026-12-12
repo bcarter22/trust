@@ -39,6 +39,10 @@ const PAGE = {
   execCommand: /execCommand/g,
   'window-open': /window\.open\s*\(|\bopen\s*\(\s*["'`]http/g,
   history: /\b(?:pushState|replaceState)\b/g,
+  // Audit 2026-12-12 A1-1: nothing Sam adds may make the Gmail page load an address.
+  'resource-attr': /setAttribute(?:NS)?\(\s*(?:[^,()]*,\s*)?["'`](?:src|srcset|href|xlink:href|action|formaction|data|poster|background|ping|codebase|archive|imagesrcset)["'`]/gi,
+  'resource-element': /createElement(?:NS)?\([^)]*["'`](?:img|image|picture|script|iframe|frame|frameset|link|object|embed|applet|video|audio|source|track|use|a|area|form|base|meta|portal|fencedframe)["'`]\s*\)/gi,
+  'resource-prop': /\bnew\s+(?:Image|Audio)\s*\(|\.(?:src|srcset|poster)\s*=[^=]/g,
   'location-write': /location\s*(?:\.(?:href|hash|search|pathname))?\s*=[^=]|location\.(?:assign|replace|reload)\s*\(/g,
   'innerHTML-assign': /\.(?:innerHTML|outerHTML)\s*=[^=]/g,
   insertAdjacentHTML: /insertAdjacentHTML|document\.write/g,

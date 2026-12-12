@@ -39,6 +39,11 @@ export interface ExtractedMessage {
    */
   rawHeaders: string | null;
   coverage: Coverage;
+  /**
+   * True when the reader had to stop before the end of the email (a size or node limit), so part
+   * of it was never seen. Such an email is never "Looks safe" (audit 2026-12-12, finding 3).
+   */
+  truncated?: boolean;
 }
 
 export interface RuleHit {

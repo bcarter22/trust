@@ -16,6 +16,7 @@ const everywhere = [
   { selector: "CallExpression[callee.name='Function']", message: msg('Function()') },
   { selector: "CallExpression[callee.name='importScripts']", message: msg('importScripts') },
   { selector: "ImportExpression[source.type!='Literal']", message: msg('Dynamic import of a computed path') },
+  { selector: "ImportExpression[source.value=/^(https?:)?\\/\\//i]", message: msg('Importing code from a web address') },
   { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: msg('dangerouslySetInnerHTML (email text must be rendered as text)') },
   { selector: "AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]", message: msg('Assigning innerHTML/outerHTML') },
   { selector: "CallExpression[callee.property.name=/^(insertAdjacentHTML|write|writeln|setHTMLUnsafe)$/]", message: msg('Writing HTML strings into a page') },
@@ -33,6 +34,11 @@ const inGmail = [
   { selector: "AssignmentExpression[left.name='location']", message: msg('Assigning location') },
   { selector: "MemberExpression[object.name='document'][property.name=/^(cookie|forms)$/]", message: msg('Reading cookies or forms') },
   { selector: "MemberExpression[property.name=/^(localStorage|sessionStorage|indexedDB|clipboard)$/]", message: msg("Using the page's storage or clipboard") },
+  // Audit 2026-12-12 A1-1: an element Sam adds must never load anything (an image or frame address
+  // built from email text would be a network request from the Gmail page).
+  { selector: "CallExpression[callee.property.name=/^setAttribute(NS)?$/] > Literal.arguments[value=/^(src|srcset|href|xlink:href|action|formaction|data|poster|background|ping|codebase|archive|imagesrcset)$/i]", message: msg('Setting an address attribute (src, href, ...) on the Gmail page') },
+  { selector: "CallExpression[callee.property.name=/^createElement(NS)?$/] > Literal.arguments[value=/^(img|image|picture|script|iframe|frame|frameset|link|object|embed|applet|video|audio|source|track|use|a|area|form|base|meta|portal|fencedframe)$/i]", message: msg('Creating an element that can load or navigate (img, script, iframe, link, a, ...) on the Gmail page') },
+  { selector: "NewExpression[callee.name=/^(Image|Audio|Option)$/]", message: msg('Creating an Image/Audio element on the Gmail page') },
 ];
 
 export default tseslint.config(

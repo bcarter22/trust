@@ -76,10 +76,36 @@ export function purgeOld<T extends { ts: number }>(list: T[], now: number): T[] 
   return list.filter((r) => now - r.ts < RETENTION_MS);
 }
 
+/**
+ * Unicode direction controls (LRE/RLE/PDF/LRO/RLO, the isolates, LRM/RLM, ALM). Email text could use them to
+ * reorder a subject on screen ("Invoice <RLO>fdp.exe" shows as "Invoice exe.pdf"). Audit 2026-12-12 A2-1.
+ */
+const BIDI = /[\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/g;
+/** Text from an email as Sam stores and shows it: direction controls removed, so it reads in logical order. */
+export const oneLine = (s: string): string => s.replace(BIDI, '');
+
+const LEVELS: ReadonlySet<string> = new Set(['SAFE', 'CAREFUL', 'DANGER', 'UNCHECKED']);
+
+/**
+ * Only well-formed records (64-hex hash, a known level, a numeric time); anything else in storage is dropped,
+ * never thrown on (audit 2026-12-12 B3-1). Text fields are cleaned of direction controls (A2-1), also for
+ * records saved before that fix.
+ */
+export function validRecords(v: unknown): StoredRecord[] {
+  if (!Array.isArray(v)) return [];
+  const out: StoredRecord[] = [];
+  for (const x of v as unknown[]) {
+    if (x === null || typeof x !== 'object') continue;
+    const r = x as StoredRecord;
+    if (typeof r.h !== 'string' || !HASH_RE.test(r.h) || !LEVELS.has(r.level) || typeof r.ts !== 'number' || !Number.isFinite(r.ts)) continue;
+    out.push({ ...r, subject: typeof r.subject === 'string' ? oneLine(r.subject) : '', fromName: typeof r.fromName === 'string' ? oneLine(r.fromName) : '', reasons: Array.isArray(r.reasons) ? r.reasons : [] });
+  }
+  return out;
+}
+
 export async function readRecords(): Promise<StoredRecord[]> {
   const got = await browser.storage.local.get(KEYS.records);
-  const v = got[KEYS.records];
-  return Array.isArray(v) ? (v as StoredRecord[]) : [];
+  return validRecords(got[KEYS.records]);
 }
 
 /** Rank so a fuller look at the same email replaces a shallower one, never the reverse. */
