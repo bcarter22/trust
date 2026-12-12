@@ -58,6 +58,13 @@ export const ADD_ONS = {
 /** Free trial: full features from first install, no card, nothing converts on its own. */
 export const TRIAL_DAYS = 14;
 
+/**
+ * The longer trial for people who used the free early-access build (owner decision 2026-12-11,
+ * option D): their trial starts at the update to a paid build and runs this many days. New installs
+ * keep TRIAL_DAYS. It is also the longest trial verify() accepts.
+ */
+export const FAIR_START_TRIAL_DAYS = 30;
+
 /** Where the "Buy" link goes. A plain link the person clicks; Sam itself never contacts it. */
 export const BUY_URL = 'https://www.sentrysam.com/buy';
 

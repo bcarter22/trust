@@ -23,7 +23,10 @@
 import { verifyAsync } from '@noble/ed25519';
 import { DAY_MS, dayFromIso, dayOf } from './dates.ts';
 import { decodePayload, parseKey, signedMessage, type LicencePayload } from './format.ts';
-import { TRIAL_DAYS, type PlanId } from './plans.ts';
+import { FAIR_START_TRIAL_DAYS, TRIAL_DAYS, type PlanId } from './plans.ts';
+
+/** The two trial lengths, re-exported so the extension's gate needs only this module. */
+export { FAIR_START_TRIAL_DAYS, TRIAL_DAYS };
 
 export type LicenceState = 'trial' | 'licensed' | 'updates_ended' | 'expired' | 'invalid';
 export type LicenceReason =
@@ -60,7 +63,6 @@ export interface LicenceStatus {
 /** How far the computer's clock may lag the key's issue date (a key bought "tomorrow" in another time zone). */
 export const CLOCK_SKEW_DAYS = 2;
 const CLOCK_SKEW_MS = CLOCK_SKEW_DAYS * DAY_MS;
-const TRIAL_MS = TRIAL_DAYS * DAY_MS;
 
 /** 64 hex characters -> 32 bytes; anything else (the placeholder included) -> null. */
 export function parsePublicKey(pk: string | Uint8Array): Uint8Array | null {
@@ -73,23 +75,33 @@ export function parsePublicKey(pk: string | Uint8Array): Uint8Array | null {
 }
 
 /**
- * The free trial on its own. No recorded start means no trial (fail closed for extras): callers
- * record the start on first install and pass it in.
+ * The trial length to use: TRIAL_DAYS unless the caller asks for another whole number of days, which
+ * is kept between 1 and FAIR_START_TRIAL_DAYS (so no input can make a trial longer than that).
  */
-export function trialStatus(now: number, trialStart?: number): { running: boolean; daysLeft: number; endsAt?: number; clock: boolean } {
+export function trialLength(trialDays?: number): number {
+  if (typeof trialDays !== 'number' || !Number.isFinite(trialDays)) return TRIAL_DAYS;
+  return Math.min(FAIR_START_TRIAL_DAYS, Math.max(1, Math.floor(trialDays)));
+}
+
+/**
+ * The free trial on its own. No recorded start means no trial (fail closed for extras): callers
+ * record the start on first install and pass it in. `trialDays` defaults to TRIAL_DAYS (see trialLength).
+ */
+export function trialStatus(now: number, trialStart?: number, trialDays?: number): { running: boolean; daysLeft: number; endsAt?: number; clock: boolean } {
   if (typeof trialStart !== 'number' || !Number.isFinite(trialStart)) return { running: false, daysLeft: 0, clock: false };
   const start = trialStart;
-  const endsAt = start + TRIAL_MS;
+  const days = trialLength(trialDays);
+  const endsAt = start + days * DAY_MS;
   // The clock was moved back to before the recorded start (beyond a small skew): no trial. This can
-  // only shorten a trial, never lengthen it, and it never ends later than start + TRIAL_DAYS.
+  // only shorten a trial, never lengthen it, and it never ends later than start + its length.
   if (now < start - CLOCK_SKEW_MS) return { running: false, daysLeft: 0, endsAt, clock: true };
   if (now >= endsAt) return { running: false, daysLeft: 0, endsAt, clock: false };
-  const daysLeft = Math.min(TRIAL_DAYS, Math.ceil((endsAt - now) / DAY_MS));
+  const daysLeft = Math.min(days, Math.ceil((endsAt - now) / DAY_MS));
   return { running: true, daysLeft, endsAt, clock: false };
 }
 
-function withTrial(base: Omit<LicenceStatus, 'extras'>, now: number, trialStart?: number): LicenceStatus {
-  const t = trialStatus(now, trialStart);
+function withTrial(base: Omit<LicenceStatus, 'extras'>, now: number, trialStart?: number, trialDays?: number): LicenceStatus {
+  const t = trialStatus(now, trialStart, trialDays);
   return { ...base, extras: base.state === 'licensed' || t.running, trialDaysLeft: t.daysLeft, ...(t.endsAt !== undefined ? { trialEndsAt: t.endsAt } : {}) };
 }
 
@@ -113,19 +125,20 @@ export async function verify(
   now: number,
   buildDate: string,
   trialStart?: number,
+  trialDays?: number,
 ): Promise<LicenceStatus> {
   const text = typeof key === 'string' ? key : '';
   const parsed = parseKey(text);
   if (!parsed.ok && parsed.reason === 'empty') {
-    const t = trialStatus(now, trialStart);
+    const t = trialStatus(now, trialStart, trialDays);
     const ends = t.endsAt !== undefined ? { trialEndsAt: t.endsAt } : {};
     if (t.running) return { state: 'trial', extras: true, trialDaysLeft: t.daysLeft, ...ends };
     return { state: 'expired', reason: t.clock ? 'trial_clock' : 'trial_over', extras: false, trialDaysLeft: 0, ...ends };
   }
-  if (!parsed.ok) return withTrial({ state: 'invalid', reason: 'typo' }, now, trialStart);
+  if (!parsed.ok) return withTrial({ state: 'invalid', reason: 'typo' }, now, trialStart, trialDays);
 
   const pub = parsePublicKey(publicKey);
-  if (!pub) return withTrial({ state: 'invalid', reason: 'no_public_key' }, now, trialStart);
+  if (!pub) return withTrial({ state: 'invalid', reason: 'no_public_key' }, now, trialStart, trialDays);
 
   let good = false;
   try {
@@ -133,26 +146,26 @@ export async function verify(
   } catch {
     good = false;
   }
-  if (!good) return withTrial({ state: 'invalid', reason: 'bad_signature' }, now, trialStart);
+  if (!good) return withTrial({ state: 'invalid', reason: 'bad_signature' }, now, trialStart, trialDays);
 
   const decoded = decodePayload(parsed.payloadBytes);
-  if (!decoded.ok) return withTrial({ state: 'invalid', reason: decoded.reason }, now, trialStart);
+  if (!decoded.ok) return withTrial({ state: 'invalid', reason: decoded.reason }, now, trialStart, trialDays);
   const p = decoded.payload;
   const fields = keyFields(p);
 
   const today = dayOf(now);
   const issued = dayFromIso(p.issuedAt) ?? 0;
-  if (issued > today + CLOCK_SKEW_DAYS) return withTrial({ state: 'invalid', reason: 'clock', ...fields }, now, trialStart);
+  if (issued > today + CLOCK_SKEW_DAYS) return withTrial({ state: 'invalid', reason: 'clock', ...fields }, now, trialStart, trialDays);
 
   if (p.expiresAt !== undefined) {
     const exp = dayFromIso(p.expiresAt) ?? 0;
-    if (today > exp) return withTrial({ state: 'expired', reason: 'key_expired', ...fields }, now, trialStart);
+    if (today > exp) return withTrial({ state: 'expired', reason: 'key_expired', ...fields }, now, trialStart, trialDays);
   }
 
   const build = dayFromIso(buildDate);
-  if (build === null) return withTrial({ state: 'invalid', reason: 'bad_build_date', ...fields }, now, trialStart);
+  if (build === null) return withTrial({ state: 'invalid', reason: 'bad_build_date', ...fields }, now, trialStart, trialDays);
   const until = dayFromIso(p.updatesUntil) ?? 0;
-  if (build > until) return withTrial({ state: 'updates_ended', ...fields }, now, trialStart);
+  if (build > until) return withTrial({ state: 'updates_ended', ...fields }, now, trialStart, trialDays);
 
   return { state: 'licensed', extras: true, ...fields };
 }

@@ -27,6 +27,13 @@ emails, in plain words. It is made by UpStartWebs L.L.C. (Brandon Carter).
 - It cannot see other websites: its only site permission is `https://mail.google.com/*`.
 - It does not check a licence key over the internet: keys are checked on your computer
   (`license-verify/`). The free early-access version (0.9.0) does not read a key at all.
+- **One exception, from version 0.9.1 (paid build only):** one page, `activate.html`, can be opened
+  by `https://www.sentrysam.com/*` and no other site. It lets the "Activate Sam" button on the
+  thank-you page hand your key to Sam. The page wipes the key from the address bar first, checks it on
+  your computer, and saves it only if it is genuine (`license-verify/extension/activate.ts`). It
+  cannot remove a key, read your email, or reach the internet. **Side effect:** sentrysam.com, and
+  only sentrysam.com, could tell whether Sam is installed in your browser. The free early-access
+  version has no such page.
 
 ## Who it's for
 

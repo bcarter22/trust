@@ -24,6 +24,7 @@ releases.md, package.json, guard/tests/, verify/) carry their own header or are 
 | `license-verify/src/public-key-file.ts` | FSL-1.1-MIT | in-file header |
 | `license-verify/public-key.txt` | FSL-1.1-MIT | listed here (format has no comments) |
 | `license-verify/extension/gate.ts` | FSL-1.1-MIT | in-file header |
+| `license-verify/extension/activate.ts` | FSL-1.1-MIT | in-file header |
 | `license-verify/extension/words.ts` | FSL-1.1-MIT | in-file header |
 | `license-verify/extension/globals.d.ts` | FSL-1.1-MIT | in-file header |
 | `storage/store.ts` | FSL-1.1-MIT | in-file header |

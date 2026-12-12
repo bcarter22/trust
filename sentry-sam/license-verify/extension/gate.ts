@@ -12,9 +12,9 @@
  * Checking a key is local: Ed25519 signature check on this computer. No network, ever.
  */
 import { browser } from 'wxt/browser';
-import { verify, type LicenceStatus } from '../src/verify';
+import { FAIR_START_TRIAL_DAYS, TRIAL_DAYS, verify, type LicenceStatus } from '../src/verify';
 import { KEYS } from '../../storage/store';
-import { planTrialStart } from '../../storage/trial-start';
+import { isFairStartMark, planTrialStart } from '../../storage/trial-start';
 
 export interface Gate {
   /** Extras (explanations for "Be careful", first-time-sender notes, future extras) are on. */
@@ -25,6 +25,13 @@ export interface Gate {
   key: string;
   /** The recorded trial start (epoch ms), when known. */
   trialStart?: number;
+  /** The trial's length in days: FAIR_START_TRIAL_DAYS after an early-access fair start, else TRIAL_DAYS. */
+  trialDays?: number;
+}
+
+/** 30 days for an install that had its early-access fair start, 14 for everyone else. */
+export function trialDaysFor(fairStart: unknown): number {
+  return isFairStartMark(fairStart) ? FAIR_START_TRIAL_DAYS : TRIAL_DAYS;
 }
 
 /** What every error turns into: extras closed. ("Do not open" does not consult the gate at all.) */
@@ -40,12 +47,14 @@ export interface GateOptions {
   now?: number;
   publicKey?: string;
   buildDate?: string;
+  /** Trial length in days (default TRIAL_DAYS). */
+  trialDays?: number;
 }
 
 /** Check a key (typed or saved) on this computer. Never throws. */
 export async function checkKey(key: string, trialStart: number | undefined, opts: GateOptions = {}): Promise<LicenceStatus | null> {
   try {
-    return await verify(key, opts.publicKey ?? __SAM_LICENSE_PUBLIC_KEY__, opts.now ?? Date.now(), opts.buildDate ?? __SAM_BUILD_DATE__, trialStart);
+    return await verify(key, opts.publicKey ?? __SAM_LICENSE_PUBLIC_KEY__, opts.now ?? Date.now(), opts.buildDate ?? __SAM_BUILD_DATE__, trialStart, opts.trialDays);
   } catch {
     return null;
   }
@@ -69,9 +78,10 @@ export async function readGate(opts: GateOptions = {}): Promise<Gate> {
       void browser.runtime.sendMessage({ type: 'sam/ensure-trial' }).catch(() => undefined);
       trialStart = plan.trialStart ?? now;
     }
-    const status = await checkKey(key, trialStart, { ...opts, now });
-    if (!status) return { ...FAIL_CLOSED_GATE, key, trialStart };
-    return { extras: status.extras === true, status, key, trialStart };
+    const trialDays = trialDaysFor(plan.fairStart ?? got[KEYS.fairStart]);
+    const status = await checkKey(key, trialStart, { ...opts, now, trialDays });
+    if (!status) return { ...FAIL_CLOSED_GATE, key, trialStart, trialDays };
+    return { extras: status.extras === true, status, key, trialStart, trialDays };
   } catch {
     return FAIL_CLOSED_GATE;
   }

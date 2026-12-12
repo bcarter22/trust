@@ -10,11 +10,14 @@ import { dirname, join, resolve } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readZip, stripCrx } from '../../verify/verify-store-build.mjs';
+import { EARLY_ACCESS_VERSION } from '../scripts/check-early-access.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(ROOT, 'guard', 'scripts', 'bundle-grep.mjs');
 const ALLOWLIST = join(ROOT, 'guard', 'scripts', 'bundle-allowlist.json');
-const MANIFEST = readFileSync(join(ROOT, 'manifest', '0.9.0', 'manifest.json'));
+// The published early-access manifest, stamped with the version the exported early-access check
+// expects (the stand-in is a build of THESE scripts, so the two must agree when the version moves on).
+const MANIFEST = JSON.stringify({ ...JSON.parse(readFileSync(join(ROOT, 'manifest', '0.9.0', 'manifest.json'), 'utf8')), version: EARLY_ACCESS_VERSION });
 const work = mkdtempSync(join(tmpdir(), 'bundle-scan-'));
 after(() => rmSync(work, { recursive: true, force: true }));
 

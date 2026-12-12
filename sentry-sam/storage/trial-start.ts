@@ -71,6 +71,16 @@ export function parseEarlyAccess(v: unknown): EarlyAccessMark | null {
  */
 export const fairStartApplied = (v: unknown): boolean => v !== undefined && v !== null;
 
+/**
+ * True only for a well-formed fair-start record (it earns the longer early-access trial). A damaged
+ * record still counts as "applied" above (no second fair start) but earns only the normal trial.
+ */
+export function isFairStartMark(v: unknown): v is FairStartMark {
+  if (v === null || typeof v !== 'object') return false;
+  const o = v as Record<string, unknown>;
+  return isTime(o.appliedAt) && isTime(o.earlyAccessSince);
+}
+
 /** PAID build: what to write, if anything. Pure. */
 export function planTrialStart(s: TrialStored, now: number): TrialPlan {
   // A clock that cannot be read, or one before 2020, starts nothing: try again at the next event.
