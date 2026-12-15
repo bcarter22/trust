@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">ACE-Music/ACE-Step-1.5: found in the wild (content)</title>
-<desc id="d">A local music-generation model for background tracks you don&#39;t have to license. 15748 stars, 84 contributors, licence MIT, last push 2026-11-08 (stats as of 2026-12-11). An external project, linked only.</desc>
+<desc id="d">A local music-generation model for background tracks you don&#39;t have to license. 15997 stars, 84 contributors, licence MIT, last push 2026-12-14 (stats as of 2026-12-15). An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">CONTENT</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">ACE-Step-1.5</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by ACE-Music · ★ 15.7k · 84 contributors · MIT</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by ACE-Music · ★ 16.0k · 84 contributors · MIT</text>
 <text x="22" y="126" font-size="13" class="txt">A local music-generation model for background tracks</text>
 <text x="22" y="143" font-size="13" class="txt">you don&#39;t have to license.</text>
 

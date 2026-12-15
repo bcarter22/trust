@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">ripienaar/free-for-dev: found in the wild (reference)</title>
-<desc id="d">The list to check before paying for hosting, CI, email or monitoring: free tiers for devs. 145287 stars, 2454 contributors, licence none, last push 2026-12-10 (stats as of 2026-12-11). Flags: no licence: look, don&#39;t copy. An external project, linked only.</desc>
+<desc id="d">The list to check before paying for hosting, CI, email or monitoring: free tiers for devs. 145569 stars, 2458 contributors, licence none, last push 2026-12-14 (stats as of 2026-12-15). Flags: no licence: look, don&#39;t copy. An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">REFERENCE</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">free-for-dev</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by ripienaar · ★ 145k · 2,454 contributors · no licence</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by ripienaar · ★ 146k · 2,458 contributors · no licence</text>
 <text x="22" y="126" font-size="13" class="txt">The list to check before paying for hosting, CI, email</text>
 <text x="22" y="143" font-size="13" class="txt">or monitoring: free tiers for devs.</text>
 <rect x="22" y="162" width="187" height="18" rx="9" fill="none" class="ink" stroke-width="2"/><text x="115.5" y="175" text-anchor="middle" font-size="10" font-weight="800" class="txt">no licence: look, don&#39;t copy</text>

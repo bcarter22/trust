@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">debpalash/VoiceStudio: found in the wild (content)</title>
-<desc id="d">Fully local voice cloning, voice design and dubbing: a self-hosted ElevenLabs alternative. 125667 stars, 181 contributors, licence AGPL-3.0, last push 2026-12-11 (stats as of 2026-12-11). Flags: copyleft. Caution: AGPL — fine locally; don&#39;t embed in a product you sell. An external project, linked only.</desc>
+<desc id="d">Fully local voice cloning, voice design and dubbing: a self-hosted ElevenLabs alternative. 127956 stars, 182 contributors, licence AGPL-3.0, last push 2026-12-14 (stats as of 2026-12-15). Flags: copyleft. Caution: AGPL — fine locally; don&#39;t embed in a product you sell. An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">CONTENT</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">VoiceStudio</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by debpalash · ★ 126k · 181 contributors · AGPL-3.0</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by debpalash · ★ 128k · 182 contributors · AGPL-3.0</text>
 <text x="22" y="126" font-size="13" class="txt">Fully local voice cloning, voice design and dubbing: a</text>
 <text x="22" y="143" font-size="13" class="txt">self-hosted ElevenLabs alternative.</text>
 <rect x="22" y="162" width="65" height="18" rx="9" fill="none" class="ink" stroke-width="2"/><text x="54.5" y="175" text-anchor="middle" font-size="10" font-weight="800" class="txt">copyleft</text>
