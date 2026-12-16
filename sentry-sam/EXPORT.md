@@ -3,10 +3,10 @@
 Written by `scripts/export-trust.mjs` in the private Sentry Sam repository. Do not edit by hand:
 the next export replaces this file and the exported folders.
 
-- Private repository commit: `67228a4b108468c5e4ad6d2424b3f247939ba560`
+- Private repository commit: `429b4e196fd245f550feb3ae5b162bb63b4c11d8`
 - Sources that differed from that commit at export time: none
 - Secrets scan: gitleaks 8.30.1 (gitleaks detect --no-git): no leaks found
-- Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 24 files, 0 problems
+- Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 28 files, 0 problems
 - Fresh export: no git history from the private repository.
 
 SHA-256 is of the file exactly as it is in this folder (after the changes listed).
@@ -38,4 +38,8 @@ unless the last column says so.
 | `storage/trial-start.ts` | `apps/extension/src/storage/trial-start.ts` | `201217f1d5ed16e41b889a503e769e894e45501ded8c897fc40d034c8fb9d203` | SPDX header line added |
 | `storage/types.ts` | `packages/core/src/shared/types.ts` | `5cb077bf7d68368a855244581e1164e449b4b4af619f3740608637954f68492d` | SPDX header line added |
 | `storage/sender-key.d.ts` | `scripts/export-trust/sender-key.d.ts` | `507b586c3cf5862710c01ad442f6d2bd4a3d342c80c19c29ad32171fd89c0847` | SPDX header line added |
+| `license-verify/extension/activate-page/index.html` | `apps/extension/entrypoints/activate/index.html` | `1250fb9764700f3c7fe3c8d82fe31a2627d8c6ed2d06d36d4e52a8a2e457d9b0` | unchanged |
+| `license-verify/extension/activate-page/main.tsx` | `apps/extension/entrypoints/activate/main.tsx` | `e2a4960a2f3910e24efa5f95b6e21b95d6799cf4801bd4556a4e003d64cc3315` | SPDX header line added; the shared stylesheet is look only, not part of what the page does; it is not exported; folder layout; folder layout |
+| `license-verify/extension/activate-page/Activate.tsx` | `apps/extension/src/ui/Activate.tsx` | `3dc973fc877f92ca02680f0050503780e4e34a4dda6d38d986a1b088479b265a` | SPDX header line added; workspace package path -> exported file; folder layout; folder layout; folder layout; folder layout |
 | `manifest/0.9.0/manifest.json` | `store/sentry-sam-0.9.0-early-access.zip (entry manifest.json)` | `2761113f2f96f4f6060f58320930109c97d740c934eba8381f589bcc11c5903a` | "manifest.json" read out of the shipped package (zip SHA-256 f067d7194a2af62b6010eec21f1163d238cc4e032b9d1eeb8b9ab74231d605c8), unchanged |
+| `manifest/0.9.1/manifest.json` | `store/sentry-sam-0.9.1-early-access.zip (entry manifest.json)` | `82055c488b05097a6ab4cff50528c4041fbe3d95f685f9a9b501b22313fc39b2` | "manifest.json" read out of the shipped package (zip SHA-256 b9c16e5cbdfa1e32b4e3bec5f42763f203c2f9aacba4bd41c09b2a8d66c14827), unchanged |

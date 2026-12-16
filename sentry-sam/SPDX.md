@@ -31,4 +31,8 @@ releases.md, package.json, guard/tests/, verify/) carry their own header or are 
 | `storage/trial-start.ts` | FSL-1.1-MIT | in-file header |
 | `storage/types.ts` | FSL-1.1-MIT | in-file header |
 | `storage/sender-key.d.ts` | FSL-1.1-MIT | in-file header |
+| `license-verify/extension/activate-page/index.html` | FSL-1.1-MIT | listed here (format has no comments) |
+| `license-verify/extension/activate-page/main.tsx` | FSL-1.1-MIT | in-file header |
+| `license-verify/extension/activate-page/Activate.tsx` | FSL-1.1-MIT | in-file header |
 | `manifest/0.9.0/manifest.json` | FSL-1.1-MIT | listed here (format has no comments) |
+| `manifest/0.9.1/manifest.json` | FSL-1.1-MIT | listed here (format has no comments) |

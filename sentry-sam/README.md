@@ -27,10 +27,11 @@ emails, in plain words. It is made by UpStartWebs L.L.C. (Brandon Carter).
 - It cannot see other websites: its only site permission is `https://mail.google.com/*`.
 - It does not check a licence key over the internet: keys are checked on your computer
   (`license-verify/`). The free early-access version (0.9.0) does not read a key at all.
-- **One exception, from version 0.9.1 (paid build only):** one page, `activate.html`, can be opened
+- **One exception, in the paid build only (from version 0.9.2):** one page, `activate.html`, can be opened
   by `https://www.sentrysam.com/*` and no other site. It lets the "Activate Sam" button on the
   thank-you page hand your key to Sam. The page wipes the key from the address bar first, checks it on
-  your computer, and saves it only if it is genuine (`license-verify/extension/activate.ts`). It
+  your computer, and saves it only if it is genuine (`license-verify/extension/activate.ts`; the page itself is in
+  `license-verify/extension/activate-page/`). It
   cannot remove a key, read your email, or reach the internet. **Side effect:** sentrysam.com, and
   only sentrysam.com, could tell whether Sam is installed in your browser. The free early-access
   version has no such page.
@@ -91,7 +92,7 @@ node verify/self-test.mjs    # the store-package checker, against a good package
    | --- | --- | --- |
    | (a) | `manifest.json` against `manifest/<version>/manifest.json` | any permission, host permission or content script differs, or any other key differs (only `update_url`, `key` and `differential_fingerprint`, which the store or Chrome add, are ignored) |
    | (b) | the Gmail content script, `gmail-reader.js` | its SHA-256 is not the one in [releases.md](releases.md), or it lacks the guard's path-allowlist regex or its one redirect host (both read from `guard/src/readonly-get.ts`) |
-   | (c) | every script and page | there is any network channel other than one `fetch` in the content script (XMLHttpRequest, WebSocket, EventSource, sendBeacon, remote imports, native messaging, an uninstall address...), that `fetch` is not `GET` without a body, any other HTTP method appears, or any URL other than `mail.google.com`, `mail-attachment.googleusercontent.com`, the extension's own `chrome-extension://` pages and the standard XML namespace names |
+   | (c) | every script and page | there is any network channel other than one `fetch` in the content script (XMLHttpRequest, WebSocket, EventSource, sendBeacon, remote imports, native messaging, an uninstall address...), that `fetch` is not `GET` without a body, any other HTTP method appears, or any URL other than `mail.google.com`, `mail-attachment.googleusercontent.com`, the extension's own `chrome-extension://` pages and the standard XML namespace names; plain links to `https://www.sentrysam.com/` (from 0.9.1: the "What Sam shows you" guide link, which you click to open a tab; Sam never requests it) are allowed on Sam's own pages, never in the content script |
    | (d) | every file and file name | any of the private-test-log markers listed in `guard/scripts/check-no-beta.mjs` appears |
    | (e) | every other file | any file's SHA-256 differs from the list in [releases.md](releases.md), or a file was added or removed |
 
@@ -160,6 +161,7 @@ and file globs; one comment). Check a file with `sha256sum <file>` (or
 | `license-verify/` | Offline licence verification: key format, Ed25519 signature check, trial and dates (`src/`); the production **public** key (`public-key.txt`); and the extension's gate and wording (`extension/`). No signing code and no private key. |
 | `storage/` | Everything Sam keeps, in `chrome.storage.local` only (`store.ts`: the key list `KEYS`, what is kept per email, the 30-day purge, and `forgetEverything()`), and the trial-start record (`trial-start.ts`). |
 | `manifest/0.9.0/` | `manifest.json` exactly as shipped in 0.9.0. |
+| `manifest/0.9.1/` | `manifest.json` exactly as packaged for 0.9.1 (free early access). |
 | `verify/` | `verify-store-build.mjs` and its self-test. |
 | `releases.md` | SHA-256 of each release package and its content script. |
 

@@ -8,6 +8,9 @@ below (the format of each row matters: version, file name in backticks, hash in 
 | 0.9.0 | `sentry-sam-0.9.0-early-access.zip` | `f067d7194a2af62b6010eec21f1163d238cc4e032b9d1eeb8b9ab74231d605c8` | The package uploaded to the Chrome Web Store (free early access, Unlisted). |
 | 0.9.0 | `gmail-reader.js` | `c004ea86842b9c03fa98549ad19295d1e4c3cef93c5070c7ff2dfe2e0608ce99` | The Gmail content script inside that package: the built form of `guard/src/` plus the rest of the read-only page reader. Building changes bytes, so this is the hash of the built file, not of the source. |
 | 0.9.0 | `manifest.json` | `2761113f2f96f4f6060f58320930109c97d740c934eba8381f589bcc11c5903a` | The manifest inside that package; the same file as `manifest/0.9.0/manifest.json`. (The store may add `update_url`, so check (a) compares its contents, not this hash.) |
+| 0.9.1 | `sentry-sam-0.9.1-early-access.zip` | `b9c16e5cbdfa1e32b4e3bec5f42763f203c2f9aacba4bd41c09b2a8d66c14827` | The package for the Chrome Web Store (free early access, Unlisted). |
+| 0.9.1 | `gmail-reader.js` | `6b2c1963d4e3b24edaade4db8e802aa4cb9876072082112c7e0414885d3f1dda` | The Gmail content script inside that package (built file). |
+| 0.9.1 | `manifest.json` | `82055c488b05097a6ab4cff50528c4041fbe3d95f685f9a9b501b22313fc39b2` | The manifest inside that package; the same file as `manifest/0.9.1/manifest.json`. |
 
 ## 0.9.0 (early access)
 
@@ -51,3 +54,45 @@ file to be present.
 | 0.9.0 | `offscreen.html` | `dcf20bf625728cc24bfb8665da05f65f58032174e083acb2ee92f9591466e1ed` |
 | 0.9.0 | `options.html` | `ed410e2d006d9f2f36091442f439b9efa148717d2ce5cf195c43109fffaf2f2d` |
 | 0.9.0 | `sidepanel.html` | `ebbda3df9c8007c40244d9af662d8f937b523eee4b1bd2143c5f7fe76f4e9ea2` |
+
+## 0.9.1 (early access)
+
+- Same permissions as 0.9.0: `storage`, `offscreen`, `sidePanel`; host permission `https://mail.google.com/*`;
+  one content script, `gmail-reader.js`, top frame only. No `web_accessible_resources` (the activation page
+  is in the paid build only).
+- Still free: no licence key is read. New on Sam's own pages: a plain "What Sam shows you" link to
+  `https://www.sentrysam.com/guide`, which you click to open a tab (check (c) allows it there, never in the
+  content script). The sender list keeps only salted hashes with first and last seen, forgotten after
+  12 months (`storage/store.ts`).
+- Built and checked; the owner uploads it. Until the store serves it, compare the `.crx`'s files with the
+  rows below (check (e)).
+
+### Every other file in the 0.9.1 package
+
+Every file in the package except `manifest.json` (check (a)) and `gmail-reader.js` (listed above).
+
+| Version | File | SHA-256 |
+| --- | --- | --- |
+| 0.9.1 | `assets/icons-DNctTnQc.css` | `bb3ce3d734014ca8f96a909bb6c83f6ebbe88cd4b27e178ff697adea48010d2c` |
+| 0.9.1 | `background.js` | `2b0322f544166ca281996cacbda335fb528e3966aa8e32038e26923bfd172e2d` |
+| 0.9.1 | `chunks/icons-CX12bncJ.js` | `bedc6a82e53aa5ecb09598f84dcd02fb5085c49647e8c0ab52d76f770a03fbb5` |
+| 0.9.1 | `chunks/offscreen-DVR6aNtR.js` | `e1803a49b0757482722dd493f1947dfb3f4db820021022e10dd3681391af11a9` |
+| 0.9.1 | `chunks/options-BHyiIxgW.js` | `7b5e545fd011aa5e07479c6889b5fd60828f6ab8ba6d073cbb3fd52afb69732d` |
+| 0.9.1 | `chunks/sidepanel-xWf_8SOV.js` | `0efdc8d6018deb8232f0f89bb176bc57b3372c288b9d1ba791393c30073cd849` |
+| 0.9.1 | `chunks/signs-wbHoe5kO.js` | `588597780edab5aca4804549b380609424729eaf4f574231a7ef251a8928e3d5` |
+| 0.9.1 | `fonts/atkinson-hyperlegible-LICENSE.txt` | `e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18` |
+| 0.9.1 | `fonts/atkinson-hyperlegible-latin-400-normal.woff2` | `d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc` |
+| 0.9.1 | `fonts/atkinson-hyperlegible-latin-700-normal.woff2` | `140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0` |
+| 0.9.1 | `fonts/nunito-LICENSE.txt` | `40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015` |
+| 0.9.1 | `fonts/nunito-latin-700-normal.woff2` | `fa89300b9bbb3bd0f60d6991aa055965d98e2ccca27bf8688fe0c39cdc796846` |
+| 0.9.1 | `fonts/nunito-latin-800-normal.woff2` | `2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a` |
+| 0.9.1 | `fonts/nunito-latin-900-normal.woff2` | `9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e` |
+| 0.9.1 | `icons/icon-128.png` | `65f1ea8bacbb6e6fe68b88114723c3792d3b8182ee1f29cb8d5ef0a914d5bc37` |
+| 0.9.1 | `icons/icon-16.png` | `f6b4826a9478dfd99995f086af9f652bef892c0d32d921375cecb879e70a1216` |
+| 0.9.1 | `icons/icon-32.png` | `6634064167905e0bb23a1f65badc2e6dbb187ecb2ecf34feb84fd9079d0e3dd7` |
+| 0.9.1 | `icons/icon-48.png` | `bdccadc2c8f0e3f828e55caa67d7c0dfb95eec3b38c89cc8e35d020c534203fb` |
+| 0.9.1 | `img/mark.svg` | `7193dfd195fd2c32987f009ca458914bf9d5d2edcc9fa93d173e7a659b17bb26` |
+| 0.9.1 | `img/sam.svg` | `3cc7ecf80035c99bf3be2638409a116a3e3108105507d7455ef842df56da2139` |
+| 0.9.1 | `offscreen.html` | `365ea4ac388238f9f1894b19c33578add649bf81ea4c3de8d4cf034236b6f25d` |
+| 0.9.1 | `options.html` | `e6a3dbd0c1f070eadf9f7c92b8e13ce37bdad0ee3680ff3fc5677bd68947ecc1` |
+| 0.9.1 | `sidepanel.html` | `25c29b44ec94cce71c8733d9d6ca5729d8de129e80efe518afe2641bd3808f90` |

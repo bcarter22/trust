@@ -98,6 +98,8 @@ export const TAMPERS = [
   ['added fetch to another host (background)', (f) => append(f, 'background.js', ';fetch("https://collector.example.net/x",{method:"GET"});'), ['c', 'e']],
   ['added POST from an extension page', (f) => append(f, 'chunks/icons-x.js', ';var q=new XMLHttpRequest();q.open("POST","/x");'), ['c', 'e']],
   ['second fetch in the content script', (f) => append(f, 'gmail-reader.js', ';fetch(U+"/x",{method:`GET`});'), ['b', 'c']],
+  ['www.sentrysam.com address in the content script (links are allowed only on Sam\'s own pages)', (f) => append(f, 'gmail-reader.js', ';var u="https://www.sentrysam.com/x";'), ['b', 'c']],
+  ['another site linked from an extension page', (f) => append(f, 'chunks/icons-x.js', ';var u="https://sentrysam.com.example.net/x";'), ['c', 'e']],
   ['beta marker (sam.betaLog)', (f) => append(f, 'chunks/icons-x.js', ';var k="sam.betaLog";'), ['d', 'e']],
   ['beta marker in a file name', (f) => new Map(f).set('chunks/beta-log-x.js', Buffer.from('var a=1;')), ['d', 'e']],
   ['content script changed by one byte', (f) => append(f, 'gmail-reader.js', ' '), ['b', 'e']],

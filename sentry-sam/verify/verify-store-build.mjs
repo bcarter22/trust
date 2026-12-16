@@ -38,6 +38,12 @@ export const STORE_ADDED_KEYS = ['update_url', 'key', 'differential_fingerprint'
 export const STORE_UPDATE_URL = 'https://clients2.google.com/service/update2/crx';
 /** The hosts Sam may talk to. */
 export const ALLOWED_HTTPS_HOSTS = ['mail.google.com', 'mail-attachment.googleusercontent.com'];
+/**
+ * Plain links on Sam's own pages (from 0.9.1: "What Sam shows you" -> www.sentrysam.com/guide; the paid
+ * build's "Buy a key"). An <a> the person clicks opens a normal tab; Sam never requests them. Allowed in
+ * Sam's own pages only, never in the content script, and every network channel is still checked above.
+ */
+export const LINK_ONLY_HTTPS_HOSTS = ['www.sentrysam.com'];
 /** XML namespace names: identifiers that look like URLs, used by DOM/SVG code, never requested. */
 export const NAMESPACE_URIS = [
   'http://www.w3.org/2000/svg',
@@ -297,6 +303,7 @@ export function verifyPackage(files, exp, opts = {}) {
       }
       for (const re of NON_GET_PATTERNS) for (const m of text.matchAll(re)) c.push(`${name}: non-GET method "${m[0].slice(0, 40)}"`);
     }
+    const isContentFile = contentScripts.includes(name);
     if (URL_FILE.test(name)) {
       for (const m of text.matchAll(/\b([a-zA-Z][a-zA-Z0-9+.-]*):\/\/([^\s"'`<>()\\,;]*)/g)) {
         const [whole, scheme, rest] = m;
@@ -307,6 +314,7 @@ export function verifyPackage(files, exp, opts = {}) {
         if ((s === 'http' || s === 'https') && (host === '' || host.startsWith('${'))) continue; // a scheme prefix with no host
         if (name === 'manifest.json' && whole === STORE_UPDATE_URL && manifest?.update_url === STORE_UPDATE_URL) continue;
         if (s === 'https' && ALLOWED_HTTPS_HOSTS.includes(host.toLowerCase()) && host === host.toLowerCase()) continue;
+        if (s === 'https' && !isContentFile && LINK_ONLY_HTTPS_HOSTS.includes(host)) continue;
         c.push(`${name}: URL not allowed: ${whole.slice(0, 100)}`);
       }
     }
