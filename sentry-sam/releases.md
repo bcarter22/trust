@@ -11,6 +11,10 @@ below (the format of each row matters: version, file name in backticks, hash in 
 | 0.9.1 | `sentry-sam-0.9.1-early-access.zip` | `b9c16e5cbdfa1e32b4e3bec5f42763f203c2f9aacba4bd41c09b2a8d66c14827` | The package for the Chrome Web Store (free early access, Unlisted). |
 | 0.9.1 | `gmail-reader.js` | `6b2c1963d4e3b24edaade4db8e802aa4cb9876072082112c7e0414885d3f1dda` | The Gmail content script inside that package (built file). |
 | 0.9.1 | `manifest.json` | `82055c488b05097a6ab4cff50528c4041fbe3d95f685f9a9b501b22313fc39b2` | The manifest inside that package; the same file as `manifest/0.9.1/manifest.json`. |
+| 1.0.0 | `sentry-sam-1.0.0-chrome.zip` | `3d4f94b43975a54bed7753f1f5276921a58953c60a14570f4e03de8791a4ba38` | The paid package for the Chrome Web Store (not uploaded yet). |
+| 1.0.0 | `sentry-sam-1.0.0-edge.zip` | `3d4f94b43975a54bed7753f1f5276921a58953c60a14570f4e03de8791a4ba38` | The paid package for Edge Add-ons: the same bytes as the Chrome package. |
+| 1.0.0 | `gmail-reader.js` | `6b2c1963d4e3b24edaade4db8e802aa4cb9876072082112c7e0414885d3f1dda` | The Gmail content script inside that package (built file). |
+| 1.0.0 | `manifest.json` | `991f55f4713eb934169adcfea04999cef81ddee981bd3823ae987af409d68ca8` | The manifest inside that package; the same file as `manifest/1.0.0/manifest.json`. |
 
 ## 0.9.0 (early access)
 
@@ -96,3 +100,49 @@ Every file in the package except `manifest.json` (check (a)) and `gmail-reader.j
 | 0.9.1 | `offscreen.html` | `365ea4ac388238f9f1894b19c33578add649bf81ea4c3de8d4cf034236b6f25d` |
 | 0.9.1 | `options.html` | `e6a3dbd0c1f070eadf9f7c92b8e13ce37bdad0ee3680ff3fc5677bd68947ecc1` |
 | 0.9.1 | `sidepanel.html` | `25c29b44ec94cce71c8733d9d6ca5729d8de129e80efe518afe2641bd3808f90` |
+
+## 1.0.0 (paid)
+
+- Same permissions as 0.9.x: `storage`, `offscreen`, `sidePanel`; host permission `https://mail.google.com/*`;
+  one content script, `gmail-reader.js`, top frame only. The same detection engine as early access 0.9.1.
+- One `web_accessible_resources` entry: `activate.html`, matching only `https://www.sentrysam.com/*` (the
+  "Activate Sam" page, `license-verify/extension/activate-page/`; its decision is `license-verify/extension/activate.ts`).
+- Reads a licence key, checked on the computer (`license-verify/`). Free trial: 30 days for people updating
+  from early access, 14 days for new installs (`license-verify/src/plans.ts`).
+- Built and checked; the owner uploads it. Until the store serves it, compare the `.crx`'s files with the
+  rows below (check (e)).
+
+### Every other file in the 1.0.0 package
+
+Every file in the package except `manifest.json` (check (a)) and `gmail-reader.js` (listed above).
+
+| Version | File | SHA-256 |
+| --- | --- | --- |
+| 1.0.0 | `activate.html` | `2ff4228b90f473d751322619932b2bf006bd28ee047280f28f7cfce614edce5d` |
+| 1.0.0 | `assets/jsxRuntime-DNctTnQc.css` | `bb3ce3d734014ca8f96a909bb6c83f6ebbe88cd4b27e178ff697adea48010d2c` |
+| 1.0.0 | `background.js` | `4749a1bc32dd441cc298ac05049e2bae4e110aca8cf26a9c074a86009a76094c` |
+| 1.0.0 | `chunks/activate-G0w3TH9I.js` | `e6687998dc41e8b3dcac969ec7dc1ff330d216c3cbe972b59905e998b8309e2a` |
+| 1.0.0 | `chunks/icons-C0W28w9f.js` | `be43e8d5ca7eee2a20a0222a99b9215d28d9192075722a376aebe4b7714492fa` |
+| 1.0.0 | `chunks/jsxRuntime-DXApYuNW.js` | `bd705c2cc12079c28bc61c13ce6dc65abc1f077ac174538f839b5b12ae0ca3e7` |
+| 1.0.0 | `chunks/offscreen-BgATrYu7.js` | `bc2965fb328ee4c078037805c3e1c5728cc3990bcc2f087212cc6e9f3451a341` |
+| 1.0.0 | `chunks/options-BhgbXqLs.js` | `2682107065a0418354e3c913feb54a0717b436620c930624193e86ac028c6abc` |
+| 1.0.0 | `chunks/sender-CWRQIVRj.js` | `9b72c1ae76f9ea5e7261f3a15a62acdf4b7b05e07a63a5af22800808e81faf1d` |
+| 1.0.0 | `chunks/sidepanel-BMefhrUc.js` | `3ca81a6ad8955a9d62afe5bd85278c557fc4e786e866b3f5c42e09a270040f3c` |
+| 1.0.0 | `chunks/signs-DwZqcTW0.js` | `114104c8302ddf0d5c11cccd95d6067fb703e55e38c2934d65e0b984ece7e527` |
+| 1.0.0 | `chunks/words-B_AzObw4.js` | `c80851ae3cec6e099ffb81749a4a84140d42339997d29986e8761b6fa1e56b20` |
+| 1.0.0 | `fonts/atkinson-hyperlegible-LICENSE.txt` | `e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18` |
+| 1.0.0 | `fonts/atkinson-hyperlegible-latin-400-normal.woff2` | `d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc` |
+| 1.0.0 | `fonts/atkinson-hyperlegible-latin-700-normal.woff2` | `140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0` |
+| 1.0.0 | `fonts/nunito-LICENSE.txt` | `40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015` |
+| 1.0.0 | `fonts/nunito-latin-700-normal.woff2` | `fa89300b9bbb3bd0f60d6991aa055965d98e2ccca27bf8688fe0c39cdc796846` |
+| 1.0.0 | `fonts/nunito-latin-800-normal.woff2` | `2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a` |
+| 1.0.0 | `fonts/nunito-latin-900-normal.woff2` | `9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e` |
+| 1.0.0 | `icons/icon-128.png` | `65f1ea8bacbb6e6fe68b88114723c3792d3b8182ee1f29cb8d5ef0a914d5bc37` |
+| 1.0.0 | `icons/icon-16.png` | `f6b4826a9478dfd99995f086af9f652bef892c0d32d921375cecb879e70a1216` |
+| 1.0.0 | `icons/icon-32.png` | `6634064167905e0bb23a1f65badc2e6dbb187ecb2ecf34feb84fd9079d0e3dd7` |
+| 1.0.0 | `icons/icon-48.png` | `bdccadc2c8f0e3f828e55caa67d7c0dfb95eec3b38c89cc8e35d020c534203fb` |
+| 1.0.0 | `img/mark.svg` | `7193dfd195fd2c32987f009ca458914bf9d5d2edcc9fa93d173e7a659b17bb26` |
+| 1.0.0 | `img/sam.svg` | `3cc7ecf80035c99bf3be2638409a116a3e3108105507d7455ef842df56da2139` |
+| 1.0.0 | `offscreen.html` | `939fd456ce5e8f214c68903824c46dbc331f0fcd6eeee0be14a86c92c45a8da1` |
+| 1.0.0 | `options.html` | `f1a49b27b6ddf584ea6f73e02b13b2cba5a1269571d5b52ccbf97619a8e57bb7` |
+| 1.0.0 | `sidepanel.html` | `212ce00af0e2d1c72a106e84c0feaa50cc8880a1a9b9bf58f33786f7ce2e88bb` |

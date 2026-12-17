@@ -27,7 +27,7 @@ emails, in plain words. It is made by UpStartWebs L.L.C. (Brandon Carter).
 - It cannot see other websites: its only site permission is `https://mail.google.com/*`.
 - It does not check a licence key over the internet: keys are checked on your computer
   (`license-verify/`). The free early-access version (0.9.0) does not read a key at all.
-- **One exception, in the paid build only (from version 0.9.2):** one page, `activate.html`, can be opened
+- **One exception, in the paid build only (from version 1.0.0):** one page, `activate.html`, can be opened
   by `https://www.sentrysam.com/*` and no other site. It lets the "Activate Sam" button on the
   thank-you page hand your key to Sam. The page wipes the key from the address bar first, checks it on
   your computer, and saves it only if it is genuine (`license-verify/extension/activate.ts`; the page itself is in
@@ -162,6 +162,7 @@ and file globs; one comment). Check a file with `sha256sum <file>` (or
 | `storage/` | Everything Sam keeps, in `chrome.storage.local` only (`store.ts`: the key list `KEYS`, what is kept per email, the 30-day purge, and `forgetEverything()`), and the trial-start record (`trial-start.ts`). |
 | `manifest/0.9.0/` | `manifest.json` exactly as shipped in 0.9.0. |
 | `manifest/0.9.1/` | `manifest.json` exactly as packaged for 0.9.1 (free early access). |
+| `manifest/1.0.0/` | `manifest.json` exactly as packaged for 1.0.0 (paid). |
 | `verify/` | `verify-store-build.mjs` and its self-test. |
 | `releases.md` | SHA-256 of each release package and its content script. |
 

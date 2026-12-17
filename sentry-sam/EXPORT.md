@@ -3,10 +3,10 @@
 Written by `scripts/export-trust.mjs` in the private Sentry Sam repository. Do not edit by hand:
 the next export replaces this file and the exported folders.
 
-- Private repository commit: `429b4e196fd245f550feb3ae5b162bb63b4c11d8`
+- Private repository commit: `c2cd74aa386ef7f786d288ad6bf1082e633086ee`
 - Sources that differed from that commit at export time: none
 - Secrets scan: gitleaks 8.30.1 (gitleaks detect --no-git): no leaks found
-- Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 28 files, 0 problems
+- Built-in scan: path denylist, secret patterns, 64-hex strings, e-mail addresses, phone numbers, imports: 29 files, 0 problems
 - Fresh export: no git history from the private repository.
 
 SHA-256 is of the file exactly as it is in this folder (after the changes listed).
@@ -43,3 +43,4 @@ unless the last column says so.
 | `license-verify/extension/activate-page/Activate.tsx` | `apps/extension/src/ui/Activate.tsx` | `3dc973fc877f92ca02680f0050503780e4e34a4dda6d38d986a1b088479b265a` | SPDX header line added; workspace package path -> exported file; folder layout; folder layout; folder layout; folder layout |
 | `manifest/0.9.0/manifest.json` | `store/sentry-sam-0.9.0-early-access.zip (entry manifest.json)` | `2761113f2f96f4f6060f58320930109c97d740c934eba8381f589bcc11c5903a` | "manifest.json" read out of the shipped package (zip SHA-256 f067d7194a2af62b6010eec21f1163d238cc4e032b9d1eeb8b9ab74231d605c8), unchanged |
 | `manifest/0.9.1/manifest.json` | `store/sentry-sam-0.9.1-early-access.zip (entry manifest.json)` | `82055c488b05097a6ab4cff50528c4041fbe3d95f685f9a9b501b22313fc39b2` | "manifest.json" read out of the shipped package (zip SHA-256 b9c16e5cbdfa1e32b4e3bec5f42763f203c2f9aacba4bd41c09b2a8d66c14827), unchanged |
+| `manifest/1.0.0/manifest.json` | `store/sentry-sam-1.0.0-chrome.zip (entry manifest.json)` | `991f55f4713eb934169adcfea04999cef81ddee981bd3823ae987af409d68ca8` | "manifest.json" read out of the shipped package (zip SHA-256 3d4f94b43975a54bed7753f1f5276921a58953c60a14570f4e03de8791a4ba38), unchanged |

@@ -36,3 +36,4 @@ releases.md, package.json, guard/tests/, verify/) carry their own header or are 
 | `license-verify/extension/activate-page/Activate.tsx` | FSL-1.1-MIT | in-file header |
 | `manifest/0.9.0/manifest.json` | FSL-1.1-MIT | listed here (format has no comments) |
 | `manifest/0.9.1/manifest.json` | FSL-1.1-MIT | listed here (format has no comments) |
+| `manifest/1.0.0/manifest.json` | FSL-1.1-MIT | listed here (format has no comments) |
