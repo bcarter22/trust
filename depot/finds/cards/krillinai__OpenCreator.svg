@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">krillinai/OpenCreator: found in the wild (content)</title>
-<desc id="d">Translates and dubs videos into 120+ languages from one workspace. 15027 stars, 38 contributors, licence Apache-2.0, last push 2026-12-10 (stats as of 2026-12-11). An external project, linked only.</desc>
+<desc id="d">Translates and dubs videos into 120+ languages from one workspace. 15155 stars, 40 contributors, licence Apache-2.0, last push 2026-12-21 (stats as of 2026-12-21). An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">CONTENT</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">OpenCreator</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by krillinai · ★ 15.0k · 38 contributors · Apache-2.0</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by krillinai · ★ 15.2k · 40 contributors · Apache-2.0</text>
 <text x="22" y="126" font-size="13" class="txt">Translates and dubs videos into 120+ languages from</text>
 <text x="22" y="143" font-size="13" class="txt">one workspace.</text>
 
