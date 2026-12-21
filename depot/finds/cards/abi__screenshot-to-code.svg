@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="t d">
 <title id="t">abi/screenshot-to-code: found in the wild (design)</title>
-<desc id="d">Turns a screenshot or mockup into a first-draft page in HTML/Tailwind or React. 81731 stars, 29 contributors, licence MIT, last push 2026-11-15 (stats as of 2026-12-11). An external project, linked only.</desc>
+<desc id="d">Turns a screenshot or mockup into a first-draft page in HTML/Tailwind or React. 81880 stars, 29 contributors, licence MIT, last push 2026-11-15 (stats as of 2026-12-21). An external project, linked only.</desc>
 <style>
   text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   .paper { fill: #fffaf0; } .txt { fill: #14161b; } .mute { fill: #4b5160; } .shadow { fill: #14161b; }
@@ -30,7 +30,7 @@
 </g>
 <text x="392" y="38" text-anchor="end" font-size="13" font-weight="800" letter-spacing="2" class="txt">DESIGN</text>
 <text x="22" y="84" font-size="20" font-weight="900" class="txt">screenshot-to-code</text>
-<text x="22" y="103" font-size="11" font-weight="600" class="mute">by abi · ★ 81.7k · 29 contributors · MIT</text>
+<text x="22" y="103" font-size="11" font-weight="600" class="mute">by abi · ★ 81.9k · 29 contributors · MIT</text>
 <text x="22" y="126" font-size="13" class="txt">Turns a screenshot or mockup into a first-draft page</text>
 <text x="22" y="143" font-size="13" class="txt">in HTML/Tailwind or React.</text>
 
